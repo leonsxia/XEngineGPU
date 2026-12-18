@@ -1,0 +1,1687 @@
+{
+    "settings": {
+        "name": "Rapier Physics",
+        "camera": {
+            "position": [
+                -1.5,
+                4.5,
+                6.5
+            ]
+        },
+        "moveType": "tankmove",
+        "enableTPC": true,
+        "enableIC": true,
+        "ICFollowPlayer": true,
+        "enableGui": true,
+        "enableShadow": true,
+        "enablePicker": true,
+        "allTargets": [
+            {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            }
+        ],
+        "allCameraPos": [
+            {
+                "x": 3,
+                "y": 7,
+                "z": 8
+            }
+        ],
+        "allPlayerPos": [
+            [
+                0,
+                3,
+                0
+            ]
+        ],
+        "defaultPlayer": "jill",
+        "postProcessing": {
+            "enable": true,
+            "bloomEnable": true,
+            "bloomStrength": 0.1,
+            "bloomRadius": 0.24
+        },
+        "envHDR": {
+            "enabled": true,
+            "mapping": "DIKHOLOLO_NIGHT",
+            "rotation": [0, 0, 0],
+            "intensity": 1
+        },
+        "physics": "rapier"
+    },
+    "players": [
+        {
+            "name": "jill",
+            "type": "SoldierFemale",
+            "src": "SOLDIER_FEMALE",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1, 1, 1],
+            "position": [0, 0, 0],
+            "rotation": [0, 0, 0]
+        }
+    ],
+    "enemies": [
+        {
+            "name": "zombie1",
+            "type": "ZombieMale",
+            "src": "ZOMBIE_MALE",
+            "currentRoom": "room1",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1, 1, 1],
+            "position": [3, 3, 8],
+            "rotation": [0, 3.1416, 0],
+            "isActive": true,
+            "sovRadius": 6.5,
+            "showBS": false,
+            "variant": "standard",
+            "vel": 0.5,
+            "rotateR": 1,
+            "HPMax": 80
+        },
+        {
+            "name": "blackWidhow1",
+            "type": "BlackWidow",
+            "src": "BLACK_WIDOW",
+            "currentRoom": "room1",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1.7, 1.7, 1.7],
+            "position": [3, 2, 12],
+            "rotation": [0, 3.1416, 0],
+            "isActive": true,
+            "sovRadius": 5,
+            "showBS": false,
+            "variant": "descendant",
+            "vel": 0.8,
+            "rotateR": 0.8,
+            "characterControllerSettings": {
+                "autoStepMaxHeight": 0.5
+            }
+        },
+        {
+            "name": "blackWidhow2",
+            "type": "BlackWidow",
+            "src": "BLACK_WIDOW",
+            "currentRoom": "room1",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1.2, 1.2, 1.2],
+            "position": [-3, 2, 12],
+            "rotation": [0, 3.1416, 0],
+            "isActive": true,
+            "sovRadius": 6,
+            "showBS": false,
+            "variant": "descendant",
+            "vel": 1.2,
+            "rotateR": 1.1,
+            "HPMax": 20
+        }
+    ],
+    "lights": [
+        {
+            "room": "room1",
+            "basicLightSpecs": [
+                {
+                    "name": "room1_mainLight",
+                    "display": "Directional Light",
+                    "detail": {
+                        "color": [249, 230, 190],
+                        "intensity": 0.5,
+                        "position": [0, 20, 28],
+                        "target": [0, 0, 0]
+                    },
+                    "type": "DirectionalLight",
+                    "debug": true,
+                    "shadow": false,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                },
+                {
+                    "name": "room1_ambientLight",
+                    "display": "Ambient Light",
+                    "detail": {
+                        "color": [255, 235, 102],
+                        "intensity": 0.1
+                    },
+                    "type": "AmbientLight",
+                    "debug": true,
+                    "visible": true
+                },
+                {
+                    "name": "room1_hemisphereLight",
+                    "display": "Hemisphere Light",
+                    "detail": {
+                        "groundColor": [103, 210, 96],
+                        "skyColor": [255, 255, 255],
+                        "intensity": 0,
+                        "position": [0, 4.6, 0]
+                    },
+                    "type": "HemisphereLight",
+                    "debug": true,
+                    "helper_show": false,
+                    "visible": true
+                }
+            ],
+            "pointLightSpecs": [
+                {
+                    "name": "room1_pointLight1",
+                    "display": "top point light",
+                    "detail": {
+                        "color": [255, 255, 255],
+                        "position": [0, 7, -2.95],
+                        "intensity": 120,
+                        "distance": 0,
+                        "decay": 1.85,
+                        "normalBias": 0.03
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "turnOn": true
+                }
+            ],
+            "spotLightSpecs": [
+                {
+                    "name": "room1_spotLight1",
+                    "display": "TV Spot Light",
+                    "detail": {
+                        "color": [
+                            179,
+                            255,
+                            250
+                        ],
+                        "position": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "target": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "intensity": 8,
+                        "distance": 10,
+                        "decay": 0.33,
+                        "penumbra": 0.35,
+                        "angle": 0.4618
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "attachTo": "room1_television_01_1",
+                    "attachToType": "screen",
+                    "turnOn": false,
+                    "alwaysOn": false,
+                    "room": "room1"
+                }
+            ]
+        }
+    ],
+    "objects": [
+        {
+            "type": "Scene",
+            "children": [
+                {
+                    "type": "Axes",
+                    "size": 3,
+                    "position": [-50.5, 0, -50.5]
+                },
+                {
+                    "type": "Grid",
+                    "size": 100,
+                    "divisions": 100,
+                    "position": [0, -1, 0]
+                },
+                {
+                    "type": "Glock",
+                    "src": "GLOCK_ITEM",
+                    "name": "glock",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": true
+                },
+                {
+                    "type": "Pistol1",
+                    "src": "PISTOL1_ITEM",
+                    "name": "pistol",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "Revolver",
+                    "src": "REVOLVER_ITEM",
+                    "name": "revolver",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "SMGShort",
+                    "src": "SMG_SHORT_ITEM",
+                    "name": "smg_short",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "Bayonet",
+                    "src": "BAYONET_ITEM",
+                    "name": "bayonet",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": true
+                },
+                {
+                    "type": "PistolAmmoBox",
+                    "src": "PISTOL_AMMO_BOX_ITEM",
+                    "name": "pistol_ammo_box_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -5,
+                        1,
+                        -3.2
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "ammo": {
+                        "count": 35
+                    },
+                    "transparent": false,
+                    "physics": {
+                        "mass": 0
+                    }
+                },
+                {
+                    "type": "PistolAmmoBox",
+                    "src": "PISTOL_AMMO_BOX_ITEM",
+                    "name": "pistol_ammo_box_2",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        5,
+                        2,
+                        10.63
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": true,
+                    "belongTo": "jill",
+                    "ammo": {
+                        "count": 30
+                    },
+                    "transparent": false,
+                    "physics": {
+                        "mass": 0
+                    }
+                },
+                {
+                    "type": "MagnumAmmoBox",
+                    "src": "MAGNUM_AMMO_BOX_ITEM",
+                    "name": "magnum_ammo_box_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -4.5,
+                        1,
+                        -3.2
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "ammo": {
+                        "count": 10
+                    },
+                    "transparent": false
+                },
+                {
+                    "type": "SMGAmmoBox",
+                    "src": "SMG_AMMO_BOX_ITEM",
+                    "name": "smg_ammo_box_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -4,
+                        1,
+                        -3.2
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "ammo": {
+                        "count": 90
+                    },
+                    "transparent": false
+                },
+                {
+                    "type": "FirstAidKit",
+                    "smallSrc": "FIRST_AID_KIT_SMALL",
+                    "mediumSrc": "FIRST_AID_KIT_MEDIUM",
+                    "largeSrc": "FIRST_AID_KIT_LARGE",
+                    "itemType": "FirstAidKitSmall",
+                    "name": "small_health_kit_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -4,
+                        1,
+                        -2.7
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "transparent": false
+                },
+                {
+                    "type": "FirstAidKit",
+                    "smallSrc": "FIRST_AID_KIT_SMALL",
+                    "mediumSrc": "FIRST_AID_KIT_MEDIUM",
+                    "largeSrc": "FIRST_AID_KIT_LARGE",
+                    "itemType": "FirstAidKitMedium",
+                    "name": "medium_health_kit_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -3.5,
+                        1,
+                        -2.7
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "transparent": false
+                },
+                {
+                    "type": "FirstAidKit",
+                    "smallSrc": "FIRST_AID_KIT_SMALL",
+                    "mediumSrc": "FIRST_AID_KIT_MEDIUM",
+                    "largeSrc": "FIRST_AID_KIT_LARGE",
+                    "itemType": "FirstAidKitLarge",
+                    "name": "large_health_kit_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        -3,
+                        1,
+                        -2.7
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "isPicked": false,
+                    "transparent": false
+                }
+            ]
+        },
+        {
+            "type": "InspectorRoom",
+            "width": 30,
+            "height": 5.5,
+            "depth": 30,
+            "baseSize": 9,
+            "frontMap": "WORN_MOSSY_PLASTER_WALL",
+            "frontNormal": "WORN_MOSSY_PLASTER_WALL_NORMAL",
+            "frontArm": "WORN_MOSSY_PLASTER_WALL_ARM",
+            "backMap": "WORN_MOSSY_PLASTER_WALL",
+            "backNormal": "WORN_MOSSY_PLASTER_WALL_NORMAL",
+            "backArm": "WORN_MOSSY_PLASTER_WALL_ARM",
+            "leftMap": "WORN_MOSSY_PLASTER_WALL",
+            "leftNormal": "WORN_MOSSY_PLASTER_WALL_NORMAL",
+            "leftArm": "WORN_MOSSY_PLASTER_WALL_ARM",
+            "rightMap": "WORN_MOSSY_PLASTER_WALL",
+            "rightNormal": "WORN_MOSSY_PLASTER_WALL_NORMAL",
+            "rightArm": "WORN_MOSSY_PLASTER_WALL_ARM",
+            "roughness": 0.5,
+            "mapRatio": 1,
+            "name": "room1",
+            "showArrow": false,
+            "enableWallOBBs": true,
+            "position": [0, 2.5, 0],
+            "rotationY": 0.5236,
+            "areas": [
+                {
+                    "name": "front_left",
+                    "width": 15,
+                    "height": 5.5,
+                    "depth": 15,
+                    "color": "#aaaaaa",
+                    "position": [7.5, 0, 7.5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [-3, 1.3, -3],
+                    "cameraTarget": [10, -6.74, 10]
+                },
+                {
+                    "name": "front_right",
+                    "width": 15,
+                    "height": 5.5,
+                    "depth": 15,
+                    "color": "#bbbbbb",
+                    "position": [-7.5, 0, 7.5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [3, 2.06, -3],
+                    "cameraTarget": [-10, -6.74, 10]
+                },
+                {
+                    "name": "back_left",
+                    "width": 15,
+                    "height": 5.5,
+                    "depth": 15,
+                    "color": "#cccccc",
+                    "position": [7.5, 0, -7.5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [-3, 3.29, 3],
+                    "cameraTarget": [10, -6.74, -10]
+                },
+                {
+                    "name": "back_right",
+                    "width": 15,
+                    "height": 5.5,
+                    "depth": 15,
+                    "color": "#dddddd",
+                    "position": [-7.5, 0, -7.5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [-7.25, 5.3, 3],
+                    "cameraTarget": [-10, -6.74, -10]
+                }
+            ],
+            "groups": [
+                {
+                    "type": "BoxCube",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "baseSize": 1.2,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room1_CubeBox1",
+                    "position": [
+                        2,
+                        -1,
+                        0
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 200, "friction": 1 }
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [
+                        0.5,
+                        0.5,
+                        0.5
+                    ],
+                    "baseSize": 1.2,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room1_CubeBox2",
+                    "position": [
+                        2,
+                        0,
+                        0
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 100 }
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [
+                        0.5,
+                        0.5,
+                        0.5
+                    ],
+                    "baseSize": 1.2,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room1_CubeBox3",
+                    "position": [
+                        2,
+                        1,
+                        0
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 100 }
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "baseSize": 1.2,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room1_CubeBox4",
+                    "position": [
+                        3.5,
+                        -1,
+                        0
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 200, "friction": 1 }
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [
+                        0.5,
+                        0.5,
+                        0.5
+                    ],
+                    "baseSize": 1.2,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room1_CubeBox5",
+                    "position": [
+                        3.5,
+                        0,
+                        0
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 100 }
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [
+                        0.5,
+                        0.5,
+                        0.5
+                    ],
+                    "baseSize": 1.2,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room1_CubeBox6",
+                    "position": [
+                        3.5,
+                        1,
+                        0
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 100 }
+                },
+                {
+                    "type": "HexCylinderPillar",
+                    "scale": [
+                        1,
+                        3.6
+                    ],
+                    "baseSize": 3,
+                    "map": "RED_BRICK_PLASTER_PATCH_02",
+                    "normalMap": "RED_BRICK_PLASTER_PATCH_02_NORMAL",
+                    "armMap": "RED_BRICK_PLASTER_PATCH_02_ARM",
+                    "topMap": "RED_BRICK_PLASTER_PATCH_02",
+                    "topNormal": "RED_BRICK_PLASTER_PATCH_02_NORMAL",
+                    "topArm": "RED_BRICK_PLASTER_PATCH_02_ARM",
+                    "bottomMap": "WALL_BRICKS_PLASTER",
+                    "bottomNormal": "WALL_BRICKS_PLASTER_NORMAL",
+                    "bottomArm": "WALL_BRICKS_PLASTER_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.57,
+                    "name": "room1_hexCylinder1",
+                    "showArrow": false,
+                    "isObstacle": true,
+                    "position": [
+                        2.5,
+                        -0.7009999999999998,
+                        -3.5
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "HexCylinderPillar",
+                    "scale": [
+                        0.5,
+                        3.6
+                    ],
+                    "baseSize": 8,
+                    "map": "PLASTER_BRICK_01",
+                    "normalMap": "PLASTER_BRICK_01_NORMAL",
+                    "armMap": "PLASTER_BRICK_01_ARM",
+                    "topMap": "PLASTER_BRICK_01",
+                    "topNormal": "PLASTER_BRICK_01_NORMAL",
+                    "topArm": "PLASTER_BRICK_01_ARM",
+                    "bottomMap": "PLASTER_BRICK_01",
+                    "bottomNormal": "PLASTER_BRICK_01_NORMAL",
+                    "bottomArm": "PLASTER_BRICK_01_ARM",                    
+                    "mapRatio": 1,
+                    "roughness": 0.5,
+                    "offsetY": 0.25,
+                    "name": "room1_hexCylinder2",
+                    "showArrow": false,
+                    "isObstacle": true,
+                    "position": [
+                        -6,
+                        -0.7009999999999998,
+                        -8
+                    ],
+                    "rotation": [0, 3.14159, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "HexCylinderPillar",
+                    "scale": [
+                        0.5,
+                        3.6
+                    ],
+                    "baseSize": 2,
+                    "map": "WALL_BRICKS_PLASTER",
+                    "normalMap": "WALL_BRICKS_PLASTER_NORMAL",
+                    "armMap": "WALL_BRICKS_PLASTER_ARM",
+                    "topMap": "WALL_BRICKS_PLASTER",
+                    "topNormal": "WALL_BRICKS_PLASTER_NORMAL",
+                    "topArm": "WALL_BRICKS_PLASTER_ARM",
+                    "bottomMap": "WALL_BRICKS_PLASTER",
+                    "bottomNormal": "WALL_BRICKS_PLASTER_NORMAL",
+                    "bottomArm": "WALL_BRICKS_PLASTER_ARM",                    
+                    "mapRatio": 1,
+                    "roughness": 0.57,
+                    "name": "room1_hexCylinder3",
+                    "showArrow": false,
+                    "isObstacle": true,
+                    "position": [
+                        6,
+                        -0.7009999999999998,
+                        -8
+                    ],
+                    "rotation": [0, 3.14159, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "SquarePillar",
+                    "scale": [
+                        3,
+                        0.5,
+                        3
+                    ],
+                    "baseSize": 3,
+                    "enableOBBs": true,
+                    "frontMap": "BRICK_WALL_005",
+                    "frontNormal": "BRICK_WALL_005_NORMAL",
+                    "frontArm": "BRICK_WALL_005_ARM",
+                    "backMap": "BRICK_WALL_005",
+                    "backNormal": "BRICK_WALL_005_NORMAL",
+                    "backArm": "BRICK_WALL_005_ARM",
+                    "leftMap": "BRICK_WALL_005",
+                    "leftNormal": "BRICK_WALL_005_NORMAL",
+                    "leftArm": "BRICK_WALL_005_ARM",
+                    "rightMap": "BRICK_WALL_005",
+                    "rightNormal": "BRICK_WALL_005_NORMAL",
+                    "rightArm": "BRICK_WALL_005_ARM",
+                    "topMap": "BRICK_WALL_005",
+                    "topNormal": "BRICK_WALL_005_NORMAL",
+                    "topArm": "BRICK_WALL_005_ARM",
+                    "bottomMap": "BRICK_WALL_005",
+                    "bottomNormal": "BRICK_WALL_005_NORMAL",
+                    "bottomArm": "BRICK_WALL_005_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.68,
+                    "name": "room1_square_pillar1",
+                    "showArrow": false,
+                    "enableWallOBBs": false,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [
+                        -1.8,
+                        -2.3,
+                        -5
+                    ],
+                    "rotation": [0, 2.618, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "CylinderPillar",
+                    "scale": [
+                        1.5,
+                        1
+                    ],
+                    "baseSize": 3,
+                    "enableOBBs": true,
+                    "map": "BRICK_WALL_005",
+                    "normalMap": "BRICK_WALL_005_NORMAL",
+                    "armMap": "BRICK_WALL_005_ARM",
+                    "topMap": "BRICK_WALL_005",
+                    "topNormal": "BRICK_WALL_005_NORMAL",
+                    "topArm": "BRICK_WALL_005_ARM",
+                    "bottomMap": "BRICK_WALL_005",
+                    "bottomNormal": "BRICK_WALL_005_NORMAL",
+                    "bottomArm": "BRICK_WALL_005_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.68,
+                    "name": "room1_cylinder_pillar1",
+                    "showArrow": false,
+                    "enableWallOBBs": false,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [
+                        -2,
+                        -2,
+                        8
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "CylinderPillar",
+                    "scale": [
+                        3,
+                        0.5
+                    ],
+                    "baseSize": 2.5,
+                    "enableOBBs": false,
+                    "map": "BRICK_WALL_001",
+                    "normalMap": "BRICK_WALL_001_NORMAL",
+                    "armMap": "BRICK_WALL_001_ARM",
+                    "topMap": "BRICK_WALL_001",
+                    "topNormal": "BRICK_WALL_001_NORMAL",
+                    "topArm": "BRICK_WALL_001_ARM",
+                    "bottomMap": "BRICK_WALL_001",
+                    "bottomNormal": "BRICK_WALL_001_NORMAL",
+                    "bottomArm": "BRICK_WALL_001_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.57,
+                    "name": "room1_cylinder_pillar2",
+                    "showArrow": false,
+                    "enableWallOBBs": false,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [
+                        -6,
+                        1.3489563465118408,
+                        -8
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "CylinderPillar",
+                    "scale": [
+                        3,
+                        0.5
+                    ],
+                    "baseSize": 2.5,
+                    "enableOBBs": false,
+                    "map": "BRICK_WALL_001",
+                    "normalMap": "BRICK_WALL_001_NORMAL",
+                    "armMap": "BRICK_WALL_001_ARM",
+                    "topMap": "BRICK_WALL_001",
+                    "topNormal": "BRICK_WALL_001_NORMAL",
+                    "topArm": "BRICK_WALL_001_ARM",
+                    "bottomMap": "BRICK_WALL_001",
+                    "bottomNormal": "BRICK_WALL_001_NORMAL",
+                    "bottomArm": "BRICK_WALL_001_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.57,
+                    "name": "room1_cylinder_pillar3",
+                    "showArrow": false,
+                    "enableWallOBBs": false,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [
+                        6,
+                        1.3489563465118408,
+                        -8
+                    ],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "canBeIgnored": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "LWall",
+                    "thicknessS": 0.9,
+                    "thicknessT": 0.9,
+                    "scale": [3, 2.6, 5],
+                    "baseSize": 4,
+                    "outTMap": "CASTLE_BRICK_02_RED",
+                    "outTNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "outTArm": "CASTLE_BRICK_02_RED_ARM",
+                    "outSMap": "CASTLE_BRICK_02_RED",
+                    "outSNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "outSArm": "CASTLE_BRICK_02_RED_ARM",
+                    "inTMap": "CASTLE_BRICK_02_RED",
+                    "inTNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "inTArm": "CASTLE_BRICK_02_RED_ARM",
+                    "inSMap": "CASTLE_BRICK_02_RED",
+                    "inSNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "inSArm": "CASTLE_BRICK_02_RED_ARM",
+                    "sideTMap": "CASTLE_BRICK_02_RED",
+                    "sideTNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "sideSMap": "CASTLE_BRICK_02_RED",
+                    "sideSNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "topMap": "CASTLE_BRICK_02_RED",
+                    "topNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "topArm": "CASTLE_BRICK_02_RED_ARM",
+                    "bottomMap": "CASTLE_BRICK_02_RED",
+                    "bottomNormal": "CASTLE_BRICK_02_RED_NORMAL",
+                    "bottomArm": "CASTLE_BRICK_02_RED_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.71,
+                    "name": "room1_LWall1",
+                    "showArrow": false,
+                    "enableWallOBBs": false,
+                    "enableOBBs": false,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [5, -1.2, 8],
+                    "rotation": [0, 0, 0],
+                    "transparent": false,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Slope",
+                    "scale": [
+                        3.43,
+                        1.8,
+                        4.6
+                    ],
+                    "baseSize": 2.5,
+                    "frontMap": "BRICK_WALL_005",
+                    "frontNormal": "BRICK_WALL_005_NORMAL",
+                    "frontArm": "BRICK_WALL_005_ARM",
+                    "backMap": "DAMAGED_PLASTER",
+                    "backNormal": "DAMAGED_PLASTER_NORMAL",
+                    "backArm": "DAMAGED_PLASTER_ARM",
+                    "leftMap": "DAMAGED_PLASTER",
+                    "leftNormal": "DAMAGED_PLASTER_NORMAL",
+                    "leftArm": "DAMAGED_PLASTER_ARM",
+                    "rightMap": "DAMAGED_PLASTER",
+                    "rightNormal": "DAMAGED_PLASTER_NORMAL",
+                    "rightArm": "DAMAGED_PLASTER_ARM",
+                    "bottomMap": "BRICK_WALL_005",
+                    "bottomNormal": "BRICK_WALL_005_NORMAL",
+                    "bottomArm": "BRICK_WALL_005_ARM",
+                    "slopeMap": "BRICK_WALL_005",
+                    "slopeNormal": "BRICK_WALL_005_NORMAL",
+                    "slopeArm": "BRICK_WALL_005_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.68,
+                    "enableOBBs": false,
+                    "enableWallOBBs": false,
+                    "name": "room1_Slope1",
+                    "position": [
+                        12.7,
+                        -1.76,
+                        -1.19
+                    ],
+                    "rotationY": -1.5708,
+                    "transparent": false,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Stairs",
+                    "scale": [
+                        2,
+                        2.09,
+                        5.74
+                    ],
+                    "stepHeight": 0.16,
+                    "baseSize": 3,
+                    "frontMap": "BRICK_WALL_005",
+                    "frontNormal": "BRICK_WALL_005_NORMAL",
+                    "frontArm": "BRICK_WALL_005_ARM",
+                    "topMap": "BRICK_WALL_005",
+                    "topNormal": "BRICK_WALL_005_NORMAL",
+                    "topArm": "BRICK_WALL_005_ARM",
+                    "sideMap": "DAMAGED_PLASTER",
+                    "sideNormal": "DAMAGED_PLASTER_NORMAL",
+                    "sideArm": "DAMAGED_PLASTER_ARM",
+                    "backMap": "DAMAGED_PLASTER",
+                    "backNormal": "DAMAGED_PLASTER_NORMAL",
+                    "backArm": "DAMAGED_PLASTER_ARM",
+                    "bottomMap": "BRICK_WALL_005",
+                    "bottomNormal": "BRICK_WALL_005_NORMAL",
+                    "bottomArm": "BRICK_WALL_005_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.68,  
+                    "enableOBBs": false,
+                    "enableWallOBBs": false,
+                    "name": "room1_Stairs1",
+                    "position": [
+                        -11.18,
+                        -1.56,
+                        -1.63
+                    ],
+                    "rotationY": 0.5672320068981571,
+                    "transparent": false,                    
+                    "rotation": [
+                        0,
+                        0.5672320068981571,
+                        0
+                    ],
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        2.33,
+                        4.6,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_1",
+                    "position": [
+                        5,
+                        -1.15,
+                        3.57
+                    ],
+                    "rotation": [
+                        0.9913470151327791,
+                        3.141592653589793,
+                        0
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        1.5,
+                        2,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_2",
+                    "position": [
+                        -2,
+                        -1.92,
+                        5.33
+                    ],
+                    "rotation": [
+                        1.0733774899765127,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        1,
+                        4.2,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_3",
+                    "position": [
+                        1.7,
+                        -0.6377804337409438,
+                        8
+                    ],
+                    "rotation": [
+                        -1.5707963267948966,
+                        -0.4014257279586958,
+                        -1.5707963267948966
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        1,
+                        4.2,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "stickGap": 0.1,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_4",
+                    "position": [
+                        -10.738239049230264,
+                        0.5884690284729004,
+                        -5.053149583668515
+                    ],
+                    "rotation": [
+                        -1.178612435903375,
+                        -0.36914178691750255,
+                        -0.7725342555662341
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        2,
+                        5,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "stickGap": 0.15,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_5",
+                    "position": [
+                        0,
+                        1.6477055549621582,
+                        -8
+                    ],
+                    "rotation": [
+                        -1.5708,
+                        0,
+                        -1.5708
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "WoodenPicnicTable",
+                    "src": "WOODEN_PICNIC_TABLE",
+                    "name": "room1_wooden_picnic_table_1",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -6.529252224274001,
+                        -1.9959529638290405,
+                        -2.963326823209254
+                    ],
+                    "rotation": [
+                        3.1173180955412616,
+                        0.4085590525267473,
+                        3.1213591128932077
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "RoundWoodenTable",
+                    "src": "ROUND_WOODEN_TABLE",
+                    "name": "room1_round_wooden_table_1",
+                    "scale": [1, 0.8],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -6,
+                        1.9979338645935059,
+                        -8
+                    ],
+                    "rotation": [
+                        0,
+                        2.0944,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "WoodenSmallTable",
+                    "src": "WOODEN_TABLE",
+                    "name": "room1_wooden_table_1",
+                    "scale": [1.5, 1, 3],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        6,
+                        1.9987258911132812,
+                        -8
+                    ],
+                    "rotation": [
+                        0,
+                        -0.6684599232798722,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "Sofa03",
+                    "src": "SOFA_03",
+                    "name": "room1_sofa03_1",
+                    "scale": [1.2, 1, 1.2],
+                    "isObstacle": true,
+                    "position": [
+                        -5.0002073894500825,
+                        2.1559877395629883,
+                        -10.001109107772475
+                    ],
+                    "rotation": [
+                        -0.0005140545510339145,
+                        -0.523598974142949,
+                        -0.00021153404400337878
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "PaintedWoodenNightstand",
+                    "src": "PAINTED_WOODEN_NIGHTSTAND",
+                    "name": "room1_painted_wooden_nightstand_1",
+                    "scale": [1.3, 1.2, 1.3],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -7.000267579466702,
+                        1.9578514099121094,
+                        -10.839695506395193
+                    ],
+                    "rotation": [
+                        0.000011832214493485686,
+                        0.10472070467911526,
+                        0.000013713214601792128
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "PaintedWoodenStool",
+                    "src": "PAINTED_WOODEN_STOOL",
+                    "name": "room1_painted_wooden_stool_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        4.790235559818167,
+                        1.887953281402588,
+                        -6.5400789160900334
+                    ],
+                    "rotation": [
+                        0,
+                        0.7098246745971563,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 30, "friction": 1 }
+                },
+                {
+                    "type": "PaintedWoodenBlueChair",
+                    "src": "PAINTED_WOODEN_BLUE_CHAIR",
+                    "name": "room1_painted_wooden_blue_chair_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        4.6494574516316005,
+                        2.235720157623291,
+                        -9.080592836236029
+                    ],
+                    "rotation": [
+                        0,
+                        0.722561870757904,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 30, "friction": 1 }
+                },
+                {
+                    "type": "PaintedWoodenWhiteChair",
+                    "src": "PAINTED_WOODEN_WHITE_CHAIR",
+                    "name": "room1_painted_wooden_white_chair_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        7.280051370959265,
+                        2.079909324645996,
+                        -7.150000801190357
+                    ],
+                    "rotation": [
+                        0,
+                        -1.9041542139258134,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 30, "friction": 1 }
+                },
+                {
+                    "type": "PaintedWoodenWhiteCabinet",
+                    "src": "PAINTED_WOODEN_WHITE_CABINET",
+                    "name": "room1_painted_wooden_white_cabinet_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        5.040120447660481,
+                        2.189570426940918,
+                        -11.050514436110177
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "PaintedWoodenBlueCabinet",
+                    "src": "PAINTED_WOODEN_BLUE_CABINET",
+                    "name": "room1_painted_wooden_blue_cabinet_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "position": [
+                        6.5402111363170095,
+                        2.8832387924194336,
+                        -11.05139296428288
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "Shelf01",
+                    "src": "SHELF_01",
+                    "name": "room1_shelf_01_1",
+                    "scale": [1, 1, 1.5],
+                    "isObstacle": true,
+                    "position": [
+                        7.740497262441139,
+                        2.6376023292541504,
+                        -10.761279504935974
+                    ],
+                    "rotation": [
+                        0,
+                        -0.5128267082527895,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "VintageGrandfatherClock",
+                    "src": "VINTAGE_GRANDFATHER_CLOCK",
+                    "name": "room1_vintage_grandfather_clock_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -8.009475620495296,
+                        2.6986031532287598,
+                        -10.559631388328155
+                    ],
+                    "rotation": [
+                        0.00024776632693540796,
+                        0.7223714817643996,
+                        -0.00014886498533800557
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "PaintedWoodenTable",
+                    "src": "PAINTED_WOODEN_TABLE",
+                    "name": "room1_painted_wooden_table_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -8.919981543730902,
+                        2.0797390937805176,
+                        -8.920045776912573
+                    ],
+                    "rotation": [
+                        0,
+                        1.2636632701844048,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 0, "friction": 1 }
+                },
+                {
+                    "type": "Television01",
+                    "src": "TELEVISION_01",
+                    "name": "room1_television_01_1",
+                    "scale": [
+                        1.5,
+                        1.5,
+                        1.5
+                    ],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -6.487372495237851,
+                        -1.2793313264846802,
+                        -2.843125358649356
+                    ],
+                    "rotation": [
+                        -0.04370833952791678,
+                        0.5424182807222999,
+                        0.022024510630154016
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 100, "friction": 1 }
+                },
+                {
+                    "type": "BarrelExplosive",
+                    "src": "BARREL_EXPLOSIVE",
+                    "name": "room1_red_barrel_1",
+                    "scale": [1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -3,
+                        -0.5,
+                        8
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 100, "friction": 1 }
+                },
+                {
+                    "type": "BarrelBlue",
+                    "src": "BARREL_BLUE",
+                    "name": "room1_blue_barrel_1",
+                    "scale": [1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        3,
+                        -1.5,
+                        8
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 100, "friction": 1 }
+                }
+            ],
+            "floors": [],
+            "ceilings": [],
+            "walls": [],
+            "insideWalls": [],
+            "waters": [],
+            "entries": [],
+            "terrains": [
+                {
+                    "type": "Terrain",
+                    "width": 30,
+                    "depth": 30,
+                    "height": 1,
+                    "segmentW": 50,
+                    "segmentD": 50,
+                    "map": "FOREST_LEAVES_02",
+                    "normalMap": "FOREST_LEAVES_02_NORMAL",
+                    "armMap": "FOREST_LEAVES_02_ARM",
+                    "roughness": 0.5,
+                    "metalness": 0.5,
+                    "dispMap": "FOREST_LEAVES_02_DISP",
+                    "name": "room1_terrain1",
+                    "repeatU": 1.7,
+                    "repeatV": 1.7,
+                    "repeatModeU": 1000,
+                    "repeatModeV": 1000,
+                    "receiveShadow": true,
+                    "position": [0, -2.8, 0],
+                    "rotation": [0, 0, 0],
+                    "useHeightmap": true,
+                    "physics": { "friction": 1 }
+                }
+            ]
+        }
+    ]
+}

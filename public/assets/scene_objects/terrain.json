@@ -1,0 +1,640 @@
+{
+    "settings": {
+        "name": "Terrain",
+        "camera": {
+            "position": [
+                -1.5,
+                4.5,
+                6.5
+            ]
+        },
+        "moveType": "tankmove",
+        "enableTPC": true,
+        "enableIC": true,
+        "enableGui": true,
+        "enableShadow": true,
+        "enablePicker": true,
+        "allTargets": [
+            {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            }
+        ],
+        "allCameraPos": [
+            {
+                "x": 3,
+                "y": 7,
+                "z": 8
+            }
+        ],
+        "allPlayerPos": [
+            [
+                0,
+                3,
+                0
+            ]
+        ],
+        "defaultPlayer": "jill",
+        "postProcessing": {
+            "bloomStrength": 0.1,
+            "bloomRadius": 0.24
+        },
+        "physics": "rapier"
+    },
+    "players": [
+        {
+            "name": "jill",
+            "type": "SoldierFemale",
+            "src": "SOLDIER_FEMALE",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1, 1, 1],
+            "position": [0, 0, 0]
+        }
+    ],
+    "enemies": [
+        {
+            "name": "zombie1",
+            "type": "ZombieMale",
+            "src": "ZOMBIE_MALE",
+            "currentRoom": "room1",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1, 1, 1],
+            "position": [3, 3, 5],
+            "rotation": [0, 3.1416, 0],
+            "isActive": true,
+            "sovRadius": 6.5,
+            "showBS": false,
+            "variant": "standard",
+            "vel": 0.37,
+            "rotateR": 1
+        }
+    ],
+    "lights": [
+        {
+            "room": "room1",
+            "basicLightSpecs": [
+                {
+                    "name": "room1_mainLight",
+                    "display": "Directional Light",
+                    "detail": {
+                        "color": [251, 216, 142],
+                        "intensity": 0.63,
+                        "position": [0, 20, 23.82],
+                        "target": [0, 0, 0]
+                    },
+                    "type": "DirectionalLight",
+                    "debug": true,
+                    "shadow": false,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                },
+                {
+                    "name": "room1_ambientLight",
+                    "display": "Ambient Light",
+                    "detail": {
+                        "color": [255, 255, 255],
+                        "intensity": 1.5
+                    },
+                    "type": "AmbientLight",
+                    "debug": true,
+                    "visible": true
+                },
+                {
+                    "name": "room1_hemisphereLight",
+                    "display": "Hemisphere Light",
+                    "detail": {
+                        "groundColor": [103, 210, 96],
+                        "skyColor": [255, 255, 255],
+                        "intensity": 0,
+                        "position": [0, 4.6, 0]
+                    },
+                    "type": "HemisphereLight",
+                    "debug": true,
+                    "helper_show": false,
+                    "visible": true
+                }
+            ],
+            "pointLightSpecs": [
+                {
+                    "name": "room1_pointLight1",
+                    "display": "top point light",
+                    "detail": {
+                        "color": [255, 255, 255],
+                        "position": [0,  7.33, -2.35],
+                        "intensity": 330,
+                        "distance": 0,
+                        "decay": 2
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "turnOn": true
+                }
+            ],
+            "spotLightSpecs": []
+        }
+    ],
+    "objects": [
+        {
+            "type": "Scene",
+            "children": [
+                {
+                    "type": "Axes",
+                    "size": 3,
+                    "position": [-50.5, 0, -50.5]
+                },
+                {
+                    "type": "Grid",
+                    "size": 100,
+                    "divisions": 100,
+                    "position": [0, -1, 0]
+                },
+                {
+                    "type": "Glock",
+                    "src": "GLOCK_ITEM",
+                    "name": "glock",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": true
+                },
+                {
+                    "type": "Pistol1",
+                    "src": "PISTOL1_ITEM",
+                    "name": "pistol",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "Revolver",
+                    "src": "REVOLVER_ITEM",
+                    "name": "revolver",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "SMGShort",
+                    "src": "SMG_SHORT_ITEM",
+                    "name": "smg_short",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "Bayonet",
+                    "src": "BAYONET_ITEM",
+                    "name": "bayonet",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": true
+                }
+            ]
+        },
+        {
+            "type": "Room",
+            "width": 30,
+            "height": 5.5,
+            "depth": 30,
+            "baseSize": 9,
+            "frontMap": "CONCRETE_132",
+            "frontNormal": "CONCRETE_132_NORMAL",
+            "backMap": "CONCRETE_132",
+            "backNormal": "CONCRETE_132_NORMAL",
+            "leftMap": "CONCRETE_132",
+            "leftNormal": "CONCRETE_132_NORMAL",
+            "rightMap": "CONCRETE_132",
+            "rightNormal": "CONCRETE_132_NORMAL",
+            "mapRatio": 1.5,
+            "name": "room1",
+            "showArrow": false,
+            "enableWallOBBs": true,
+            "position": [0, 2.5, 0],
+            "rotationY": 0,
+            "groups": [
+                {
+                    "type": "BoxCube",
+                    "scale": [1.2, 1.2, 1.2],
+                    "baseSize": 1,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "frontMap": "CRATE",
+                    "frontNormal": "CRATE_NORMAL",
+                    "backMap": "CRATE",
+                    "backNormal": "CRATE_NORMAL",
+                    "leftMap": "CRATE",
+                    "leftNormal": "CRATE_NORMAL",
+                    "rightMap": "CRATE",
+                    "rightNormal": "CRATE_NORMAL",
+                    "topMap": "CRATE",
+                    "topNormal": "CRATE_NORMAL",
+                    "bottomMap": "CRATE",
+                    "bottomNormal": "CRATE_NORMAL",
+                    "roughness": 0.64,
+                    "metalness": 0.5,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "pushable": true,
+                    "name": "room1_CubeBox1",
+                    "position": [-2.7, 1, 1.2],
+                    "rotationY": 0,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 100, "friction": 1 }
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [1.2, 1.2, 1.2],
+                    "baseSize": 1.2,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "frontMap": "CRATE",
+                    "frontNormal": "CRATE_NORMAL",
+                    "backMap": "CRATE",
+                    "backNormal": "CRATE_NORMAL",
+                    "leftMap": "CRATE",
+                    "leftNormal": "CRATE_NORMAL",
+                    "rightMap": "CRATE",
+                    "rightNormal": "CRATE_NORMAL",
+                    "topMap": "CRATE",
+                    "topNormal": "CRATE_NORMAL",
+                    "bottomMap": "CRATE",
+                    "bottomNormal": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": true,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "pushable": true,
+                    "name": "room1_CubeBox2",
+                    "position": [-1.5, 1, 0],
+                    "rotationY": 0,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 100, "friction": 1 }
+                },
+                {
+                    "type": "CylinderPillar",
+                    "scale": [1.5, 1],
+                    "baseSize": 2.5,
+                    "enableOBBs": false,
+                    "map": "BRICK_WALL_001",
+                    "normalMap": "BRICK_WALL_001_NORMAL",
+                    "armMap": "BRICK_WALL_001_ARM",
+                    "topMap": "BRICK_WALL_001",
+                    "topNormal": "BRICK_WALL_001_NORMAL",
+                    "topArm": "BRICK_WALL_001_ARM",
+                    "bottomMap": "BRICK_WALL_001",
+                    "bottomNormal": "BRICK_WALL_001_NORMAL",
+                    "bottomArm": "BRICK_WALL_001_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.57,
+                    "name": "room2_cylinder_pillar1",
+                    "showArrow": false,
+                    "enableWallOBBs": true,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [-2, -2, 8]
+                },
+                {
+                    "type": "LWall",
+                    "thicknessS": 0.8,
+                    "thicknessT": 0.3,
+                    "scale": [3, 2.6, 5],
+                    "baseSize": 2.5,
+                    "outTMap": "BRICK_WALL_001",
+                    "outTNormal": "BRICK_WALL_001_NORMAL",
+                    "outTArm": "BRICK_WALL_001_ARM",
+                    "outSMap": "BRICK_WALL_001",
+                    "outSNormal": "BRICK_WALL_001_NORMAL",
+                    "outSArm": "BRICK_WALL_001_ARM",
+                    "inTMap": "BRICK_WALL_001",
+                    "inTNormal": "BRICK_WALL_001_NORMAL",
+                    "inTArm": "BRICK_WALL_001_ARM",
+                    "inSMap": "BRICK_WALL_001",
+                    "inSNormal": "BRICK_WALL_001_NORMAL",
+                    "inSArm": "BRICK_WALL_001_ARM",
+                    "sideTMap": "BRICK_WALL_001",
+                    "sideTNormal": "BRICK_WALL_001_NORMAL",
+                    "sideSMap": "BRICK_WALL_001",
+                    "sideSNormal": "BRICK_WALL_001_NORMAL",
+                    "topMap": "BRICK_WALL_001",
+                    "topNormal": "BRICK_WALL_001_NORMAL",
+                    "topArm": "BRICK_WALL_001_ARM",
+                    "bottomMap": "BRICK_WALL_001",
+                    "bottomNormal": "BRICK_WALL_001_NORMAL",
+                    "bottomArm": "BRICK_WALL_001_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.57,
+                    "name": "room1_LWall1",
+                    "showArrow": false,
+                    "enableWallOBBs": true,
+                    "enableOBBs": true,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [5, -1.2, 8],
+                    "rotationY": 0
+                },
+                {
+                    "type": "Stairs",
+                    "scale": [
+                        4.52,
+                        2.7,
+                        7.44
+                    ],
+                    "stepHeight": 0.17,
+                    "baseSize": 2.5,
+                    "frontMap": "BRICK_WALL_001",
+                    "frontNormal": "BRICK_WALL_001_NORMAL",
+                    "frontArm": "BRICK_WALL_001_ARM",
+                    "topMap": "BRICK_WALL_001",
+                    "topNormal": "BRICK_WALL_001_NORMAL",
+                    "topArm": "BRICK_WALL_001_ARM",
+                    "sideMap": "DAMAGED_PLASTER",
+                    "sideNormal": "DAMAGED_PLASTER_NORMAL",
+                    "sideArm": "DAMAGED_PLASTER_ARM",
+                    "backMap": "DAMAGED_PLASTER",
+                    "backNormal": "DAMAGED_PLASTER_NORMAL",
+                    "backArm": "DAMAGED_PLASTER_ARM",
+                    "bottomMap": "BRICK_WALL_001",
+                    "bottomNormal": "BRICK_WALL_001_NORMAL",
+                    "bottomArm": "BRICK_WALL_001_ARM",
+                    "mapRatio": 1,
+                    "roughness": 0.57,
+                    "enableOBBs": false,
+                    "enableWallOBBs": true,
+                    "name": "room1_Stairs1",
+                    "position": [
+                        -11.28,
+                        -1.14,
+                        0.83
+                    ],
+                    "rotationY": 1.5708,
+                    "transparent": false
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        2.33,
+                        4.6,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_1",
+                    "position": [
+                        5,
+                        -1.15,
+                        3.57
+                    ],
+                    "rotation": [
+                        0.9913470151327791,
+                        3.141592653589793,
+                        0
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        1.5,
+                        2,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_2",
+                    "position": [
+                        -2,
+                        -1.92,
+                        5.33
+                    ],
+                    "rotation": [
+                        1.0733774899765127,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "Ladder",
+                    "scale": [
+                        1,
+                        4.2,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "roughness": 0.37,
+                    "metalness": 0.35,
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "name": "room1_rotatable_ladder_3",
+                    "position": [
+                        1.7,
+                        -0.6377804337409438,
+                        8
+                    ],
+                    "rotation": [
+                        -1.5707963267948966,
+                        -0.4014257279586958,
+                        -1.5707963267948966
+                    ],
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true,
+                    "canBeIgnored": true,
+                    "physics": { "mass": 0 }
+                },
+                {
+                    "type": "BarrelExplosive",
+                    "src": "BARREL_EXPLOSIVE",
+                    "name": "room1_red_barrel_1",
+                    "scale": [1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        -3,
+                        -0.5,
+                        8
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 100, "friction": 1 }
+                },
+                {
+                    "type": "BarrelBlue",
+                    "src": "BARREL_BLUE",
+                    "name": "room1_blue_barrel_1",
+                    "scale": [1, 1],
+                    "isObstacle": true,
+                    "canBeIgnored": true,
+                    "position": [
+                        3,
+                        -1.5,
+                        8
+                    ],
+                    "rotation": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "transparent": false,
+                    "physics": { "mass": 100, "friction": 1 }
+                }
+            ],
+            "floors": [],
+            "ceilings": [],
+            "walls": [],
+            "insideWalls": [],
+            "waters": [],
+            "entries": [],
+            "terrains": [
+                {
+                    "type": "Terrain",
+                    "width": 30,
+                    "depth": 30,
+                    "height": 1,
+                    "segmentW": 100,
+                    "segmentD": 100,
+                    "map": "ROCK_TRAIL",
+                    "normalMap": "ROCK_TRAIL_NORMAL",
+                    "armMap": "ROCK_TRAIL_ARM",
+                    "roughness": 0.73,
+                    "metalness": 0.5,
+                    "dispMap": "ROCK_TRAIL_DISP",
+                    "name": "room1_terrain1",
+                    "repeatU": 1.7,
+                    "repeatV": 1.7,
+                    "repeatModeU": 1000,
+                    "repeatModeV": 1000,
+                    "receiveShadow": true,
+                    "position": [0, -2.8, 0],
+                    "rotation": [0, 0, 0],
+                    "useHeightmap": true,
+                    "physics": { "friction": 1 }
+                }
+            ]
+        }
+    ]
+}

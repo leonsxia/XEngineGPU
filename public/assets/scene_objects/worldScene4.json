@@ -1,0 +1,1591 @@
+{
+    "settings": {
+        "name": "Simple Physics",
+        "camera": {
+            "position": [
+                10,
+                10,
+                10
+            ]
+        },
+        "moveType": "tankmove",
+        "enableTPC": true,
+        "enableIC": true,
+        "enableGui": true,
+        "enableShadow": true,
+        "enablePicker": true,
+        "allTargets": [
+            {
+                "x": 0,
+                "y": 0,
+                "z": 10
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "z": -14
+            },
+            {
+                "x": 28,
+                "y": 0,
+                "z": 4
+            }
+        ],
+        "allCameraPos": [
+            {
+                "x": 10,
+                "y": 10,
+                "z": 25
+            },
+            {
+                "x": 7,
+                "y": 17,
+                "z": -5
+            },
+            {
+                "x": 30,
+                "y": 10,
+                "z": 20
+            }
+        ],
+        "allPlayerPos": [
+            [
+                1,
+                5,
+                15
+            ],
+            [
+                0,
+                6,
+                -13
+            ],
+            [
+                25,
+                3,
+                4
+            ]
+        ],
+        "resolution": 0.8,
+        "defaultPlayer": "jill",
+        "actions": [
+            "start",
+            "stop",
+            "moveCamera",
+            "resetCamera",
+            "focusNext",
+            "resetPlayer",
+            "resetScene",
+            "saveScene",
+            "loadScene"
+        ],
+        "postProcessing": {
+            "bloomStrength": 1.68,
+            "bloomRadius": 0.74
+        }
+    },
+    "players": [
+        {
+            "name": "jill",
+            "type": "SoldierFemale",
+            "src": "SOLDIER_FEMALE",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1.2, 1.2, 1.2],
+            "position": [0, 0, 0]
+        },
+        {
+            "name": "tofu1",
+            "type": "Tofu",
+            "castShadow": true,
+            "receiveShadow": true,
+            "scale": [1, 1, 1],
+            "position": [0, 0, 0]
+        }
+    ],
+    "lights": [
+        {
+            "room": "scene",
+            "basicLightSpecs": [
+                {
+                    "name": "scene_MainLight1",
+                    "display": "Directional Light",
+                    "detail": {
+                        "color": [255, 255, 255],
+                        "intensity": 0,
+                        "position": [0, 5, 0],
+                        "target": [0, 0, 0]
+                    },
+                    "type": "DirectionalLight",
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                }
+            ],
+            "pointLightSpecs": [],
+            "spotLightSpecs": []
+        },
+        {
+            "room": "room1",
+            "basicLightSpecs": [
+                {
+                    "name": "room1_mainLight1",
+                    "display": "Directional Light",
+                    "detail": {
+                        "color": [255, 255, 255],
+                        "intensity": 0,
+                        "position": [0, 4.3, 0],
+                        "target": [0, 0, 0]
+                    },
+                    "type": "DirectionalLight",
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                },
+                {
+                    "name": "room1_ambientLight1",
+                    "display": "Ambient Light",
+                    "detail": {
+                        "color": [128, 128, 128],
+                        "intensity": 0.5
+                    },
+                    "type": "AmbientLight",
+                    "debug": true,
+                    "visible": true
+                },
+                {
+                    "name": "room1_hemisphereLight1",
+                    "display": "Hemisphere Light",
+                    "detail": {
+                        "groundColor": [47, 79, 79],
+                        "skyColor": [160, 160, 160],
+                        "intensity": 0.1,
+                        "position": [0, 1, 0]
+                    },
+                    "type": "HemisphereLight",
+                    "debug": true,
+                    "helper_show": false,
+                    "visible": true
+                }
+            ],
+            "pointLightSpecs": [
+                {
+                    "name": "room1_pointLight1",
+                    "display": "Point Light",
+                    "detail": {
+                        "color": [251, 230, 172],
+                        "position": [0, 4, -4.3],
+                        "intensity": 25,
+                        "distance": 0,
+                        "decay": 1,
+                        "bias": 0.0002
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                }
+            ],
+            "spotLightSpecs": [
+                {
+                    "name": "room1_spotLight1",
+                    "display": "Spot Light",
+                    "detail": {
+                        "color": [241, 204, 255],
+                        "position": [-4.3, 4.6, -7],
+                        "target": [
+                            -1.17,
+                            -2.96,
+                            -0.479999999999997
+                        ],
+                        "intensity": 30,
+                        "distance": 45,
+                        "decay": 0.33,
+                        "penumbra": 0.35,
+                        "angle": 0.15707963267948966,
+                        "bias": 0.0004,
+                        "normalBias": 0.05
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "room": "room1"
+                },
+                {
+                    "name": "room1_spotLight2",
+                    "display": "Spot Light 2",
+                    "detail": {
+                        "color": [33, 242, 207],
+                        "position": [-4.3, 4.6, 7],
+                        "target": [
+                            -1.16,
+                            0,
+                            1.7
+                        ],
+                        "intensity": 20,
+                        "distance": 49.52,
+                        "decay": 0.33,
+                        "penumbra": 0.35,
+                        "angle": 0.16336281798666924,
+                        "bias": 0.0004,
+                        "normalBias": 0.05
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "room": "room1"
+                }
+            ]
+        },
+        {
+            "room": "room2",
+            "basicLightSpecs": [
+                {
+                    "name": "room2_mainLight2",
+                    "display": "Directional Light",
+                    "detail": {
+                        "color": [255, 255, 255],
+                        "intensity": 0.05,
+                        "position": [0, 6, 0],
+                        "target": [0, 0, 0]
+                    },
+                    "type": "DirectionalLight",
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                },
+                {
+                    "name": "room2_ambientLight2",
+                    "display": "Ambient Light",
+                    "detail": {
+                        "color": [128, 128, 128],
+                        "intensity": 1
+                    },
+                    "type": "AmbientLight",
+                    "debug": true,
+                    "visible": true
+                },
+                {
+                    "name": "room2_hemisphereLight2",
+                    "display": "Hemisphere Light",
+                    "detail": {
+                        "groundColor": [54, 212, 22],
+                        "skyColor": [40, 157, 215],
+                        "intensity": 0.3,
+                        "position": [0, 1, 0]
+                    },
+                    "type": "HemisphereLight",
+                    "debug": true,
+                    "helper_show": false,
+                    "visible": true
+                }
+            ],
+            "pointLightSpecs": [
+                {
+                    "name": "room2_pointLight2",
+                    "display": "Point Light",
+                    "detail": {
+                        "color": [255, 199, 44],
+                        "position": [-8.4, 6.325, -5.7],
+                        "intensity": 20,
+                        "distance": 0,
+                        "decay": 1
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                }
+            ],
+            "spotLightSpecs": [
+                {
+                    "name": "room2_spotLight2",
+                    "display": "Spot Light",
+                    "detail": {
+                        "color": [250, 250, 250],
+                        "position": [0, 6, 14.7],
+                        "target": [0, 1.25, 0],
+                        "intensity": 26,
+                        "distance": 45,
+                        "decay": 0.33,
+                        "penumbra": 0.35,
+                        "angle": 0.2059
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                }
+            ]
+        },
+        {
+            "room": "room3",
+            "basicLightSpecs": [
+                {
+                    "name": "room3_mainLight3",
+                    "display": "Directional Light",
+                    "detail": {
+                        "color": [255, 255, 255],
+                        "intensity": 0,
+                        "position": [-10, 20, 8.5],
+                        "target": [0, 0, 0]
+                    },
+                    "type": "DirectionalLight",
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true
+                },
+                {
+                    "name": "room3_ambientLight3",
+                    "display": "Ambient Light",
+                    "detail": {
+                        "color": [128, 128, 128],
+                        "intensity": 0.6
+                    },
+                    "type": "AmbientLight",
+                    "debug": true,
+                    "visible": true
+                },
+                {
+                    "name": "room3_hemisphereLight3",
+                    "display": "Hemisphere Light",
+                    "detail": {
+                        "groundColor": [47, 79, 79],
+                        "skyColor": [160, 160, 160],
+                        "intensity": 0,
+                        "position": [0, 4.6, 0]
+                    },
+                    "type": "HemisphereLight",
+                    "debug": true,
+                    "helper_show": false,
+                    "visible": true
+                }
+            ],
+            "pointLightSpecs": [
+                {
+                    "name": "room3_pointLight1",
+                    "display": "Ceiling Lamp",
+                    "detail": {
+                        "color": [253, 182, 58],
+                        "position": [0, 0, 0],
+                        "intensity": 200,
+                        "distance": 0,
+                        "decay": 2,
+                        "normalBias": 0.035
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "attachTo": "room3_modern_ceiling_lamp_01_1",
+                    "turnOn": true
+                },
+                {
+                    "name": "room3_pointLight2",
+                    "display": "Ceiling Lamp 2",
+                    "detail": {
+                        "color": [253, 182, 58],
+                        "position": [0, 0, 0],
+                        "intensity": 300,
+                        "distance": 0,
+                        "decay": 2,
+                        "bias": 0.0001,
+                        "normalBias": 0.05
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "attachTo": "room3_modern_ceiling_lamp_01_2",
+                    "turnOn": true
+                },
+                {
+                    "name": "room3_pointLight3",
+                    "display": "Security Light",
+                    "detail": {
+                        "color": [253, 182, 58],
+                        "position": [0, 0, 0],
+                        "intensity": 85,
+                        "distance": 15,
+                        "decay": 2
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "attachTo": "room3_security_light_1",
+                    "turnOn": false,
+                    "alwaysOn": false
+                }
+            ],
+            "spotLightSpecs": [
+                {
+                    "name": "room3_spotLight3",
+                    "display": "Spot Light",
+                    "detail": {
+                        "color": [0, 191, 255],
+                        "position": [0, 0, 0],
+                        "target": [0, 0, 0],
+                        "intensity": 55,
+                        "distance": 10,
+                        "decay": 1.7,
+                        "penumbra": 0.35,
+                        "angle": 0.377
+                    },
+                    "debug": true,
+                    "shadow": true,
+                    "shadow_debug": true,
+                    "helper_show": false,
+                    "shadow_cam_show": false,
+                    "visible": true,
+                    "attachTo": "room3_television_01_1",
+                    "attachToType": "screen",
+                    "turnOn": false,
+                    "alwaysOn": false
+                }
+            ]
+        }
+    ],
+    "objects": [
+        {
+            "type": "Scene",
+            "children": [
+                {
+                    "type": "Axes",
+                    "size": 3,
+                    "position": [-50.5, 0, -50.5]
+                },
+                {
+                    "type": "Grid",
+                    "size": 100,
+                    "divisions": 100
+                },
+                {
+                    "type": "OBBPlane",
+                    "width": 100,
+                    "height": 100,
+                    "color": "#CC8866",
+                    "name": "ground",
+                    "rotation": [-1.5708, 0, 0],
+                    "receiveShadow": false,
+                    "castShadow": false
+                },
+                {
+                    "type": "Plane",
+                    "width": 100,
+                    "height": 100,
+                    "color": "#CCCCCC",
+                    "name": "ceiling",
+                    "position": [0, 20, 0],
+                    "rotation": [1.5708, 0, 0],
+                    "receiveShadow": true,
+                    "castShadow": false
+                },
+                {
+                    "type": "Glock",
+                    "src": "GLOCK_ITEM",
+                    "name": "glock",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": true
+                },
+                {
+                    "type": "Pistol1",
+                    "src": "PISTOL1_ITEM",
+                    "name": "pistol",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "Revolver",
+                    "src": "REVOLVER_ITEM",
+                    "name": "revolver",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "SMGShort",
+                    "src": "SMG_SHORT_ITEM",
+                    "name": "smg_short",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": false
+                },
+                {
+                    "type": "Bayonet",
+                    "src": "BAYONET_ITEM",
+                    "name": "bayonet",
+                    "scale": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "isObstacle": true,
+                    "movable": true,
+                    "position": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "rotationY": 0,
+                    "currentRoom": "room1",
+                    "belongTo": "jill",
+                    "isPicked": true,
+                    "isArmed": true
+                }
+            ]
+        },
+        {
+            "type": "Room",
+            "width": 10,
+            "height": 4.6,
+            "depth": 15,
+            "baseSize": 4.6,
+            "frontMap": "CONCRETE_132",
+            "frontNormal": "CONCRETE_132_NORMAL",
+            "backMap": "CONCRETE_132",
+            "backNormal": "CONCRETE_132_NORMAL",
+            "leftMap": "CONCRETE_132",
+            "leftNormal": "CONCRETE_132_NORMAL",
+            "rightMap": "CONCRETE_132",
+            "rightNormal": "CONCRETE_132_NORMAL",
+            "mapRatio": 1.5,
+            "name": "room1",
+            "showArrow": false,
+            "enableWallOBBs": true,
+            "position": [0, 2.3, 15],
+            "rotationY": -0.5236,
+            "sequence": 0,
+            "groups": [
+                {
+                    "type": "SquarePillar",
+                    "scale": [3, 0.6, 3],
+                    "baseSize": 4.6,
+                    "enableOBBs": true,
+                    "frontMap": "BRICK_159",
+                    "frontNormal": "BRICK_159_NORMAL",
+                    "backMap": "BRICK_159",
+                    "backNormal": "BRICK_159_NORMAL",
+                    "leftMap": "BRICK_159",
+                    "leftNormal": "BRICK_159_NORMAL",
+                    "rightMap": "BRICK_159",
+                    "rightNormal": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "name": "room1_square_pillar1",
+                    "showArrow": false,
+                    "enableWallOBBs": true,
+                    "isObstacle": true,
+                    "climbable": true,
+                    "position": [-1.8, -1.9, -5],
+                    "rotationY": 2.618
+                },
+                {
+                    "type": "SquarePillar",
+                    "scale": [2.5, 2.3, 2.75],
+                    "baseSize": 4.6,
+                    "enableOBBs": true,
+                    "frontMap": "BRICK_159",
+                    "frontNormal": "BRICK_159_NORMAL",
+                    "backMap": "BRICK_159",
+                    "backNormal": "BRICK_159_NORMAL",
+                    "leftMap": "BRICK_159",
+                    "leftNormal": "BRICK_159_NORMAL",
+                    "rightMap": "BRICK_159",
+                    "rightNormal": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "name": "room1_square_pillar2",
+                    "showArrow": false,
+                    "enableWallOBBs": true,
+                    "isObstacle": false,
+                    "climbable": false,
+                    "position": [2.5, -1.05, -6.125]
+                },
+                {
+                    "type": "LWall",
+                    "scale": [3, 4.6, 5],
+                    "thicknessS": 0.5,
+                    "thicknessT": 0.5,
+                    "baseSize": 4.6,
+                    "outTMap": "BRICK_159",
+                    "outTNormal": "BRICK_159_NORMAL",
+                    "outSMap": "BRICK_159",
+                    "outSNormal": "BRICK_159_NORMAL",
+                    "inTMap": "BRICK_159",
+                    "inTNormal": "BRICK_159_NORMAL",
+                    "inSMap": "BRICK_159",
+                    "inSNormal": "BRICK_159_NORMAL",
+                    "sideTMap": "BRICK_159",
+                    "sideTNormal": "BRICK_159_NORMAL",
+                    "sideSMap": "BRICK_159",
+                    "sideSNormal": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "name": "room1_LWall1",
+                    "showArrow": false,
+                    "enableWallOBBs": true,
+                    "enableOBBs": true,
+                    "position": [1.5, 0, 5]
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [1.5, 1.5, 1.5],
+                    "baseSize": 1.5,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "frontMap": "CRATE",
+                    "frontNormal": "CRATE_NORMAL",
+                    "backMap": "CRATE",
+                    "backNormal": "CRATE_NORMAL",
+                    "leftMap": "CRATE",
+                    "leftNormal": "CRATE_NORMAL",
+                    "rightMap": "CRATE",
+                    "rightNormal": "CRATE_NORMAL",
+                    "topMap": "CRATE",
+                    "topNormal": "CRATE_NORMAL",
+                    "bottomMap": "CRATE",
+                    "bottomNormal": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": true,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room1_CubeBox1",
+                    "position": [-1.5, 2, -5],
+                    "rotationY": 2.3562
+                },
+                {
+                    "type": "BoxCube",
+                    "scale": [1, 1, 1],
+                    "baseSize": 1,
+                    "density": 1.5,
+                    "map": "CRATE",
+                    "normalMap": "CRATE_NORMAL",
+                    "frontMap": "CRATE",
+                    "frontNormal": "CRATE_NORMAL",
+                    "backMap": "CRATE",
+                    "backNormal": "CRATE_NORMAL",
+                    "leftMap": "CRATE",
+                    "leftNormal": "CRATE_NORMAL",
+                    "rightMap": "CRATE",
+                    "rightNormal": "CRATE_NORMAL",
+                    "topMap": "CRATE",
+                    "topNormal": "CRATE_NORMAL",
+                    "bottomMap": "CRATE",
+                    "bottomNormal": "CRATE_NORMAL",
+                    "roughness": 0.5,
+                    "metalness": 0,
+                    "mapRatio": 1,
+                    "freeTexture": false,
+                    "noRepeat": true,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "pushable": true,
+                    "name": "room1_CubeBox2",
+                    "position": [-1.5, 4, -5],
+                    "rotationY": 0
+                },
+                {
+                    "type": "Slope",
+                    "scale": [2, 2.3, 3.5],
+                    "baseSize": 4.6,
+                    "frontMap": "BRICK_159",
+                    "frontNormal": "BRICK_159_NORMAL",
+                    "backMap": "BRICK_159",
+                    "backNormal": "BRICK_159_NORMAL",
+                    "leftMap": "BRICK_159",
+                    "leftNormal": "BRICK_159_NORMAL",
+                    "rightMap": "BRICK_159",
+                    "rightNormal": "BRICK_159_NORMAL",
+                    "slopeMap": "BRICK_159",
+                    "slopeNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "enableOBBs": false,
+                    "enableWallOBBs": true,
+                    "name": "room1_Slope1",
+                    "position": [2.5, -1.05, -3]
+                },
+                {
+                    "type": "Stairs",
+                    "scale": [2, 2.6, 3.5],
+                    "baseSize": 4.6,
+                    "frontMap": "BRICK_159",
+                    "frontNormal": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "sideMap": "BRICK_159",
+                    "sideNormal": "BRICK_159_NORMAL",
+                    "backMap": "BRICK_159",
+                    "backNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "enableOBBs": false,
+                    "enableWallOBBs": true,
+                    "name": "room1_Stairs1",
+                    "position": [-2, -0.9, -0.5],
+                    "rotationY": 1.5708
+                }
+            ],
+            "floors": [
+                {
+                    "type": "OBBPlane",
+                    "width": 10,
+                    "height": 15,
+                    "map": "FABRIC_190",
+                    "normalMap": "FABRIC_190_NORMAL",
+                    "roughness": 0.5,
+                    "name": "room1_floor1",
+                    "mapRatio": 1.5,
+                    "receiveShadow": true,
+                    "position": [0, -2.2, 0],
+                    "rotation": [-1.5708, 0, 0]
+                }
+            ],
+            "ceilings": [],
+            "walls": [],
+            "insideWalls": [],
+            "entries": [
+                {
+                    "type": "WoodenDoor1",
+                    "src": "WOODEN_DOOR_1",
+                    "name": "room1_wooden_door_1",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": false,
+                    "climbable": false,
+                    "position": [
+                        1.5,
+                        -0.75416,
+                        2.5
+                    ],
+                    "rotationY": 0,
+                    "ignoreTPC": true,
+                    "roomSequence": 0,
+                    "transportType": 1,
+                    "linkTo": "room2_wooden_door_1",
+                    "transportTo": -1
+                },
+                {
+                    "type": "WoodenDoor1",
+                    "src": "WOODEN_DOOR_1",
+                    "name": "room1_wooden_door_2",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": false,
+                    "climbable": false,
+                    "position": [
+                        0,
+                        -0.75416,
+                        4
+                    ],
+                    "rotationY": 1.5708,
+                    "ignoreTPC": true,
+                    "roomSequence": 0,
+                    "transportType": 1,
+                    "linkTo": "room3_wooden_door_2",
+                    "transportTo": -1
+                }
+            ]
+        },
+        {
+            "type": "Room",
+            "width": 10,
+            "height": 4.6,
+            "depth": 20,
+            "baseSize": 4.6,
+            "frontMap": "CONCRETE_128",
+            "frontNormal": "CONCRETE_128_NORMAL",
+            "backMap": "CONCRETE_128",
+            "backNormal": "CONCRETE_128_NORMAL",
+            "leftMap": "CONCRETE_128",
+            "leftNormal": "CONCRETE_128_NORMAL",
+            "rightMap": "CONCRETE_128",
+            "rightNormal": "CONCRETE_128_NORMAL",
+            "mapRatio": 1.5,
+            "name": "room2",
+            "showArrow": false,
+            "position": [0, 2.3, -13],
+            "rotationY": 2.618,
+            "sequence": 1,
+            "groups": [
+                {
+                    "type": "SquarePillar",
+                    "scale": [1, 4.6, 2],
+                    "baseSize": 4.6,
+                    "enableOBBs": false,
+                    "frontMap": "BRICK_159",
+                    "frontNormal": "BRICK_159_NORMAL",
+                    "backMap": "BRICK_159",
+                    "backNormal": "BRICK_159_NORMAL",
+                    "leftMap": "BRICK_159",
+                    "leftNormal": "BRICK_159_NORMAL",
+                    "rightMap": "BRICK_159",
+                    "rightNormal": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "name": "room2_square_pillar3",
+                    "showArrow": false,
+                    "position": [-2.5, 0, 9]
+                },
+                {
+                    "type": "SquarePillar",
+                    "scale": [1, 4.6, 2],
+                    "baseSize": 4.6,
+                    "enableOBBs": false,
+                    "frontMap": "BRICK_159",
+                    "frontNormal": "BRICK_159_NORMAL",
+                    "backMap": "BRICK_159",
+                    "backNormal": "BRICK_159_NORMAL",
+                    "leftMap": "BRICK_159",
+                    "leftNormal": "BRICK_159_NORMAL",
+                    "rightMap": "BRICK_159",
+                    "rightNormal": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "name": "room2_square_pillar4",
+                    "showArrow": false,
+                    "position": [2.5, 0, 9]
+                },
+                {
+                    "type": "CylinderPillar",
+                    "scale": [1, 4.6],
+                    "baseSize": 4.6,
+                    "enableOBBs": true,
+                    "map": "BRICK_159",
+                    "normalMap": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "name": "room2_cylinder_pillar1",
+                    "showArrow": false,
+                    "enableWallOBBs": true,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [0, 0.1, 0]
+                },
+                {
+                    "type": "HexCylinderPillar",
+                    "scale": [1, 3.6],
+                    "baseSize": 4.6,
+                    "map": "BRICK_159",
+                    "normalMap": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "name": "room2_hexCylinder1",
+                    "mapRatio": 1.5,
+                    "showArrow": false,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": false,
+                    "position": [2.5, -0.401, -3.5]
+                },
+                {
+                    "type": "LWall",
+                    "scale": [4, 2.6, 5],
+                    "thicknessS": 1.2,
+                    "thicknessT": 1.2,
+                    "baseSize": 4.6,
+                    "enableOBBs": true,
+                    "outTMap": "BRICK_159",
+                    "outTNormal": "BRICK_159_NORMAL",
+                    "outSMap": "BRICK_159",
+                    "outSNormal": "BRICK_159_NORMAL",
+                    "inTMap": "BRICK_159",
+                    "inTNormal": "BRICK_159_NORMAL",
+                    "inSMap": "BRICK_159",
+                    "inSNormal": "BRICK_159_NORMAL",
+                    "sideTMap": "BRICK_159",
+                    "sideTNormal": "BRICK_159_NORMAL",
+                    "sideSMap": "BRICK_159",
+                    "sideSNormal": "BRICK_159_NORMAL",
+                    "topMap": "BRICK_159",
+                    "topNormal": "BRICK_159_NORMAL",
+                    "mapRatio": 1.5,
+                    "name": "room2_LWall2",
+                    "showArrow": false,
+                    "enableWallOBBs": true,
+                    "isObstacle": true,
+                    "climbable": false,
+                    "position": [-1.5, -1, -5]
+                },
+                {
+                    "type": "VerticalLadder",
+                    "scale": [1, 4.6, 1],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": false,
+                    "climbable": true,
+                    "name": "room2_vertical_ladder_1",
+                    "position": [0, 0.1, -1.26],
+                    "rotationY": 0,
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true
+                },
+                {
+                    "type": "RotatableLadder",
+                    "scale": [
+                        1.6,
+                        3.44,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room2_rotatable_ladder_1",
+                    "position": [
+                        -1.87,
+                        1.4019552852592727,
+                        -1.78
+                    ],
+                    "rotationX": -0.9040805525330626,
+                    "rotationY": -2.405063709248186,
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true
+                },
+                {
+                    "type": "RotatableLadder",
+                    "scale": [
+                        1,
+                        3.05,
+                        1
+                    ],
+                    "bodyBaseSize": 4,
+                    "baseSize": 4,
+                    "map": "METAL_168",
+                    "normalMap": "METAL_168_NORMAL",
+                    "bodyMap": "METAL_168",
+                    "bodyNormalMap": "METAL_168_NORMAL",
+                    "bodyMapRatio": 1.5,
+                    "mapRatio": 1.5,
+                    "noRepeat": false,
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "name": "room2_rotatable_ladder_2",
+                    "position": [
+                        1.11,
+                        0.9068787678312842,
+                        -5.32
+                    ],
+                    "rotationX": -1.1938052083641215,
+                    "rotationY": -2.4975661596038856,
+                    "transparent": false,
+                    "ignoreAimTest": true,
+                    "ignoreFocusTest": true
+                }
+            ],
+            "floors": [
+                {
+                    "type": "OBBPlane",
+                    "width": 10,
+                    "height": 20,
+                    "map": "STONE_165",
+                    "normalMap": "STONE_165_NORMAL",
+                    "roughness": 0.34,
+                    "name": "room2_floor2",
+                    "repeatU": 1.3,
+                    "repeatV": 1,
+                    "repeatModeU": 1002,
+                    "repeatModeV": 1002,
+                    "rotationT": 1.5708,
+                    "receiveShadow": true,
+                    "position": [0, -2.2, 0],
+                    "rotation": [-1.5708, 0, 0]
+                }
+            ],
+            "ceilings": [],
+            "walls": [],
+            "insideWalls": [],
+            "entries": [
+                {
+                    "type": "WoodenDoor1",
+                    "src": "WOODEN_DOOR_1",
+                    "name": "room2_wooden_door_1",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": false,
+                    "climbable": false,
+                    "position": [
+                        0,
+                        -0.75416,
+                        10
+                    ],
+                    "rotationY": 0,
+                    "ignoreTPC": true,
+                    "roomSequence": 1,
+                    "transportType": 1,
+                    "linkTo": "room1_wooden_door_1",
+                    "transportTo": -1
+                },
+                {
+                    "type": "WoodenDoor1",
+                    "src": "WOODEN_DOOR_1",
+                    "name": "room2_wooden_door_2",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": false,
+                    "climbable": false,
+                    "position": [
+                        -5,
+                        -0.75416,
+                        4
+                    ],
+                    "rotationY": 1.5708,
+                    "ignoreTPC": true,
+                    "roomSequence": 1,
+                    "transportType": 1,
+                    "linkTo": "room3_wooden_door_1",
+                    "transportTo": 1
+                }
+            ]
+        },
+        {
+            "type": "InspectorRoom",
+            "width": 20,
+            "height": 9.2,
+            "depth": 20,
+            "baseSize": 4.6,
+            "frontMap": "WOOD_156",
+            "frontNormal": "WOOD_156_NORMAL",
+            "backMap": "WOOD_156",
+            "backNormal": "WOOD_156_NORMAL",
+            "leftMap": "WOOD_186",
+            "leftNormal": "WOOD_186_NORMAL",
+            "rightMap": "METAL_272",
+            "rightNormal": "METAL_272_NORMAL",
+            "repeatU": 2.3,
+            "repeatV": 1.5,
+            "repeatModeU": 1000,
+            "repeatModeV": 1002,
+            "name": "room3",
+            "showArrow": false,
+            "position": [30, 4.6, 4.3],
+            "rotationY": -0.5236,
+            "sequence": 2,
+            "areas": [
+                {
+                    "name": "front_left",
+                    "width": 10,
+                    "height": 0.5,
+                    "depth": 10,
+                    "color": "#aaaaaa",
+                    "position": [5, -4.35, 5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [-3, 1.3, -3],
+                    "cameraTarget": [10, -6.74, 10]
+                },
+                {
+                    "name": "front_right",
+                    "width": 10,
+                    "height": 0.5,
+                    "depth": 10,
+                    "color": "#bbbbbb",
+                    "position": [-5, -4.35, 5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [3, 1.3, -3],
+                    "cameraTarget": [-10, -6.74, 10]
+                },
+                {
+                    "name": "back_left",
+                    "width": 10,
+                    "height": 0.5,
+                    "depth": 10,
+                    "color": "#cccccc",
+                    "position": [5, -4.35, -5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [-3, 1.3, 3],
+                    "cameraTarget": [10, -6.74, -10]
+                },
+                {
+                    "name": "back_right",
+                    "width": 10,
+                    "height": 0.5,
+                    "depth": 10,
+                    "color": "#dddddd",
+                    "position": [-5, -4.35, -5],
+                    "rotation": [0, 0, 0],
+                    "cameraPosition": [3, 1.3, 3],
+                    "cameraTarget": [-10, -6.74, -10]
+                }
+            ],
+            "groups": [
+                {
+                    "type": "WoodenPicnicTable",
+                    "src": "WOODEN_PICNIC_TABLE",
+                    "name": "room3_wooden_picnic_table_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [0, -2, 0]
+                },
+                {
+                    "type": "WoodenSmallTable",
+                    "src": "WOODEN_TABLE",
+                    "name": "room3_wooden_table_1",
+                    "scale": [1.5, 1, 3],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [-2.86, -2, 5.75],
+                    "rotationY": 2.618
+                },
+                {
+                    "type": "WoodenSmallTable",
+                    "src": "WOODEN_TABLE",
+                    "name": "room3_wooden_table_2",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [3, -2, 5]
+                },
+                {
+                    "type": "RoundWoodenTable",
+                    "src": "ROUND_WOODEN_TABLE",
+                    "name": "room3_round_wooden_table_1",
+                    "scale": [1.5, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [3, -2, -3],
+                    "rotationY": 2.3562
+                },
+                {
+                    "type": "PaintedWoodenTable",
+                    "src": "PAINTED_WOODEN_TABLE",
+                    "name": "room3_painted_wooden_table_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [-3, -2, -3.5]
+                },
+                {
+                    "type": "PaintedWoodenNightstand",
+                    "src": "PAINTED_WOODEN_NIGHTSTAND",
+                    "name": "room3_painted_wooden_nightstand_1",
+                    "scale": [1.3, 1.2, 1.3],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [4.8, -2, -6.98],
+                    "rotationY": -0.6632
+                },
+                {
+                    "type": "PaintedWoodenBlueChair",
+                    "src": "PAINTED_WOODEN_BLUE_CHAIR",
+                    "name": "room3_painted_wooden_blue_chair_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [-4.06, -2, 5.11],
+                    "rotationY": 1.6492
+                },
+                {
+                    "type": "PaintedWoodenWhiteChair",
+                    "src": "PAINTED_WOODEN_WHITE_CHAIR",
+                    "name": "room3_painted_wooden_white_chair_1",
+                    "scale": [1.3, 1.1, 1.3],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [-1.53, -2, 6.39],
+                    "rotationY": -1.4402
+                },
+                {
+                    "type": "PaintedWoodenStool",
+                    "src": "PAINTED_WOODEN_STOOL",
+                    "name": "room3_painted_wooden_stool_1",
+                    "scale": [1.3, 1, 1.3],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [-3.72, -2, 7.31],
+                    "rotationY": -1.9024
+                },
+                {
+                    "type": "Sofa03",
+                    "src": "SOFA_03",
+                    "name": "room3_sofa03_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [6, -2, -5.32],
+                    "rotationY": -0.96
+                },
+                {
+                    "type": "PaintedWoodenBlueCabinet",
+                    "src": "PAINTED_WOODEN_BLUE_CABINET",
+                    "name": "room3_painted_wooden_blue_cabinet_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [3.55, -2, -7.41],
+                    "rotationY": -0.05
+                },
+                {
+                    "type": "Shelf01",
+                    "src": "SHELF_01",
+                    "name": "room3_shelf_01_1",
+                    "scale": [1.1, 1.1, 2],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [7.39, -2, -3.32],
+                    "rotationY": -1.2858
+                },
+                {
+                    "type": "PaintedWoodenWhiteCabinet",
+                    "src": "PAINTED_WOODEN_WHITE_CABINET",
+                    "name": "room3_painted_wooden_white_cabinet_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [7.62, -2, -1.6],
+                    "rotationY": -1.5947
+                },
+                {
+                    "type": "Television01",
+                    "src": "TELEVISION_01",
+                    "name": "room3_television_01_1",
+                    "scale": [1.2, 1.3, 1.1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [3, -1, -3],
+                    "rotationY": 2.2689
+                },
+                {
+                    "type": "ModernCeilingLamp01",
+                    "src": "MODERN_CEILING_LAMP_01",
+                    "name": "room3_modern_ceiling_lamp_01_1",
+                    "scale": [1.2, 1.3],
+                    "position": [6.98, 2.43, 7],
+                    "rotationY": 0,
+                    "castShadow": false,
+                    "receiveShadow": false
+                },
+                {
+                    "type": "ModernCeilingLamp01",
+                    "src": "MODERN_CEILING_LAMP_01",
+                    "name": "room3_modern_ceiling_lamp_01_2",
+                    "scale": [1.2, 1.3],
+                    "position": [-6.54, 2.77, -5.69],
+                    "rotationY": 0,
+                    "castShadow": false,
+                    "receiveShadow": false
+                },
+                {
+                    "type": "SecurityLight",
+                    "src": "SECURITY_LIGHT",
+                    "name": "room3_security_light_1",
+                    "scale": [1.2, 1.3, 1.1],
+                    "position": [0, 0.83, -9.78],
+                    "rotationY": 0,
+                    "castShadow": false,
+                    "receiveShadow": false
+                },
+                {
+                    "type": "FancyPictureFrame01",
+                    "src": "FANCY_PICTURE_FRAME_01",
+                    "img": "PORTRAIT_1",
+                    "imgNormal": "PORTRAIT_1_NORMAL",
+                    "mapRatio": 1,
+                    "name": "room3_fancy_picture_fram_01_1",
+                    "scale": [2, 2.5751072961373387, 1.5],
+                    "position": [5.75, -1.7, -9.98],
+                    "rotationY": 0
+                },
+                {
+                    "type": "VintageGrandfatherClock",
+                    "src": "VINTAGE_GRANDFATHER_CLOCK",
+                    "name": "room3_vintage_grandfather_clock_1",
+                    "scale": [1, 1, 1],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": true,
+                    "climbable": true,
+                    "position": [2.43, -2, -7.4],
+                    "rotationY": 0
+                }
+            ],
+            "floors": [
+                {
+                    "type": "OBBPlane",
+                    "width": 20,
+                    "height": 20,
+                    "map": "WOOD_227",
+                    "normalMap": "WOOD_227_NORMAL",
+                    "roughness": 0.5,
+                    "name": "room3_floor3",
+                    "repeatU": 1.5,
+                    "repeatV": 2.8,
+                    "repeatModeU": 1002,
+                    "repeatModeV": 1002,
+                    "receiveShadow": true,
+                    "position": [0, -4.5, 0],
+                    "rotation": [-1.5708, 0, 0]
+                }
+            ],
+            "ceilings": [],
+            "walls": [],
+            "insideWalls": [],
+            "airWalls": [
+                {
+                    "type": "CollisionOBBPlane",
+                    "width": 1.26,
+                    "height": 1,
+                    "name": "air_wall_0",
+                    "receiveShadow": true,
+                    "castShadow": true,
+                    "position": [-2.07, -4, 6.89],
+                    "rotationY": 0.3438,
+                    "color": "#cc4444"
+                },
+                {
+                    "type": "CollisionOBBPlane",
+                    "width": 0.76,
+                    "height": 1,
+                    "name": "air_wall_1",
+                    "receiveShadow": true,
+                    "castShadow": true,
+                    "position": [-3.05, -4, 7.16],
+                    "rotationY": 0.1536,
+                    "color": "#cc6644"
+                },
+                {
+                    "type": "CollisionOBBPlane",
+                    "width": 0.8,
+                    "height": 1,
+                    "name": "air_wall_2",
+                    "receiveShadow": true,
+                    "castShadow": true,
+                    "position": [-4.01, -4, 6.62],
+                    "rotationY": -1.2985
+                },
+                {
+                    "type": "CollisionOBBPlane",
+                    "width": 0.66,
+                    "height": 1,
+                    "name": "air_wall_3",
+                    "receiveShadow": true,
+                    "castShadow": true,
+                    "position": [-4.18, -4, 5.74],
+                    "rotationY": -0.9076
+                }
+            ],
+            "entries": [
+                {
+                    "type": "WoodenDoor1",
+                    "src": "WOODEN_DOOR_1",
+                    "name": "room3_wooden_door_1",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": false,
+                    "climbable": false,
+                    "position": [
+                        -10,
+                        -3.05416,
+                        -5
+                    ],
+                    "rotationY": 1.5708,
+                    "ignoreTPC": true,
+                    "roomSequence": 2,
+                    "transportType": 1,
+                    "linkTo": "room2_wooden_door_2",
+                    "transportTo": 1
+                },
+                {
+                    "type": "WoodenDoor1",
+                    "src": "WOODEN_DOOR_1",
+                    "name": "room3_wooden_door_2",
+                    "scale": [
+                        1.2,
+                        1.2,
+                        1.2
+                    ],
+                    "isObstacle": true,
+                    "enableWallOBBs": true,
+                    "movable": false,
+                    "climbable": false,
+                    "position": [
+                        -10,
+                        -3.05416,
+                        5
+                    ],
+                    "rotationY": 1.5708,
+                    "ignoreTPC": true,
+                    "roomSequence": 2,
+                    "transportType": 1,
+                    "linkTo": "room1_wooden_door_2",
+                    "transportTo": 1
+                }
+            ]
+        }
+    ]
+}
