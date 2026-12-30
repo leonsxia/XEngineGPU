@@ -1,14 +1,14 @@
 import { BoxGeometry, EdgesGeometry, Mesh, LineSegments, Vector3, SphereGeometry } from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
-import { basicMaterials, createBasicMaterial } from '../basic/basicMaterial';
+import { basicMaterials } from '../basic/basicMaterial';
 import { CollisionPlane } from './primitives/CollisionPlane';
 import { CollisionOctagon } from './primitives/CollisionOctagon';
 import { CollisionOBBPlane } from './primitives/CollisionOBBPlane';
 import { CollisionTrianglePlane } from './primitives/CollisionTrianglePlane';
 import { OBBPlane } from './primitives/OBBPlane';
 import { OBBBox } from './primitives/OBBBox';
-import { BF2, violetBlue } from '../basic/colorBase';
-import { CORNOR_RAY_LAYER, PHYSICS_TYPES } from '../utils/constants';
+import { violetBlue } from '../basic/colorBase';
+import { PHYSICS_TYPES } from '../utils/constants';
 import { GLOBALS } from '../../systems/globals';
 
 // create plane with line and rays, only support rotationY for collision for now.
@@ -200,81 +200,16 @@ function createBoundingBox(specs) {
 
 }
 
-function createBoundingFaces(specs) {
+function createDefaultBoundingBox(specs) {
 
-    const { suffix = '', width, height, depth, bbfThickness, gap, showBF, color = null } = specs;
-    const boundingFaceGeometry = new BoxGeometry(width - gap, height, bbfThickness);
-
-    const BBFDepthOffset = depth / 2 - bbfThickness / 2;
-    const BBFWidthOffset = width / 2 - bbfThickness / 2;
-    const boundingFaceMaterial = color ? createBasicMaterial(color) : basicMaterials.boundingFace;
-    const frontBoundingFace = new Mesh(boundingFaceGeometry, boundingFaceMaterial.clone());
-    frontBoundingFace.name = `frontFace${suffix}`;
-    frontBoundingFace.position.set(0, 0, BBFDepthOffset);
-    frontBoundingFace.visible = showBF;
-    frontBoundingFace.layers.enable(CORNOR_RAY_LAYER);
-    frontBoundingFace.material.transparent = true;
-    frontBoundingFace.material.opacity = 0.5;
-
-    const backBoundingFace = new Mesh(boundingFaceGeometry, boundingFaceMaterial.clone());
-    backBoundingFace.name = `backFace${suffix}`;
-    backBoundingFace.position.set(0, 0, - BBFDepthOffset);
-    backBoundingFace.visible = showBF;
-    backBoundingFace.layers.enable(CORNOR_RAY_LAYER);
-    backBoundingFace.material.transparent = true;
-    backBoundingFace.material.opacity = 0.5;
-
-    const leftBoundingFace = new Mesh(boundingFaceGeometry, boundingFaceMaterial.clone());
-    leftBoundingFace.name = `leftFace${suffix}`;
-    leftBoundingFace.position.set(BBFWidthOffset, 0, 0);
-    leftBoundingFace.scale.x = (depth - gap) / (width - gap);
-    leftBoundingFace.rotation.y += Math.PI / 2;
-    leftBoundingFace.visible = showBF;
-    leftBoundingFace.layers.enable(CORNOR_RAY_LAYER);
-    leftBoundingFace.material.transparent = true;
-    leftBoundingFace.material.opacity = 0.5;
-     
-    const rightBoundingFace = new Mesh(boundingFaceGeometry, boundingFaceMaterial.clone());
-    rightBoundingFace.name = `rightFace${suffix}`;
-    rightBoundingFace.position.set(- BBFWidthOffset, 0, 0);
-    rightBoundingFace.scale.x = (depth - gap) / (width - gap);
-    rightBoundingFace.rotation.y += Math.PI / 2;
-    rightBoundingFace.visible = showBF;
-    rightBoundingFace.layers.enable(CORNOR_RAY_LAYER);
-    rightBoundingFace.material.transparent = true;
-    rightBoundingFace.material.opacity = 0.5;
-
-    return { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace };
-
-}
-
-function createDefaultBoundingBoxFaces(specs) {
-
-    const { width, width2, depth, depth2, height, bbfThickness, showBB, showBBW, showBF, gap } = specs;
+    const { width, depth, height, showBB, showBBW } = specs;
 
     const { boundingBoxWire, boundingBox } = createBoundingBox({
         width, height, depth: depth * 2 / 3, showBB, showBBW
     });
 
-    // original bounding faces
-    const { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace } = createBoundingFaces({
-        width, height, depth, bbfThickness, gap, showBF
-    });
-
-    // bounding faces 2
-    const { 
-        frontBoundingFace: frontBoundingFace2, 
-        backBoundingFace: backBoundingFace2, 
-        leftBoundingFace: leftBoundingFace2, 
-        rightBoundingFace: rightBoundingFace2
-    } = createBoundingFaces({
-        width: width2, height, depth: depth2, bbfThickness, gap, showBF, suffix: '2', color: BF2
-    });
-
     return {
-        boundingBox, boundingBoxWire,
-        frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace,
-        frontBoundingFace2, backBoundingFace2, leftBoundingFace2, rightBoundingFace2
+        boundingBox, boundingBoxWire
     };
 
 }
@@ -303,8 +238,7 @@ export {
     createOBBBox,
 
     createBoundingBox,
-    createBoundingFaces,
-    createDefaultBoundingBoxFaces,
+    createDefaultBoundingBox,
     createTofuPushingOBBBox,
     createSovBoundingSphere
 };

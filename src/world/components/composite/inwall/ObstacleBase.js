@@ -1,7 +1,7 @@
 import { Group, MathUtils, Vector3, Layers, Raycaster, ArrowHelper, Quaternion } from 'three';
-import { createOBBBox, createOBBPlane } from '../../physics/collisionHelper';
+import { createOBBPlane } from '../../physics/collisionHelper';
 import { ObstacleMoveable } from '../../movement/ObstacleMoveable';
-import { violetBlue, BF, red } from '../../basic/colorBase';
+import { violetBlue, red } from '../../basic/colorBase';
 import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, OBSTACLE_RAY_LAYER, FRONT_TRIGGER_LAYER, BACK_TRIGGER_LAYER, LEFT_TRIGGER_LAYER, RIGHT_TRIGGER_LAYER, FRONT_FACE_LAYER, BACK_FACE_LAYER, LEFT_FACE_LAYER, RIGHT_FACE_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, BOX_GEOMETRY, PHYSICS_TYPES } from '../../utils/constants';
 import { getVisibleMeshes } from '../../utils/objectHelper';
 import { Logger } from '../../../systems/Logger';
@@ -54,8 +54,6 @@ class ObstacleBase extends ObstacleMoveable {
 
     _scale = [1, 1, 1];
 
-    #bbfThickness = .1;
-    #gap = .1;
     #triWidthPercentage = .6;
     #triHeightPercentage = .85;
     #rayPadding = .2;
@@ -65,7 +63,6 @@ class ObstacleBase extends ObstacleMoveable {
     topOBBs = [];
     bottomOBBs = [];
     triggers = [];
-    boundingFaces = [];
 
     cObjects = [];
     
@@ -73,11 +70,6 @@ class ObstacleBase extends ObstacleMoveable {
     _backTrigger;
     _leftTrigger;
     _rightTrigger;
-
-    _frontBF;
-    _backBF;
-    _leftBF;
-    _rightBF;
 
     // set to false, will not add to room obstacles, so the physics engine will ignore this object.
     isObstacle = false;
@@ -774,12 +766,6 @@ class ObstacleBase extends ObstacleMoveable {
 
     }
 
-    setBoundingFaceVisible(show) {
-
-        this.boundingFaces.forEach(bf => bf.visible = show);
-
-    }
-
     makePlaneConfig(specs) {
         
         const { height, matName, customMat = false, map, normalMap } = specs;
@@ -825,66 +811,6 @@ class ObstacleBase extends ObstacleMoveable {
             this.backRightArrow.visible = show;
 
         }
-
-    }
-
-    createBoundingFaces() {
-
-        const { name, movable } = this.specs;
-
-        if (!movable) return;
-
-        const width = this.box.geometry.parameters.width;
-        const height = this.box.geometry.parameters.height;
-        const depth = this.box.geometry.parameters.depth;
-        const BBFDepthOffset = depth / 2 - this.#bbfThickness / 2;
-        const BBFWidthOffset = width / 2 - this.#bbfThickness / 2;
-        const FBFaceSpecs = { size: { width: width - this.#gap, depth: this.#bbfThickness, height }, color: BF };
-        const LRFaceSpecs = { size: { width: depth - this.#gap, depth: this.#bbfThickness, height }, color: BF };
-
-        const frontFace = this._frontBF = createOBBBox(FBFaceSpecs, `${name}_front_face`, [0, 0, BBFDepthOffset], [0, 0, 0], false, false);
-        const backFace = this._backBF = createOBBBox(FBFaceSpecs, `${name}_back_face`, [0, 0, - BBFDepthOffset], [0, 0, 0], false, false);
-        const leftFace = this._leftBF = createOBBBox(LRFaceSpecs, `${name}_left_face`, [BBFWidthOffset, 0, 0], [0, Math.PI * .5, 0], false, false);
-        const rightFace = this._rightBF = createOBBBox(LRFaceSpecs, `${name}_right_face`, [- BBFWidthOffset, 0, 0], [0, Math.PI * .5, 0], false, false);        
-
-        frontFace.setLayer(FRONT_FACE_LAYER);
-        backFace.setLayer(BACK_FACE_LAYER);
-        leftFace.setLayer(LEFT_FACE_LAYER);
-        rightFace.setLayer(RIGHT_FACE_LAYER);
-
-        this.boundingFaces = [frontFace, backFace, leftFace, rightFace];
-
-        this.group.add(
-            frontFace.mesh,
-            backFace.mesh,
-            leftFace.mesh,
-            rightFace.mesh
-        );
-
-        this.setBoundingFaceVisible(false);
-
-    }
-
-    updateBoundFaces() {
-
-        const { movable } = this.specs;
-
-        if (this.boundingFaces.length === 0 || !movable) return;
-
-        const width = this.box.geometry.parameters.width;
-        const depth = this.box.geometry.parameters.depth;
-
-        const BBFDepthOffset = this.depth / 2 - this.#bbfThickness / 2;
-        const BBFWidthOffset = this.width / 2 - this.#bbfThickness / 2;
-
-        const scaleX = (this.width - this.#gap) / (width - this.#gap);
-        const scaleY = this.scale[1];
-        const scaleZ = (this.depth - this.#gap) / (depth - this.#gap);
-
-        this._frontBF.setScale([scaleX, scaleY, 1]).setPosition([0, 0, BBFDepthOffset]);
-        this._backBF.setScale([scaleX, scaleY, 1]).setPosition([0, 0, - BBFDepthOffset]);
-        this._leftBF.setScale([scaleZ, scaleY, 1]).setPosition([BBFWidthOffset, 0, 0]);
-        this._rightBF.setScale([scaleZ, scaleY, 1]).setPosition([- BBFWidthOffset, 0, 0]);
 
     }
 
@@ -1043,14 +969,6 @@ class ObstacleBase extends ObstacleMoveable {
         }
 
         this.box?.updateOBB(needUpdateMatrixWorld);
-
-        for (let i = 0, il = this.boundingFaces.length; i < il; i++) {
-
-            const bf = this.boundingFaces[i];
-
-            bf.updateOBB(needUpdateMatrixWorld);
-
-        }
 
     }
 

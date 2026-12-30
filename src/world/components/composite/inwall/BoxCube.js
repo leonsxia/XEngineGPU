@@ -75,7 +75,6 @@ class BoxCube extends ObstacleBase {
         if (this.isSimplePhysics) {
 
             this.setTriggers();
-            this.createBoundingFaces();
             this.createRay();
             this.showArrows(false);
 
@@ -169,7 +168,6 @@ class BoxCube extends ObstacleBase {
 
         if (needToUpdateFaceTrigger) {
 
-            this.updateBoundFaces();
             this.updateTriggers();
 
         }

@@ -55,11 +55,6 @@ const WEAPON_ACTION_MAPPING = {
         walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
         runCollisionSize: { width: .65, depth: .9, height: 1.78 },
         attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
-        idleBoundingFaceSize: { width: .6, depth: .75, height: 1.78, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .6, depth: .8, height: 1.78, bbfThickness: .18, gap: .1 },
-        runBoundingFaceSize: { width: .6, depth: .85, height: 1.78, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .6, depth: .7, height: 1.78, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .6, depth: .9, height: 1.78, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .63, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .63, depth: .75, height: 1.78 },
@@ -75,11 +70,6 @@ const WEAPON_ACTION_MAPPING = {
         walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
         runCollisionSize: { width: .65, depth: .9, height: 1.78 },
         attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
-        idleBoundingFaceSize: { width: .6, depth: .75, height: 1.78, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .6, depth: .8, height: 1.78, bbfThickness: .18, gap: .1 },
-        runBoundingFaceSize: { width: .6, depth: .85, height: 1.78, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .6, depth: .7, height: 1.78, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .6, depth: .9, height: 1.78, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -95,11 +85,6 @@ const WEAPON_ACTION_MAPPING = {
         walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
         runCollisionSize: { width: .65, depth: .9, height: 1.78 },
         attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
-        idleBoundingFaceSize: { width: .6, depth: .75, height: 1.78, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .6, depth: .8, height: 1.78, bbfThickness: .18, gap: .1 },
-        runBoundingFaceSize: { width: .6, depth: .85, height: 1.78, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .6, depth: .7, height: 1.78, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .6, depth: .9, height: 1.78, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -115,11 +100,6 @@ const WEAPON_ACTION_MAPPING = {
         walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
         runCollisionSize: { width: .65, depth: .9, height: 1.78 },
         attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
-        idleBoundingFaceSize: { width: .6, depth: .75, height: 1.78, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .6, depth: .8, height: 1.78, bbfThickness: .18, gap: .1 },
-        runBoundingFaceSize: { width: .6, depth: .85, height: 1.78, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .6, depth: .7, height: 1.78, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .6, depth: .9, height: 1.78, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -135,11 +115,6 @@ const WEAPON_ACTION_MAPPING = {
         walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
         runCollisionSize: { width: .65, depth: .9, height: 1.78 },
         attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
-        idleBoundingFaceSize: { width: .6, depth: .75, height: 1.78, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .6, depth: .8, height: 1.78, bbfThickness: .18, gap: .1 },
-        runBoundingFaceSize: { width: .6, depth: .85, height: 1.78, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .6, depth: .7, height: 1.78, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .6, depth: .9, height: 1.78, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -152,7 +127,6 @@ const WEAPON_ACTION_MAPPING = {
         hurt: { body: CLIPS.HIT_RECEIVE, head: CLIPS.HIT_RECEIVE_2 },
         die: CLIPS.DEATH,
         ignoreCollisionBox: true,
-        ignoreBoundingFace: true,
         ignoreBoundingBox: true,
         ignorePushingBox: true
     })
@@ -170,7 +144,7 @@ class SoldierFemale extends CombatPlayerBase {
     constructor(specs) {
 
         const { name, src = GLTF_SRC, receiveShadow = true, castShadow = true, hasBones = true } = specs;
-        const { width = .6, width2 = .6, depth = .8, depth2 = .7, height = 1.78 } = specs;
+        const { width = .6, depth = .8, height = 1.78 } = specs;
         // if collision box's depth is less than bounding face's depth,
         // it will let player harder to push against enemies
         const { collisionSize = { width, depth, height } } = specs;
@@ -258,7 +232,7 @@ class SoldierFemale extends CombatPlayerBase {
 
         const setup = { 
             name, src, receiveShadow, castShadow, hasBones, 
-            width, width2, depth, depth2, height, collisionSize,
+            width, depth, height, collisionSize,
             vel, velEnlarge, rotateR, aimVel, aimTime,
             scale,
             clips: CLIPS,  animationSetting: ANIMATION_SETTINGS,

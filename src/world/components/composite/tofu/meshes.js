@@ -1,7 +1,7 @@
 import { Mesh } from 'three';
 import { createGeometries } from './geometires';
 import { createMaterials } from './materials';
-import { createDefaultBoundingBoxFaces, createTofuPushingOBBBox, createSovBoundingSphere } from '../../physics/collisionHelper';
+import { createDefaultBoundingBox, createTofuPushingOBBBox, createSovBoundingSphere } from '../../physics/collisionHelper';
 
 function createMeshes(size) {
 
@@ -32,18 +32,16 @@ function createMeshes(size) {
 
 function createDefaultBoundingObjectMeshes(size) {
 
-    const { width = .9, width2 = .9, depth = .9, depth2 = .9, height = 1.8 } = size;
+    const { width = .9, depth = .9, height = 1.8 } = size;
 
     const bbSpecs = {
 
-        width, width2, depth, depth2, height,
-        bbfThickness: .18,  // calculated by faster speed = 10 m/s, 30fps needs at least 1/30 * 10 = 0.333 m to cover.
-        gap: .1,
-        showBB: false, showBS: false, showBBW: false, showBF: false
+        width, depth, height,
+        showBB: false, showBS: false, showBBW: false
 
     };
 
-    const bbObjects = createDefaultBoundingBoxFaces(bbSpecs);
+    const bbObjects = createDefaultBoundingBox(bbSpecs);
 
     const pushingObbSpecs = { height, depth, show: false };
     const pushingOBBBox = createTofuPushingOBBBox(pushingObbSpecs);
@@ -57,7 +55,7 @@ function createDefaultBoundingObjectMeshes(size) {
 
 function createSovBoundingSphereMesh(size) {
 
-    const { width = .9, width2 = .9, depth = .9, depth2 = .9, height = 1.8, sovRadius = Math.max(width, width2, depth, depth2, height) } = size;
+    const { width = .9, depth = .9, height = 1.8, sovRadius = Math.max(width, depth, height) } = size;
 
     const sovSphereSpecs = {
         sovRadius, showBS: false

@@ -44,7 +44,7 @@ class CreatureBase extends CustomizedCreatureTofu {
         const { name, currentRoom } = specs;
         const { src, receiveShadow = true, castShadow = true, hasBones = true } = specs;
         const { offsetX, offsetY, offsetZ } = specs;
-        const { width = .9, width2 = .9, depth = .9, depth2 = .9, height = 1.8, sovRadius = Math.max(width, width2, depth, depth2, height) } = specs;
+        const { width = .9, depth = .9, height = 1.8, sovRadius = Math.max(width, depth, height) } = specs;
         const { collisionSize = { width, depth, height } } = specs;
         const { rotateR = .9, vel = 0.7, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5 } = specs;
         const { clips, animationSetting } = specs;
@@ -59,7 +59,7 @@ class CreatureBase extends CustomizedCreatureTofu {
 
         super({ 
             name, 
-            size: { width, width2, depth, depth2, height, sovRadius }, collisionSize, 
+            size: { width, depth, height, sovRadius }, collisionSize, 
             rotateR, vel, turnbackVel, velEnlarge, rotateREnlarge, 
             createDefaultBoundingObjects, enableCollision, typeMapping,
             HPMax, needAimRay, needFocusRay, focusHeight, 

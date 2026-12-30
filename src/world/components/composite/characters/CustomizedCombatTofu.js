@@ -1,9 +1,8 @@
-import { GLOBALS } from "../../../systems/globals";
-import { Logger } from "../../../systems/Logger";
-import { BF, BF2 } from "../../basic/colorBase";
-import { CollisionBox, Tofu } from "../../Models";
-import { createBoundingBox, createBoundingFaces as createBoundingFacesMesh, createTofuPushingOBBBox } from "../../physics/collisionHelper";
-import { PHYSICS_TYPES, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, WEAPONS } from "../../utils/constants";
+import { GLOBALS } from '../../../systems/globals';
+import { Logger } from '../../../systems/Logger';
+import { CollisionBox, Tofu } from '../../Models';
+import { createBoundingBox, createTofuPushingOBBBox } from '../../physics/collisionHelper';
+import { PHYSICS_TYPES, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, WEAPONS } from '../../utils/constants';
 
 const DEBUG = false;
 
@@ -16,7 +15,6 @@ class CustomizedCombatTofu extends Tofu {
     weapons = [];
 
     collisionBoxMap = new Map();
-    boundingFaceMap = new Map();
     boundingBoxMap = new Map();
     pushingBoxMap = new Map();
 
@@ -47,13 +45,6 @@ class CustomizedCombatTofu extends Tofu {
 
         if (!createDefaultBoundingObjects) {
 
-            if (GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE) {
-
-                this.createBoundingFaces();
-                this.switchBoundingFace(initialWeaponType);
-
-            }
-
             this.createBoundingBoxes();
             this.switchBoundingBox(initialWeaponType, this.weaponActionMapping[initialWeaponType].idle.nick);
 
@@ -83,22 +74,6 @@ class CustomizedCombatTofu extends Tofu {
                     this.track(wall.rightArrow);
 
                 }
-
-            }
-
-        }
-
-        for (const mapping of this.boundingFaceMap.values()) {
-
-            const bfaces = mapping.values();
-
-            for (const bf of bfaces) {
-
-                const { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace } = bf;
-                this.track(frontBoundingFace);
-                this.track(backBoundingFace);
-                this.track(leftBoundingFace);
-                this.track(rightBoundingFace);
 
             }
 
@@ -269,103 +244,6 @@ class CustomizedCombatTofu extends Tofu {
 
     }
 
-    createBoundingFaces() {
-
-        const weaponTypes = Object.keys(this.weaponActionMapping);
-        
-        for (let i = 0, il = weaponTypes.length; i < il; i++) {
-
-            const weaponType = weaponTypes[i];
-            const typeMapping = this.weaponActionMapping[weaponType];
-            const {
-                ignoreBoundingFace,
-                idleBoundingFaceSize, walkBoundingFaceSize, runBoundingFaceSize, rotateBoundingFaceSize, attackBoundingFaceSize
-            } = typeMapping;
-
-            if (ignoreBoundingFace) continue;
-
-            const boundingFaces = new Map();
-
-            const setBoundingFace = (size, nick, color) => {
-
-                if (!size) return;
-
-                const { width, depth, height, bbfThickness, gap } = size;
-                const specs = { width, depth, height, bbfThickness, gap, showBF: false, color: color ?? BF };
-                boundingFaces.set(nick, createBoundingFacesMesh(specs));
-
-            };
-
-            setBoundingFace(idleBoundingFaceSize, typeMapping.idle.nick);
-            setBoundingFace(walkBoundingFaceSize, typeMapping.walk.nick);
-            setBoundingFace(runBoundingFaceSize, typeMapping.run.nick);
-            setBoundingFace(rotateBoundingFaceSize, typeMapping.rotate.nick, BF2);
-            setBoundingFace(attackBoundingFaceSize, typeMapping.aim.nick);
-
-            this.boundingFaceMap.set(weaponType, boundingFaces);
-
-        }
-        
-    }
-
-    switchBoundingFace(weaponType) {
-
-        if (this.boundingFaceMap.size === 0) return;
-
-        const typeMapping = this.weaponActionMapping[weaponType];
-        const boundingFaces = this.boundingFaceMap.get(weaponType);
-        const { idleBoundingFaceSize, walkBoundingFaceSize, runBoundingFaceSize, rotateBoundingFaceSize, attackBoundingFaceSize } = typeMapping;
-        let bf;
-
-        if (this.attacking && !this.hurting) {
-
-            bf = boundingFaces.get(typeMapping.aim.nick);
-            this.w = attackBoundingFaceSize.width;
-            this.d = attackBoundingFaceSize.depth;
-
-        } else if (this.isRotating) {
-
-            bf = boundingFaces.get(typeMapping.rotate.nick);
-            this.w = rotateBoundingFaceSize.width;
-            this.d = rotateBoundingFaceSize.depth;
-
-        } else if (this.isForward || this.isBackward) {
-
-            if (this.isAccelerating) {
-
-                bf = boundingFaces.get(typeMapping.run.nick);
-                this.w = runBoundingFaceSize.width;
-                this.d = runBoundingFaceSize.depth;
-
-            } else {
-
-                bf = boundingFaces.get(typeMapping.walk.nick);
-                this.w = walkBoundingFaceSize.width;
-                this.d = walkBoundingFaceSize.depth;
-
-            }
-        } else {
-
-            bf = boundingFaces.get(typeMapping.idle.nick);
-            this.w = idleBoundingFaceSize.width;
-            this.d = idleBoundingFaceSize.depth;
-
-        }
-
-        const currentFaces = this.boundingFaceMesh;
-        for (let i = 0, il = currentFaces.length; i < il; i++) {
-
-            const face = currentFaces[i];
-            this.boundingFaceGroup.remove(face);
-
-        }
-
-        const { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace } = bf;
-        this.boundingFaceGroup.add(frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace);
-        this.boundingFaceMesh = [frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace];
-
-    }
-
     createCollisionBoxes() {
 
         const weaponTypes = Object.keys(this.weaponActionMapping);
@@ -496,30 +374,6 @@ class CustomizedCombatTofu extends Tofu {
 
     }
 
-    showBF(show) {
-
-        this._showBF = show;
-
-        for (const mapping of this.boundingFaceMap.values()) {
-
-            const bfaces = mapping.values();
-
-            for (const bf of bfaces) {
-
-                const { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace } = bf;
-                frontBoundingFace.visible = show;
-                backBoundingFace.visible = show;
-                leftBoundingFace.visible = show;
-                rightBoundingFace.visible = show;
-
-                this.enablePickLayers(frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace);
-
-            }
-
-        }
-
-    }
-
     showPushingBox(show) {
 
         this._showPushingBox = show;
@@ -584,27 +438,12 @@ class CustomizedCombatTofu extends Tofu {
         this.switchCollisionBox(weaponType, action, forceEvent);
         this.switchBoundingBox(weaponType, action);
         this.switchPushingBox(weaponType);
-        this.switchBoundingFace(weaponType);
 
         // this is a must call !!!
         // due to this lost of obb update will call wrong obb from boundingBoxMesh of last state
         // must ensure the current boundingBoxMesh obb is up to date
         // otherwise it will have misplaced height when on obstacle tops and change state
         this.updateAccessories();
-
-        // this.#logger.log(
-        //     `current collision box map:`, this.collisionBoxMap.get(weaponType),
-        //     `current collision box: ${this.collisionBox.group.uuid}`,
-        //     `current walls:`, this.walls,
-        //     `current boudning faces map:`, this.boundingFaceMap.get(weaponType),
-        //     `current bounding faces`, this.boundingFaceMesh,
-        //     `current bounding box map:`, this.boundingBoxMap.get(weaponType),
-        //     `current bounding box: ${this.boundingBoxMesh.uuid}`,
-        //     `current bounding box wire: ${this.boundingBoxWireMesh.uuid}`,
-        //     `current pushing box map:`, this.pushingBoxMap.get(weaponType),
-        //     `current pushing box: ${this.pushingOBBBoxMesh.uuid}`,
-        //     `current action: ${action}`
-        // );
 
     }
 

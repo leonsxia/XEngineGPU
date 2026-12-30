@@ -695,16 +695,6 @@ export default class MenuPanel extends Panel {
 
                     });
 
-                controllers.ctl_player_bf = folders.folder_player_custom_helpers
-                    .add({ BF: GUI_OPTIONS.SHOW_HIDE[1] }, 'BF')
-                    .options(GUI_OPTIONS.SHOW_HIDE)
-                    .name('Bounding-faces')
-                    .onChange(value => {
-
-                        $scene.showPlayerBF.call($scene, value);
-
-                    });
-
                 controllers.ctl_player_cbox = folders.folder_player_custom_helpers
                     .add({ CBox: GUI_OPTIONS.SHOW_HIDE[1] }, 'CBox')
                     .options(GUI_OPTIONS.SHOW_HIDE)
@@ -895,16 +885,6 @@ export default class MenuPanel extends Panel {
                     .onChange(value => {
 
                         $scene.showEnemyBBW.call($scene, value);
-
-                    });
-
-                controllers.ctl_enemy_bf = folders.folder_enemy_custom_helpers
-                    .add({ BF: GUI_OPTIONS.SHOW_HIDE[1] }, 'BF')
-                    .options(GUI_OPTIONS.SHOW_HIDE)
-                    .name('Bounding-faces')
-                    .onChange(value => {
-
-                        $scene.showEnemyBF.call($scene, value);
 
                     });
 

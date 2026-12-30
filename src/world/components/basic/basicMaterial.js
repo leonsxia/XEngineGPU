@@ -11,17 +11,13 @@ function createBasicMaterials() {
 
     const sovBoundingSphere = new MeshStandardMaterial({ color: Color.BS });
 
-    const boundingFace = new MeshStandardMaterial({ color: Color.BF });
-
-    const boundingFace2 = new MeshStandardMaterial({ color: Color.BF2 });
-
     const boundingBoxWire = new LineBasicMaterial({ color: Color.BBW });
 
     const dark = new MeshBasicMaterial({ color: Color.black });
 
     return {
         basic, standard,
-        boundingBox, sovBoundingSphere, boundingFace, boundingFace2, boundingBoxWire,
+        boundingBox, sovBoundingSphere, boundingBoxWire,
         dark
     };
 

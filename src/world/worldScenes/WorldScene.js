@@ -1088,7 +1088,6 @@ class WorldScene {
                 this.showPlayerBBHelper(cmdHide)
                     .showPlayerBB(cmdHide)
                     .showPlayerBBW(cmdHide)
-                    .showPlayerBF(cmdHide)
                     .showPlayerCBox(cmdHide)
                     .showPlayerCBoxArrows(cmdHide)
                     .showPlayerPushingBox(cmdHide)
@@ -1369,18 +1368,6 @@ class WorldScene {
 
     }
 
-    showPlayerBF(show) {
-
-        if (!this.player) return this;
-
-        const s = show === GUI_STRINGS.show;
-
-        this.player.showBF(s);
-
-        return this;
-
-    }
-
     showPlayerCBox(show) {
 
         if (!this.player) return this;
@@ -1584,24 +1571,6 @@ class WorldScene {
             if (enemy.disposed) continue;
 
             enemy.showBBW(s);
-
-        }
-
-        return this;
-
-    }
-
-    showEnemyBF(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        for (let i = 0, il = this.enemies.length; i < il; i++) {
-
-            const enemy = this.enemies[i];
-
-            if (enemy.disposed) continue;
-
-            enemy.showBF(s);
 
         }
 

@@ -18,13 +18,6 @@ class WeaponActionMapping {
     runCollisionSize;
     attackCollisionSize;
 
-    ignoreBoundingFace = false;
-    idleBoundingFaceSize;
-    walkBoundingFaceSize;
-    runBoundingFaceSize;
-    rotateBoundingFaceSize;
-    attackBoundingFaceSize;
-
     ignoreBoundingBox = false;
     idleBoundingBoxSize;
     walkBoundingBoxSize;
@@ -41,7 +34,6 @@ class WeaponActionMapping {
         const { ignoreCollisionBox = false, idleCollisionSize, walkCollisionSize, runCollisionSize, attackCollisionSize } = specs;
         const { ignoreBoundingBox = false, idleBoundingBoxSize, walkBoundingBoxSize, runBoundingBoxSize, attackBoundingBoxSize } = specs;
         const { ignorePushingBox = false, pushingBoxSize } = specs;
-        const { ignoreBoundingFace = false, idleBoundingFaceSize, walkBoundingFaceSize, runBoundingFaceSize, rotateBoundingFaceSize, attackBoundingFaceSize } = specs;
 
         this.name = name;
         this.idle = idle;
@@ -59,13 +51,6 @@ class WeaponActionMapping {
         this.walkCollisionSize = walkCollisionSize;
         this.runCollisionSize = runCollisionSize;
         this.attackCollisionSize = attackCollisionSize;
-
-        this.ignoreBoundingFace = ignoreBoundingFace;
-        this.idleBoundingFaceSize = idleBoundingFaceSize;
-        this.walkBoundingFaceSize = walkBoundingFaceSize;
-        this.runBoundingFaceSize = runBoundingFaceSize;
-        this.rotateBoundingFaceSize = rotateBoundingFaceSize;
-        this.attackBoundingFaceSize = attackBoundingFaceSize;
 
         this.ignoreBoundingBox = ignoreBoundingBox;
         this.idleBoundingBoxSize = idleBoundingBoxSize;

@@ -1,7 +1,7 @@
 import { Group, Box3, Box3Helper, Raycaster, ArrowHelper, Vector3, Quaternion } from 'three';
 import { createMeshes, createDefaultBoundingObjectMeshes, createSovBoundingSphereMesh } from './meshes';
 import { Moveable2D } from '../../movement/Moveable2D';
-import { orange, BF, BF2, green, yellow, red } from '../../basic/colorBase';
+import { orange, green, yellow, red } from '../../basic/colorBase';
 import { CAMERA_RAY_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, TOFU_RAY_LAYER } from '../../utils/constants';
 import { CollisionBox, RapierContainer } from '../../Models';
 import { ResourceTracker } from '../../../systems/ResourceTracker';
@@ -46,7 +46,6 @@ class TofuBase extends Moveable2D {
 
     name = '';
     group;
-    boundingFaceGroup;
     meshes;
     boundingObjects;
 
@@ -56,8 +55,6 @@ class TofuBase extends Moveable2D {
     boundingBoxMesh;
     boundingBoxWireMesh;
     pushingOBBBoxMesh;
-    boundingFaceMesh = []
-    boundingFace2Mesh = [];
     sovBoundingSphereMesh;
 
     boundingBox;
@@ -93,10 +90,8 @@ class TofuBase extends Moveable2D {
     _collisionSize;
     collisionBox;
     walls = [];
-    _useCustomBoundingFaces = false;
     
     _size;
-    _showBF = false;
     _showBBHelper = false;
     _showBB = false;
     _showBBW = false;
@@ -148,8 +143,6 @@ class TofuBase extends Moveable2D {
     _cachedHeight;
     _cachedDepth;
 
-    _cornors = [];
-
     // resource tracker
     resTracker = new ResourceTracker();
     track = this.resTracker.track.bind(this.resTracker);
@@ -168,8 +161,8 @@ class TofuBase extends Moveable2D {
 
         specs.size = specs.size || {};
         const { name, size: {
-            width = .9, width2 = .9, depth = .9, depth2 = .9, height = 1.8,
-            sovRadius: sovRadius = Math.max(width, width2, depth, depth2, height)
+            width = .9, depth = .9, height = 1.8,
+            sovRadius: sovRadius = Math.max(width, depth, height)
         }} = specs;
         const { 
             rotateR = .9, vel = 1.34, stoodTurningVel = 1.5, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5, climbingVel = 1.34, rayPaddiing = RAY_PADDING,
@@ -183,9 +176,8 @@ class TofuBase extends Moveable2D {
         const { ignoreInSightObstacles = false } = specs;
         const { enableTofuMeshes = true } = specs;
 
-        this._size = { width, width2, depth, depth2, height, sovRadius };
+        this._size = { width, depth, height, sovRadius };
         this._collisionSize = collisionSize;
-        this._useCustomBoundingFaces = !createDefaultBoundingObjects;
         this._ignoreInSightObstacles = ignoreInSightObstacles;
 
         this.#sightOfView = sovRadius;
@@ -216,9 +208,6 @@ class TofuBase extends Moveable2D {
         this.group.isTofu = true;
         this.group.father = this;
         this.group.name = name;
-        this.boundingFaceGroup = new Group();
-        this.boundingFaceGroup.name = `${name}-bounding-face-group`;
-        this.group.add(this.boundingFaceGroup);
 
         // default collision box
         if (enableDefaultCBox) {
@@ -252,9 +241,7 @@ class TofuBase extends Moveable2D {
             this.boundingObjects = createDefaultBoundingObjectMeshes(this._size);
             const {
                 bbObjects: {
-                    boundingBox, boundingBoxWire,
-                    frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace,
-                    frontBoundingFace2, backBoundingFace2, leftBoundingFace2, rightBoundingFace2
+                    boundingBox, boundingBoxWire
                 },
                 pushingOBBBox
             } = this.boundingObjects;
@@ -267,9 +254,6 @@ class TofuBase extends Moveable2D {
             this.boundingBoxMesh = boundingBox;
             this.boundingBoxWireMesh = boundingBoxWire;
             this.pushingOBBBoxMesh = pushingOBBBox;
-            this.boundingFaceMesh = [frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace];
-            this.boundingFace2Mesh = [frontBoundingFace2, backBoundingFace2, leftBoundingFace2, rightBoundingFace2]
-            this.boundingFaceGroup.add(...this.boundingFaceMesh);
             
         }
 
@@ -282,8 +266,6 @@ class TofuBase extends Moveable2D {
         this.#w = width;
         this.#d = depth;
         this.#h = height;
-
-        this._cornors.push(this.leftCorVec3, this.rightCorVec3, this.leftBackCorVec3, this.rightBackCorVec3);
 
         this.boundingBox = new Box3();
         this.boundingBoxHelper = new Box3Helper(this.boundingBox, 0x00ff00);
@@ -312,112 +294,6 @@ class TofuBase extends Moveable2D {
 
     }
 
-    get activeBoundingFace() {
-
-        if (this._useCustomBoundingFaces) {
-
-            return this.boundingFaceMesh;
-
-        } else {
-
-            return this.boundingFaceGroup.children;
-
-        }
-
-    }
-
-    switchBoundingFace() {
-
-        if (this.isRotating) {
-            
-            this.boundingFaceGroup.remove(...this.boundingFaceMesh);
-            this.boundingFaceGroup.add(...this.boundingFace2Mesh);
-            this.#w = this._size.width2;
-            this.#d = this._size.depth2;
-
-        } else {
-
-            this.boundingFaceGroup.remove(...this.boundingFace2Mesh);
-            this.boundingFaceGroup.add(...this.boundingFaceMesh);
-            this.#w = this._size.width;
-            this.#d = this._size.depth;
-
-        }
-
-    }
-
-    movingLeft(val) {
-
-        super.movingLeft(val);
-
-        if (!this._useCustomBoundingFaces) {
-
-            this.switchBoundingFace();
-
-        }
-
-    }
-
-    movingRight(val) {
-
-        super.movingRight(val);
-
-        if (!this._useCustomBoundingFaces) {
-
-            this.switchBoundingFace();
-
-        }
-
-    }
-
-    movingForward(val) {
-
-        super.movingForward(val);
-
-        if (!this._useCustomBoundingFaces) {
-
-            this.switchBoundingFace();
-
-        }
-
-    }
-
-    movingBackward(val) {
-
-        super.movingBackward(val);
-
-        if (!this._useCustomBoundingFaces) {
-
-            this.switchBoundingFace();
-
-        }
-
-    }
-
-    gunPoint(val) {
-
-        super.gunPoint(val);
-
-        if (!this._useCustomBoundingFaces) {
-
-            this.switchBoundingFace();
-
-        }
-
-    }
-
-    melee(val) {
-
-        super.melee(val);
-
-        if (!this._useCustomBoundingFaces) {
-
-            this.switchBoundingFace();
-
-        }
-        
-    }
-
     get obb() {
 
         return this.boundingBoxMesh.userData.obb;
@@ -444,49 +320,6 @@ class TofuBase extends Moveable2D {
     get scale() {
 
         return this.group.scale;
-
-    }
-
-    get w() {
-
-        return this.#w;
-
-    }
-
-    get d() {
-
-        return this.#d;
-
-    }
-
-    onBasicSizeChanged() {
-
-        this._cornors[0].set(this.#w * .5, 0, this.#d * .5);
-        this._cornors[1].set(- this.#w * .5, 0, this.#d * .5);
-        this._cornors[2].set(this.#w * .5, 0, - this.#d * .5);
-        this._cornors[3].set(- this.#w * .5, 0, - this.#d * .5);
-
-    }
-
-    /**
-     * @param {number} val
-     */
-    set w(val) {
-
-        this.#w = val;
-        this._cachedWidth = this.#w * this.group.scale.x;
-        this.onBasicSizeChanged();
-
-    }
-
-    /**
-     * @param {number} val
-     */
-    set d(val) {
-
-        this.#d = val;
-        this._cachedDepth = this.#d * this.group.scale.z;
-        this.onBasicSizeChanged();
 
     }
 
@@ -544,30 +377,6 @@ class TofuBase extends Moveable2D {
         this.group.getWorldPosition(_v1);
 
         return _v1.y + this.height * .5;
-
-    }
-
-    get leftCorVec3() {
-
-        return new Vector3(this.#w * .5, 0, this.#d * .5);
-
-    }
-
-    get rightCorVec3() {
-
-        return new Vector3(- this.#w * .5, 0, this.#d * .5);
-
-    }
-
-    get leftBackCorVec3() {
-
-        return new Vector3(this.#w * .5, 0, - this.#d * .5);
-
-    }
-
-    get rightBackCorVec3() {
-
-        return new Vector3(- this.#w * .5, 0, - this.#d * .5);
 
     }
 
@@ -816,18 +625,6 @@ class TofuBase extends Moveable2D {
         this._showBBW = show ?? this._showBBW;
 
         this.boundingBoxWireMesh.visible = this._showBBW;
-
-        return this;
-
-    }
-
-    showBF(show) {
-
-        this._showBF = show ?? this._showBF;
-
-        this.boundingFaceMesh.forEach(bf => bf.visible = show);
-        this.boundingFace2Mesh.forEach(bf2 => bf2.visible = show);
-        this.enablePickLayers(...this.boundingFaceMesh, ...this.boundingFace2Mesh);
 
         return this;
 
@@ -1200,65 +997,11 @@ class TofuBase extends Moveable2D {
 
     }
 
-    updateBoundingFaces(needUpdateParentMatrixWorld = true) {
-
-        if (!this.boundingFaceGroup) return this;
-
-        if (needUpdateParentMatrixWorld) {
-
-            this.boundingFaceGroup.updateWorldMatrix(true, true);
-
-        } else {
-
-            this.boundingFaceGroup.updateWorldMatrix(false, true)
-
-        }
-
-        return this;
-
-    }
-
     updateAccessories(needUpdateMatrixWorld = true) {
         
         this.updateOBB(needUpdateMatrixWorld);
         this.updateRay(false);
         this.updateWalls(false);
-        this.updateBoundingFaces(false);
-
-    }
-
-    setBFColor(color, face) {
-
-        const find = this.activeBoundingFace.find(bf => bf.name.includes(face));
-
-        if (find) find.material.color.set(color);
-
-        return this;
-
-    }
-
-    resetBFColor() {
-
-        if (this._useCustomBoundingFaces) {
-
-            if (this.isRotating && !this.attacking) {
-
-                this.boundingFaceMesh.forEach(bf => bf.material.color.set(BF2));
-
-            } else {
-
-                this.boundingFaceMesh.forEach(bf => bf.material.color.set(BF));
-
-            }
-
-        } else {
-
-            this.boundingFaceMesh.forEach(bf => bf.material.color.set(BF));
-            this.boundingFace2Mesh.forEach(bf2 => bf2.material.color.set(BF2));
-
-        }
-
-        return this;
 
     }
 

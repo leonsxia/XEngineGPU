@@ -1,7 +1,6 @@
 import { GLOBALS } from "../../../systems/globals";
-import { BF2 } from "../../basic/colorBase";
 import { CollisionBox, Tofu } from "../../Models";
-import { createBoundingBox, createBoundingFaces as createBoundingFacesMesh, createTofuPushingOBBBox } from "../../physics/collisionHelper";
+import { createBoundingBox, createTofuPushingOBBBox } from "../../physics/collisionHelper";
 import { PHYSICS_TYPES, TOFU_AIM_LAYER } from "../../utils/constants";
 
 class CustomizedCreatureTofu extends Tofu {
@@ -12,7 +11,6 @@ class CustomizedCreatureTofu extends Tofu {
 
     collisionBoxes = new Map();
     boundingBoxes = new Map();
-    boundingFaces = new Map();
 
     onBeforeCollisionBoxChanged = [];
     onCollisionBoxChanged = [];
@@ -37,13 +35,6 @@ class CustomizedCreatureTofu extends Tofu {
         }
         
         if (!createDefaultBoundingObjects) {
-
-            if (GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE) {
-
-                this.createBoundingFaces();
-                this.switchBoundingFace();
-
-            }
 
             this.createBoundingBoxes();
             this.switchBoundingBox(this.typeMapping.idle.nick);
@@ -77,16 +68,6 @@ class CustomizedCreatureTofu extends Tofu {
             const { boundingBox, boundingBoxWire } = bb;
             this.track(boundingBox);
             this.track(boundingBoxWire);
-
-        }
-
-        for (const bf of this.boundingFaces.values()) {
-
-            const { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace } = bf;
-            this.track(frontBoundingFace);
-            this.track(backBoundingFace);
-            this.track(leftBoundingFace);
-            this.track(rightBoundingFace);
 
         }
 
@@ -175,85 +156,6 @@ class CustomizedCreatureTofu extends Tofu {
         this.group.add(boundingBox, boundingBoxWire);
         this.boundingBoxMesh = boundingBox;
         this.boundingBoxWireMesh = boundingBoxWire;
-
-    }
-
-    createBoundingFaces() {
-
-        const { idleBoundingFaceSize, walkBoundingFaceSize, rotateBoundingFaceSize, attackBoundingFaceSize } = this.typeMapping;
-        const idleBFSpecs = {
-            width: idleBoundingFaceSize.width, depth: idleBoundingFaceSize.depth, height: idleBoundingFaceSize.height,
-            bbfThickness: idleBoundingFaceSize.bbfThickness, gap: idleBoundingFaceSize.gap,
-            showBF: false
-        };
-        const walkBFSpecs = {
-            width: walkBoundingFaceSize.width, depth: walkBoundingFaceSize.depth, height: walkBoundingFaceSize.height,
-            bbfThickness: walkBoundingFaceSize.bbfThickness, gap: walkBoundingFaceSize.gap,
-            showBF: false
-        };
-        const rotateBFSpecs = {
-            width: rotateBoundingFaceSize.width, depth: rotateBoundingFaceSize.depth, height: rotateBoundingFaceSize.height,
-            bbfThickness: rotateBoundingFaceSize.bbfThickness, gap: rotateBoundingFaceSize.gap,
-            showBF: false, color: BF2
-        };
-        const attackBFSpecs = {
-            width: attackBoundingFaceSize.width, depth: attackBoundingFaceSize.depth, height: attackBoundingFaceSize.height,
-            bbfThickness: attackBoundingFaceSize.bbfThickness, gap: attackBoundingFaceSize.gap,
-            showBF: false
-        }
-
-        this.boundingFaces.clear();
-        this.boundingFaces.set(this.typeMapping.idle.nick, createBoundingFacesMesh(idleBFSpecs));
-        this.boundingFaces.set(this.typeMapping.walk.nick, createBoundingFacesMesh(walkBFSpecs));
-        this.boundingFaces.set(this.typeMapping.rotate.nick, createBoundingFacesMesh(rotateBFSpecs));
-        this.boundingFaces.set(this.typeMapping.attack.nick, createBoundingFacesMesh(attackBFSpecs));
-
-    }
-
-    switchBoundingFace() {
-
-        if (this.boundingFaces.size === 0) return;
-
-        const { idleBoundingFaceSize, walkBoundingFaceSize, rotateBoundingFaceSize, attackBoundingFaceSize } = this.typeMapping;
-        let bf;
-
-        if (this.isRotating) {
-
-            bf = this.boundingFaces.get(this.typeMapping.rotate.nick);
-            this.w = rotateBoundingFaceSize.width;
-            this.d = rotateBoundingFaceSize.depth;
-
-        } else if (this.isForward) {
-
-            bf = this.boundingFaces.get(this.typeMapping.walk.nick);
-            this.w = walkBoundingFaceSize.width;
-            this.d = walkBoundingFaceSize.depth;
-
-        } else if (this.attacking) {
-
-            bf = this.boundingFaces.get(this.typeMapping.attack.nick);
-            this.w = attackBoundingFaceSize.width;
-            this.d = attackBoundingFaceSize.depth;
-
-        } else {
-
-            bf = this.boundingFaces.get(this.typeMapping.idle.nick);
-            this.w = idleBoundingFaceSize.width;
-            this.d = idleBoundingFaceSize.depth;
-
-        }
-
-        const currentFaces = this.boundingFaceMesh;
-        for (let i = 0, il = currentFaces.length; i < il; i++) {
-
-            const face = currentFaces[i];
-            this.boundingFaceGroup.remove(face);
-
-        }
-
-        const { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace } = bf;
-        this.boundingFaceGroup.add(frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace);
-        this.boundingFaceMesh = [frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace];
 
     }
 
@@ -375,24 +277,6 @@ class CustomizedCreatureTofu extends Tofu {
 
     }
 
-    showBF(show) {
-
-        this._showBF = show;
-
-        for (const bf of this.boundingFaces.values()) {
-
-            const { frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace } = bf;
-            frontBoundingFace.visible = show;
-            backBoundingFace.visible = show;
-            leftBoundingFace.visible = show;
-            rightBoundingFace.visible = show;
-
-            this.enablePickLayers(frontBoundingFace, backBoundingFace, leftBoundingFace, rightBoundingFace);
-
-        }
-
-    }
-
     doBeforeCollisionBoxChangedEvents() {
 
         for (let i = 0, il = this.onBeforeCollisionBoxChanged.length; i < il; i++) {
@@ -430,7 +314,6 @@ class CustomizedCreatureTofu extends Tofu {
 
         const action = this.currentAction;
 
-        this.switchBoundingFace();
         this.switchCollisionBox(action, forceEvent);
         this.switchBoundingBox(action);
 

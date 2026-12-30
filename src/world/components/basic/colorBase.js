@@ -22,8 +22,6 @@ const moonlitAsteroidMedium = '#203A43';
 const moonlitAsteroidHeavy = '#0F2027';
 const BB = '#ffffff';
 const BS = '#FFC72C';
-const BF = '#FFD700';
-const BF2 = '#FF6347';
 const BBW = '#00ff00';
 const intersect = '#FF2400';
 const specular = '#111111';
@@ -124,8 +122,6 @@ export {
     moonlitAsteroidHeavy,   
     BB,
     BS,
-    BF,
-    BF2,
     BBW,
     intersect,
     specular,

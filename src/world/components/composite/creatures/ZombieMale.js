@@ -39,10 +39,6 @@ const ZOMBIE_TYPES_MAPPING = {
         idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
         walkCollisionSize: { width: .63, depth: .9, height: 1.8 },
         attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
-        idleBoundingFaceSize: { width: .63, depth: .6, height: 1.8, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .63, depth: .9, height: 1.8, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .63, depth: .7, height: 1.8, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .63, depth: .7, height: 1.8, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -74,10 +70,6 @@ const ZOMBIE_TYPES_MAPPING = {
         idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
         walkCollisionSize: { width: .63, depth: .9, height: 1.8 },
         attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
-        idleBoundingFaceSize: { width: .63, depth: .6, height: 1.8, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .63, depth: .9, height: 1.8, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .63, depth: .7, height: 1.8, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .63, depth: .7, height: 1.8, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -109,10 +101,6 @@ const ZOMBIE_TYPES_MAPPING = {
         idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
         walkCollisionSize: { width: .63, depth: 1.17, height: 0.8 },
         attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
-        idleBoundingFaceSize: { width: .63, depth: .6, height: 1.8, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .63, depth: 1.12, height: 1.8, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .63, depth: 1.07, height: 1.8, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .63, depth: .7, height: 1.8, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: 1.12, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -144,10 +132,6 @@ const ZOMBIE_TYPES_MAPPING = {
         idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
         walkCollisionSize: { width: .63, depth: 1.12, height: 0.8 },
         attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
-        idleBoundingFaceSize: { width: .63, depth: .6, height: 1.8, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .63, depth: 1.12, height: 1.8, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .63, depth: 1.07, height: 1.8, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .63, depth: .7, height: 1.8, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: 1.12, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -183,7 +167,7 @@ class ZombieMale extends CreatureBase {
     constructor(specs) {
 
         const { name, src = GLTF_SRC, receiveShadow = true, castShadow = true, hasBones = true, currentRoom } = specs;
-        const { width = .63, width2 = .63, depth = .9, depth2 = .7, height = 1.8 } = specs;
+        const { width = .63, depth = .9, height = 1.8 } = specs;
         const { collisionSize = { width, depth: .7, height } } = specs;
         const { vel = .37, rotateR = 1.1 } = specs;
         const { scale = [1, 1, 1], gltfScale = [.4, .4, .4] } = specs;
@@ -211,7 +195,7 @@ class ZombieMale extends CreatureBase {
 
         const setup = { 
             name, src, receiveShadow, castShadow, hasBones, currentRoom,
-            width, width2, depth, depth2, height, collisionSize,
+            width, depth, height, collisionSize,
             vel, rotateR,
             scale, gltfScale,
             clips: CLIPS,  animationSetting: animationSetting,

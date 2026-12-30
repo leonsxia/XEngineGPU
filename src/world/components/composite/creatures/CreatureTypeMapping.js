@@ -18,11 +18,6 @@ class CreatureTypeMapping {
     walkCollisionSize;
     attackCollisionSize;
 
-    idleBoundingFaceSize;
-    walkBoundingFaceSize;
-    rotateBoundingFaceSize;
-    attackBoundingFaceSize;
-
     idleBoundingBoxSize;
     walkBoundingBoxSize;
     attackBoundingBoxSize;
@@ -43,7 +38,6 @@ class CreatureTypeMapping {
         const { name } = specs;
         const { idle, walk, walkTimeScale, rotate, attack, hurt, die, idleToWalk, walkToIdle } = specs;
         const { idleCollisionSize, walkCollisionSize, attackCollisionSize } = specs;
-        const { idleBoundingFaceSize, walkBoundingFaceSize, rotateBoundingFaceSize, attackBoundingFaceSize } = specs;
         const { idleBoundingBoxSize, walkBoundingBoxSize, attackBoundingBoxSize } = specs;
         const { rapierInstanceSize } = specs;
         const { pushingBoxSize } = specs;
@@ -65,11 +59,6 @@ class CreatureTypeMapping {
         this.idleCollisionSize = idleCollisionSize;
         this.walkCollisionSize = walkCollisionSize;
         this.attackCollisionSize = attackCollisionSize;
-
-        this.idleBoundingFaceSize = idleBoundingFaceSize;
-        this.walkBoundingFaceSize = walkBoundingFaceSize;
-        this.rotateBoundingFaceSize = rotateBoundingFaceSize;
-        this.attackBoundingFaceSize = attackBoundingFaceSize;
 
         this.idleBoundingBoxSize = idleBoundingBoxSize;
         this.walkBoundingBoxSize = walkBoundingBoxSize;

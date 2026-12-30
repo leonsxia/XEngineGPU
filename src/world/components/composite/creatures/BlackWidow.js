@@ -33,10 +33,6 @@ const BLACK_WIDOW_TYPES_MAPPING = {
         idleCollisionSize: { width: .68, depth: .7, height: .75 },
         walkCollisionSize: { width: .68, depth: 1.1, height: .75 },
         attackCollisionSize: { width: .68, depth: .8, height: .75 },
-        idleBoundingFaceSize: { width: .68, depth: .7, height: .75, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .68, depth: 1, height: .75, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .68, depth: .8, height: .75, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .68, depth: .8, height: .75, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .68, depth: .5, height: .75 },
         walkBoundingBoxSize: { width: .68, depth: .85, height: .75 },
         attackBoundingBoxSize: { width: .68, depth: .85, height: .75 },
@@ -62,10 +58,6 @@ const BLACK_WIDOW_TYPES_MAPPING = {
         idleCollisionSize: { width: .39, depth: .4, height: .75 },
         walkCollisionSize: { width: .39, depth: .55, height: .75 },
         attackCollisionSize: { width: .39, depth: .45, height: .75 },
-        idleBoundingFaceSize: { width: .39, depth: .4, height: .75, bbfThickness: .18, gap: .1 },
-        walkBoundingFaceSize: { width: .39, depth: .55, height: .75, bbfThickness: .18, gap: .1 },
-        rotateBoundingFaceSize: { width: .39, depth: .45, height: .75, bbfThickness: .18, gap: .1 },
-        attackBoundingFaceSize: { width: .39, depth: .45, height: .75, bbfThickness: .18, gap: .1 },
         idleBoundingBoxSize: { width: .39, depth: .3, height: .75 },
         walkBoundingBoxSize: { width: .39, depth: .475, height: .75 },
         attackBoundingBoxSize: { width: .39, depth: .475, height: .75 },
@@ -103,7 +95,7 @@ class BlackWidow extends CreatureBase {
         const { characterControllerSettings } = specs;
         const { physics = {} } = specs;
         const { ignoreInSightObstacles = false } = specs;
-        let width, width2, depth, depth2, height;
+        let width, depth, height;
         let gltfScale, offsetY;
 
         const animationSetting = Object.assign({}, ANIMATION_SETTINGS);
@@ -113,15 +105,15 @@ class BlackWidow extends CreatureBase {
         animationSetting.IDLE_TO_WALK = typeMapping.idleToWalk;
         animationSetting.WALK_TO_IDLE = typeMapping.walkToIdle;
         animationSetting.WALK_TIMESCALE = typeMapping.walkTimeScale;
-        width = width2 = typeMapping.idleBoundingFaceSize.width;
-        depth = depth2 = typeMapping.idleBoundingFaceSize.depth;
-        height = typeMapping.idleBoundingFaceSize.height;
+        width = typeMapping.idleBoundingBoxSize.width;
+        depth = typeMapping.idleBoundingBoxSize.depth;
+        height = typeMapping.idleBoundingBoxSize.height;
         gltfScale = typeMapping.gltfScale;
         offsetY = typeMapping.offset[1];
 
         const setup = { 
             name, src, receiveShadow, castShadow, hasBones, currentRoom,
-            offsetY, width, width2, depth, depth2, height,
+            offsetY, width, depth, height,
             vel, rotateR,
             scale, gltfScale,
             clips: CLIPS,  animationSetting: animationSetting,
