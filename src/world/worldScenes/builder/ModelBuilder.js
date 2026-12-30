@@ -2,7 +2,7 @@ import {
     Tofu, SoldierFemale, CreatureBase, ZombieMale, BlackWidow,
     Plane, WaterPlane, OBBPlane, CollisionPlane, Terrain,
     Room, InspectorRoom, 
-    SquarePillar, LWall, CylinderPillar, HexCylinderPillar, BoxCube, WaterCube, Slope, Stairs,
+    SquarePillar, LWall, CylinderPillar, HexCylinderPillar, BoxCube, Slope, Stairs,
     WoodenPicnicTable, WoodenSmallTable, RoundWoodenTable, PaintedWoodenTable, PaintedWoodenNightstand,
     PaintedWoodenBlueChair, PaintedWoodenWhiteChair, PaintedWoodenStool, Sofa03,
     PaintedWoodenBlueCabinet, Shelf01, PaintedWoodenWhiteCabinet,
@@ -24,7 +24,7 @@ import {
     AXES, GRID, TOFU, SOLDIER_FEMALE, CREATURE_BASE, ZOMBIE_MALE, BLACK_WIDOW,
     PLANE, WATER_PLANE, OBBPLANE, COLLISIONPLANE, TERRAIN,
     ROOM, INSPECTOR_ROOM,
-    SQUARE_PILLAR, LWALL, CYLINDER_PILLAR, HEX_CYLINDER_PILLAR, BOX_CUBE, WATER_CUBE, SLOPE, STAIRS,
+    SQUARE_PILLAR, LWALL, CYLINDER_PILLAR, HEX_CYLINDER_PILLAR, BOX_CUBE, SLOPE, STAIRS,
     WOODEN_PICNIC_TABLE, WOODEN_SMALL_TABLE, ROUND_WOODEN_TABLE, PAINTED_WOODEN_TABLE, PAINTED_WOODEN_NIGHTSTAND,
     PAINTED_WOODEN_BLUE_CHAIR, PAINTED_WOODEN_WHITE_CHAIR, PAINTED_WOODEN_STOOL, SOFA_03,
     PAINTED_WOODEN_BLUE_CABINET, SHELF_01, PAINTED_WOODEN_WHITE_CABINET,
@@ -99,7 +99,6 @@ class ModelBuilder {
         this.objectCreationMapping[STAIRS] = this.createStairs;
         this.objectCreationMapping[HEX_CYLINDER_PILLAR] = this.createHexCylinderPillar;
         this.objectCreationMapping[BOX_CUBE] = this.createBoxCube;
-        this.objectCreationMapping[WATER_CUBE] = this.createWaterCube;
         this.objectCreationMapping[WOODEN_PICNIC_TABLE] = this.createWoodenPicnicTable;
         this.objectCreationMapping[WOODEN_SMALL_TABLE] = this.createWoodenSmallTable;
         this.objectCreationMapping[ROUND_WOODEN_TABLE] = this.createRoundWoodenTable;
@@ -785,25 +784,6 @@ class ModelBuilder {
             .setRotationY(rotationY ?? rotation[1])
             .setRotationX(rotation[0])
             .setRotationZ(rotation[2]);
-
-        if (updateOBBs) object.updateOBBs();
-
-        return object;
-
-    }
-
-    createWaterCube(specs) {
-
-        let object;
-        const { position = [0, 0, 0], rotation = [0, 0, 0], updateOBBs = true } = specs;
-        const { normalMap0, normalMap1 } = specs;
-
-        const maps = [{ normalMap0 }, { normalMap1 }];
-        this.setupObjectTextures(maps, specs);
-
-        object = new WaterCube(specs);
-        object.setRotation(rotation)
-            .setPosition(position);
 
         if (updateOBBs) object.updateOBBs();
 

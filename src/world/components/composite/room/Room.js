@@ -31,7 +31,6 @@ class Room {
     stairsSides = [];
     stairsStepFronts = [];
     stairsStepTops = [];
-    waterCubes = [];
     terrains = [];
 
     _visibleWalls = [];
@@ -328,20 +327,8 @@ class Room {
         for (let i = 0, il = waters.length; i < il; i++) {
 
             const w = waters[i];
-
-            if (w.isWater) {
-
-                this.group.add(w.mesh);
-
-                w.mesh.layers.enable(CAMERA_RAY_LAYER);
-
-            } else if (w.isWaterCube) {
-
-                this.group.add(w.group);
-
-                this.waterCubes.push(w);
-
-            }
+            this.group.add(w.mesh);
+            w.mesh.layers.enable(CAMERA_RAY_LAYER);
 
         }
 
@@ -591,14 +578,6 @@ class Room {
             const obs = this.obstacles[i];
 
             obs.updateOBBs?.();
-
-        }
-
-        for (let i = 0, il = this.waterCubes.length; i < il; i++) {
-
-            const waterCube = this.waterCubes[i];
-
-            waterCube.updateOBBs();
 
         }
 

@@ -166,7 +166,7 @@ export default class ObjectsPanel extends Panel {
         if (!object.isTofu && !object.isWeapon && !object.isSceneModel &&
             !object.father.isFloor && !object.father.isCeiling &&
             !object.father.isArea &&
-            !object.father.isWater && !object.father.isWaterCube &&
+            !object.father.isWater &&
             GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE
         ) {
 
@@ -490,7 +490,7 @@ export default class ObjectsPanel extends Panel {
     buildAreaWaterRotationControls(object) {
 
         const target = object.father;
-        if (target && (target.isArea || target.isWater || target.isWaterCube)) {
+        if (target && (target.isArea || target.isWater)) {
 
             const min = - GUI_MEASURES.MAX_ANGLE;
             const max = GUI_MEASURES.MAX_ANGLE;
@@ -534,7 +534,7 @@ export default class ObjectsPanel extends Panel {
     buildWaterControls(object) {
 
         const target = object.father;
-        if (target && (target.isWater || target.isWaterCube)) {
+        if (target && target.isWater) {
 
             const min = GUI_MEASURES.SCALE_MIN;
             const max = GUI_MEASURES.SCALE_MAX;
@@ -546,9 +546,6 @@ export default class ObjectsPanel extends Panel {
 
                 target.scaleX = $scene.picker.dummy.scale.x * $scene.picker.originScale.x;
                 target.scaleY = $scene.picker.dummy.scale.y * $scene.picker.originScale.y;
-                
-                if (target.isWaterCube)
-                    target.scaleZ = $scene.picker.dummy.scale.z * $scene.picker.originScale.z;
 
             });
 
@@ -570,19 +567,6 @@ export default class ObjectsPanel extends Panel {
                 .onChange(value => {
                     $scene.picker.dummy.scale.y = value / $scene.picker.originScale.y;
                 });
-
-            if (target.isWaterCube) {
-
-                $scene.picker.scaleZEnabled = true;
-
-                this.folder.add(target, 'scaleZ', min, max, steps)
-                    .name('scale.z')
-                    .listen()
-                    .onChange(value => {
-                        $scene.picker.dummy.scale.z = value / $scene.picker.originScale.z;
-                    });
-
-            }
 
             this.folder.addColor(target, 'waterColor', 255)
                 .name('color')

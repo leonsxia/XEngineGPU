@@ -3,7 +3,7 @@ import { setupShadowLight, updateSingleLightCamera } from "../../components/shad
 import {
     DIRECTIONAL_LIGHT, AMBIENT_LIGHT, HEMISPHERE_LIGHT, POINT_LIGHT, SPOT_LIGHT, RECT_AREA_LIGHT,
     AXES, GRID, 
-    ROOM, INSPECTOR_ROOM, SCENE, WATER_CUBE,
+    ROOM, INSPECTOR_ROOM, SCENE,
     PHYSICS_TYPES
 } from '../../components/utils/constants.js';
 import { colorStr, colorArr } from "../../components/basic/colorBase.js";
@@ -381,13 +381,6 @@ class SceneBuilder {
                 for (let j = 0, jl = roomSpec.waters.length; j < jl; j++) {
 
                     const spec = roomSpec.waters[j];
-
-                    if (spec.type === WATER_CUBE) {
-
-                        spec.updateOBBs = false;
-
-                    }
-
                     const water = this.buildObject(spec);
                     waters.push(water);
 
@@ -1140,166 +1133,138 @@ class SceneBuilder {
 
             if (find.isGroup) {
 
-                if (find.father.isWaterCube) {
+                if (updateSetupOnly) {
 
-                    if (updateSetupOnly) {
+                    if (GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE) {
 
-                        _origin.scale = new Array(...find.father.scale);
-                        _origin.rotation = this.rotationArr(find.rotation);
-                        _origin.color = new Array(...find.father.waterColor);
-                        _origin.waterScale = find.father.waterScale;
-                        _origin.flowX = find.father.waterFlowX;
-                        _origin.flowY = find.father.waterFlowY;
+                        _origin.rotationY = find.father.rotationY;
 
                     } else {
 
-                        const { rotation = [0, 0, 0], scale = [1, 1, 1], color = [255, 255, 255], waterScale = 1, flowX = 1, flowY = 0 } = _target;
-                        
-                        find.father.setRotation(rotation);
-                        find.father.waterColor = color;
-                        find.father.waterScale = waterScale;
-                        find.father.waterFlowX = flowX;
-                        find.father.waterFlowY = flowY;
-                        find.father.scale = scale;
+                        _origin.rotation = this.rotationArr(find.father.rotation);
+                        _origin.rotationY = find.father.rotation.y;
 
                     }
 
                 } else {
 
+                    const { rotationY, rotation = [0, 0, 0] } = _target;
+                    find.father.setRotation([rotation[0], rotationY ?? rotation[1], rotation[2]]);
+                    find.father.updateOBBs?.();
+
+                }
+
+                if (objectFilter3(find.father)) {
+
                     if (updateSetupOnly) {
 
-                        if (GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE) {
+                        _origin.thicknessS = find.father.thicknessS;
+                        _origin.thicknessT = find.father.thicknessT;
 
-                            _origin.rotationY = find.father.rotationY;
+                    } else {
 
-                        } else {
+                        const { thicknessS = 0.5, thicknessT = 0.5 } = _target;
 
-                            _origin.rotation = this.rotationArr(find.father.rotation);
-                            _origin.rotationY = find.father.rotation.y;
+                        // this will not call update, LWall scale update will call update below
+                        find.father.thicknessS = thicknessS;
+                        find.father.thicknessT = thicknessT;
+
+                    }
+
+                }
+
+                if (objectFilter(find.father)) {
+
+                    if (updateSetupOnly) {
+
+                        _origin.scale = new Array(...find.father.scale);
+
+                    } else {
+
+                        const { scale = [1, 1, 1] } = _target;
+
+                        find.father.scale = scale;
+
+                    }
+
+                } else if (objectFilter2(find.father)) {
+
+                    if (updateSetupOnly) {
+
+                        _origin.scale = new Array(...find.father.scale);
+
+                    } else {
+
+                        const { scale = [1, 1] } = _target;
+
+                        find.father.scale = scale;
+
+                    }
+
+                }
+
+                if (find.father.isPickableItem) {
+
+                    if (updateSetupOnly) {
+
+                        _origin.currentRoom = find.father.currentRoom;
+                        _origin.isPicked = find.father.isPicked;
+                        _origin.belongTo = find.father.belongTo;
+                        _origin.occupiedSlotIdx = find.father.occupiedSlotIdx;
+
+                        if (find.father.ammo) {
+
+                            _origin.ammo ? _origin.ammo.count = find.father.ammo.count : _origin.ammo = { count: find.father.ammo.count };
+                            _origin.ammo.damage = find.father.ammo.damage;
+                            _origin.ammo.offset0 = find.father.ammo.offset0;
+                            _origin.ammo.offset1 = find.father.ammo.offset1;
+
+                        }
+
+                        if (find.father.isHealingItem) {
+
+                            _origin.count = find.father.count;
+                            _origin.itemType = find.father.itemType;
+
+                        }
+
+                        if (find.father.isWeaponItem) {
+
+                            _origin.isArmed = find.father.isArmed;
 
                         }
 
                     } else {
 
-                        const { rotationY, rotation = [0, 0, 0] } = _target;
-                        find.father.setRotation([rotation[0], rotationY ?? rotation[1], rotation[2]]);
-                        find.father.updateOBBs?.();
+                        const { currentRoom = '', isPicked = false, belongTo, occupiedSlotIdx = -1 } = _target;
+                        find.father.currentRoom = currentRoom;
+                        find.father.isPicked = isPicked;
+                        find.father.belongTo = belongTo;
+                        find.father.occupiedSlotIdx = occupiedSlotIdx;
 
-                    }
+                        const _ammoSpecs = _target.ammo ?? _origin.ammo;
+                        if (_ammoSpecs) {
 
-                    if (objectFilter3(find.father)) {
-
-                        if (updateSetupOnly) {
-
-                            _origin.thicknessS = find.father.thicknessS;
-                            _origin.thicknessT = find.father.thicknessT;
-
-                        } else {
-
-                            const { thicknessS = 0.5, thicknessT = 0.5 } = _target;
-
-                            // this will not call update, LWall scale update will call update below
-                            find.father.thicknessS = thicknessS;
-                            find.father.thicknessT = thicknessT;
+                            const { count, damage, offset0, offset1 } = _ammoSpecs;
+                            find.father.ammo.count = count ?? find.father.ammo.count;
+                            find.father.ammo.damage = damage ?? find.father.ammo.damage;
+                            find.father.ammo.offset0 = offset0 ?? find.father.ammo.offset0;
+                            find.father.ammo.offset1 = offset1 ?? find.father.ammo.offset1;
 
                         }
 
-                    }
+                        if (find.father.isHealingItem) {
 
-                    if (objectFilter(find.father)) {
-
-                        if (updateSetupOnly) {
-
-                            _origin.scale = new Array(...find.father.scale);
-
-                        } else {
-
-                            const { scale = [1, 1, 1] } = _target;
-
-                            find.father.scale = scale;
+                            const { itemType, count = 1 } = _target;
+                            find.father.switchItem(itemType);
+                            find.father.count = count;
 
                         }
 
-                    } else if (objectFilter2(find.father)) {
+                        if (find.father.isWeaponItem) {
 
-                        if (updateSetupOnly) {
-
-                            _origin.scale = new Array(...find.father.scale);
-
-                        } else {
-
-                            const { scale = [1, 1] } = _target;
-
-                            find.father.scale = scale;
-
-                        }
-
-                    }
-
-                    if (find.father.isPickableItem) {
-
-                        if (updateSetupOnly) {
-
-                            _origin.currentRoom = find.father.currentRoom;
-                            _origin.isPicked = find.father.isPicked;
-                            _origin.belongTo = find.father.belongTo;
-                            _origin.occupiedSlotIdx = find.father.occupiedSlotIdx;
-
-                            if (find.father.ammo) {
-
-                                _origin.ammo ? _origin.ammo.count = find.father.ammo.count : _origin.ammo = { count: find.father.ammo.count };
-                                _origin.ammo.damage = find.father.ammo.damage;
-                                _origin.ammo.offset0 = find.father.ammo.offset0;
-                                _origin.ammo.offset1 = find.father.ammo.offset1;
-
-                            }
-
-                            if (find.father.isHealingItem) {
-
-                                _origin.count = find.father.count;
-                                _origin.itemType = find.father.itemType;
-
-                            }
-
-                            if (find.father.isWeaponItem) {
-
-                                _origin.isArmed = find.father.isArmed;
-
-                            }
-
-                        } else {
-
-                            const { currentRoom = '', isPicked = false, belongTo, occupiedSlotIdx = -1 } = _target;
-                            find.father.currentRoom = currentRoom;
-                            find.father.isPicked = isPicked;
-                            find.father.belongTo = belongTo;
-                            find.father.occupiedSlotIdx = occupiedSlotIdx;
-
-                            const _ammoSpecs = _target.ammo ?? _origin.ammo;
-                            if (_ammoSpecs) {
-
-                                const { count, damage, offset0, offset1 } = _ammoSpecs;                                
-                                find.father.ammo.count = count ?? find.father.ammo.count;
-                                find.father.ammo.damage = damage ?? find.father.ammo.damage;
-                                find.father.ammo.offset0 = offset0 ?? find.father.ammo.offset0;
-                                find.father.ammo.offset1 = offset1 ?? find.father.ammo.offset1;
-
-                            }
-
-                            if (find.father.isHealingItem) {
-
-                                const { itemType, count = 1 } = _target;
-                                find.father.switchItem(itemType);
-                                find.father.count = count;
-
-                            }
-
-                            if (find.father.isWeaponItem) {
-
-                                const { isArmed = false } = _target;
-                                find.father.isArmed = isArmed;
-
-                            }
+                            const { isArmed = false } = _target;
+                            find.father.isArmed = isArmed;
 
                         }
 
