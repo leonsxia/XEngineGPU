@@ -473,8 +473,6 @@ class WorldScene {
         // bloom must set after gui setup, bloomStrength and bloomRadius will be initialized in the gui setup
         this.enableBloom(postProcessing.bloomEnable ? GUI_STRINGS.enable : GUI_STRINGS.disable);
 
-        this.showCPlaneArrows(false);
-
         this.loaded = true;
 
     }
@@ -1740,32 +1738,6 @@ class WorldScene {
         this.cPlanes.forEach(cp => {
 
             cp.setWireframe(s);
-
-        });
-
-    }
-
-    showCPlaneArrows(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        this.cPlanes.forEach(cp => {
-
-            if (cp.leftArrow) {
-
-                cp.leftArrow.visible = s;
-                if (s) this.scene.add(cp.leftArrow);
-                else this.scene.remove(cp.leftArrow);
-            
-            }
-            
-            if (cp.rightArrow) {
-                
-                cp.rightArrow.visible = s;
-                if (s) this.scene.add(cp.rightArrow);
-                else this.scene.remove(cp.rightArrow);
-            
-            }
 
         });
 

@@ -60,13 +60,10 @@ export default class ObjectsPanel extends Panel {
                 } else if (object.isGroup) {
 
                     object.father.updateOBBs?.();
-                    object.father.updateRay?.();
-
                     object.father.updateLightObjects?.();
 
                 } else if (object.isMesh) {
 
-                    object.father?.updateRay?.();
                     object.father?.updateOBB?.();
 
                 }

@@ -173,7 +173,6 @@ const SSAA = 'ssaa';
 const BLOOM = 'bloom';
 
 // raycaster layers
-const CORNOR_RAY_LAYER = 1;
 const TOFU_RAY_LAYER = 2;
 const CAMERA_RAY_LAYER = 3;
 const PLAYER_CAMERA_RAY_LAYER = 4;
@@ -383,7 +382,6 @@ export {
     SSAA,
     BLOOM,
 
-    CORNOR_RAY_LAYER,
     TOFU_RAY_LAYER,
     CAMERA_RAY_LAYER,
     PLAYER_CAMERA_RAY_LAYER,

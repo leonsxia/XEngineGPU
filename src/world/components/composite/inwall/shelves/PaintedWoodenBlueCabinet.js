@@ -25,7 +25,6 @@ class PaintedWoodenBlueCabinet extends ObstacleBase {
         super(specs);
 
         const { name, scale = [1, 1, 1] } = specs;
-        const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
         this._scale = new Array(...scale);
@@ -33,8 +32,8 @@ class PaintedWoodenBlueCabinet extends ObstacleBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
         const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxFrontSpecs = { name: `${name}_front`, width: this._width, depth: this._frontDepth, height: this._frontHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
-        const cBoxBackSpecs = { name: `${name}_back`, width: this._width, depth: this._backDepth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxFrontSpecs = { name: `${name}_front`, width: this._width, depth: this._frontDepth, height: this._frontHeight, enableWallOBBs: this.enableWallOBBs };
+        const cBoxBackSpecs = { name: `${name}_back`, width: this._width, depth: this._backDepth, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -76,7 +75,7 @@ class PaintedWoodenBlueCabinet extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         // update gltf scale
         this.gltf.setScale(this.scale);
@@ -102,7 +101,7 @@ class PaintedWoodenBlueCabinet extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

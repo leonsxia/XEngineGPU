@@ -21,7 +21,7 @@ class WoodenWhiteDoor2 extends Door {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         // update cBox scale
         this._cBox?.setScale(this.scale);
@@ -34,7 +34,7 @@ class WoodenWhiteDoor2 extends Door {
         // update box scale
         this.box.setScale(this.scale);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

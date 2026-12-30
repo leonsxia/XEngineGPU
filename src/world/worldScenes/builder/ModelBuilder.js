@@ -498,7 +498,7 @@ class ModelBuilder {
     createCollisionPlane(specs) {
 
         let object;
-        const { position = [0, 0, 0], rotationY = 0, scale = [1, 1, 1], receiveShadow = false, castShadow = false, updateRay = true } = specs;
+        const { position = [0, 0, 0], rotationY = 0, scale = [1, 1, 1], receiveShadow = false, castShadow = false } = specs;
         const { map, normalMap, armMap } = specs;
 
         const maps = [{ map }, { normalMap }, { armMap }];
@@ -509,10 +509,7 @@ class ModelBuilder {
             .setRotationY(rotationY)
             .setPosition(position)
             .receiveShadow(receiveShadow)
-            .castShadow(castShadow)
-            .createRay();
-
-        if (updateRay) object.updateRay();
+            .castShadow(castShadow);
 
         return object;
 
@@ -521,7 +518,7 @@ class ModelBuilder {
     createCollisionOBBPlane(specs) {
 
         let object;
-        const { position = [0, 0, 0], rotationY = 0, scale = [1, 1, 1], receiveShadow = false, castShadow = false, updateOBB = true, updateRay = true } = specs;
+        const { position = [0, 0, 0], rotationY = 0, scale = [1, 1, 1], receiveShadow = false, castShadow = false, updateOBB = true } = specs;
         const { map, normalMap, armMap } = specs;
 
         const maps = [{ map }, { normalMap }, { armMap }];
@@ -532,11 +529,9 @@ class ModelBuilder {
             .setRotationY(rotationY)
             .setPosition(position)
             .receiveShadow(receiveShadow)
-            .castShadow(castShadow)
-            .createRay();
+            .castShadow(castShadow);
 
         if (updateOBB) object.updateOBB();
-        if (updateRay) object.updateRay();
 
         return object;
 
@@ -565,7 +560,7 @@ class ModelBuilder {
     createRoom(specs) {
 
         let object;
-        const { position = [0, 0, 0], rotationY = 0, updateOBBnRay = true } = specs;
+        const { position = [0, 0, 0], rotationY = 0, updateOBB = true } = specs;
         const { frontMap, backMap, leftMap, rightMap } = specs;
         const { frontNormal, backNormal, leftNormal, rightNormal } = specs;
         const { frontArm, backArm, leftArm, rightArm } = specs;
@@ -589,7 +584,7 @@ class ModelBuilder {
         object.setPosition(position)
             .setRotationY(rotationY);
 
-        if (updateOBBnRay) object.updateOBBnRay();
+        if (updateOBB) object.updateOBB();
 
         return object;
 
@@ -598,7 +593,7 @@ class ModelBuilder {
     createInspectorRoom(specs) {
 
         let object;
-        const { position = [0, 0, 0], rotationY = 0, updateOBBnRay = true } = specs;
+        const { position = [0, 0, 0], rotationY = 0, updateOBB = true } = specs;
         const { frontMap, backMap, leftMap, rightMap } = specs;
         const { frontNormal, backNormal, leftNormal, rightNormal } = specs;
         const { frontArm, backArm, leftArm, rightArm } = specs;
@@ -622,9 +617,9 @@ class ModelBuilder {
         object.setPosition(position)
             .setRotationY(rotationY);
 
-        if (updateOBBnRay) {
+        if (updateOBB) {
 
-            object.updateOBBnRay();
+            object.updateOBB();
             object.updateAreasOBBBox(false);
 
         }

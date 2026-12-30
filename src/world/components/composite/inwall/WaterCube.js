@@ -214,7 +214,7 @@ class WaterCube extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         const width = this._width * this.scale[0];
         const height = this._height * this.scale[1];
@@ -241,7 +241,7 @@ class WaterCube extends ObstacleBase {
         // update box scale
         this.box.setScale(this.scale);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
             
             this.updateOBBs();
 

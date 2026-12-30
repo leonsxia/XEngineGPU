@@ -334,7 +334,7 @@ class SceneBuilder {
 
             const roomSpec = roomSpecs[i];
 
-            roomSpec.updateOBBnRay = false;
+            roomSpec.updateOBB = false;
             const room = this.buildObject(roomSpec);
             rooms.push(room);
 
@@ -410,7 +410,6 @@ class SceneBuilder {
                 const spec = roomSpec.walls[j];
 
                 spec.updateOBB = false;
-                spec.updateRay = false;
                 const wall = this.buildObject(spec);
                 walls.push(wall);
 
@@ -423,7 +422,6 @@ class SceneBuilder {
                 const spec = roomSpec.insideWalls[j];
 
                 spec.updateOBB = false;
-                spec.updateRay = false;
                 const insideWall = this.buildObject(spec);
                 insideWalls.push(insideWall);
 
@@ -438,7 +436,6 @@ class SceneBuilder {
                     const spec = roomSpec.airWalls[j];
 
                     spec.updateOBB = false;
-                    spec.updateRay = false;
                     const airWall = this.buildObject(spec);
                     airWalls.push(airWall);
 
@@ -481,7 +478,7 @@ class SceneBuilder {
 
             }
 
-            room.updateOBBnRay();
+            room.updateOBB();
             room.updateAreasOBBBox?.(false);
 
             loadPromises.push(room.init());

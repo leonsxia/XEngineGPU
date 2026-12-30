@@ -185,14 +185,14 @@ class PickableItem extends ObstacleBase {
 
     setGLTFScale() {}
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         this.setGLTFScale();
 
         // update box scale
         this.box.setScale(this.scale);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

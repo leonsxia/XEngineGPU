@@ -19,7 +19,7 @@ class CollisionBox extends CollisionBase {
 
         super(specs);
 
-        const { name, enableWallOBBs, showArrow } = specs;
+        const { name, enableWallOBBs } = specs;
         const { width, height, depth } = specs;
 
         const frontBackSpecs = { width, height, transparent: true };
@@ -37,10 +37,10 @@ class CollisionBox extends CollisionBase {
         // collision faces
         const createPlaneFunction = enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
         
-        this.front = this.ignoreFace('front') ? null : createPlaneFunction(frontBackSpecs, `${this.name}_front`, [0, 0, this.depth * .5], 0, false, false, showArrow);
-        this.back = this.ignoreFace('back') ? null : createPlaneFunction(frontBackSpecs, `${this.name}_back`, [0, 0, - this.depth * .5], Math.PI, false, false, showArrow);
-        this.left = this.ignoreFace('left') ? null : createPlaneFunction(leftRightSpecs, `${this.name}_left`, [this.width * .5, 0, 0], Math.PI * .5, false, false, showArrow);
-        this.right = this.ignoreFace('right') ? null : createPlaneFunction(leftRightSpecs, `${this.name}_right`, [- this.width * .5, 0, 0], - Math.PI * .5, false, false, showArrow);
+        this.front = this.ignoreFace('front') ? null : createPlaneFunction(frontBackSpecs, `${this.name}_front`, [0, 0, this.depth * .5], 0, false, false);
+        this.back = this.ignoreFace('back') ? null : createPlaneFunction(frontBackSpecs, `${this.name}_back`, [0, 0, - this.depth * .5], Math.PI, false, false);
+        this.left = this.ignoreFace('left') ? null : createPlaneFunction(leftRightSpecs, `${this.name}_left`, [this.width * .5, 0, 0], Math.PI * .5, false, false);
+        this.right = this.ignoreFace('right') ? null : createPlaneFunction(leftRightSpecs, `${this.name}_right`, [- this.width * .5, 0, 0], - Math.PI * .5, false, false);
 
         {
             if (!this.ignoreFace('top')) {

@@ -20,7 +20,6 @@ class VintageGrandfatherClock extends ObstacleBase {
         super(specs);
 
         const { name, scale = [1, 1, 1] } = specs;
-        const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
         this._scale = new Array(...scale);
@@ -28,7 +27,7 @@ class VintageGrandfatherClock extends ObstacleBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
         const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -73,7 +72,7 @@ class VintageGrandfatherClock extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
     
         // update gltf scale
         this.gltf.setScale(this.scale);
@@ -88,7 +87,7 @@ class VintageGrandfatherClock extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

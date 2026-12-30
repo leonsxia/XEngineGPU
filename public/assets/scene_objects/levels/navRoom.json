@@ -331,7 +331,6 @@
             "ignoreWalls": [0, 1, 2, 3],
             "mapRatio": 1.5,
             "name": "room1",
-            "showArrow": false,
             "enableWallOBBs": false,
             "position": [
                 0,

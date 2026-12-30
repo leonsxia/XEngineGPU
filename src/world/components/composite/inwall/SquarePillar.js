@@ -22,7 +22,6 @@ class SquarePillar extends InWallObjectBase {
         super(specs);
 
         const { name } = specs;
-        const { showArrow = false } = specs;
         const { frontMap, backMap, leftMap, rightMap, topMap, bottomMap } = specs;
         const { frontNormal, backNormal, leftNormal, rightNormal, topNormal, bottomNormal } = specs;
         const { frontArm, backArm, leftArm, rightArm, topArm, bottomArm } = specs;
@@ -41,15 +40,15 @@ class SquarePillar extends InWallObjectBase {
 
         const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
 
-        this.frontFace = createWallFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
-        this.rightFace = createWallFunction(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI / 2, receiveShadow, castShadow, showArrow);
-        this.leftFace = createWallFunction(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow, showArrow);
+        this.frontFace = createWallFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow);
+        this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow);
+        this.rightFace = createWallFunction(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI / 2, receiveShadow, castShadow);
+        this.leftFace = createWallFunction(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow);
 
         if (!this.enableOBBs) {
 
-            this.topFace = createCollisionPlaneFree(topSpecs, `${name}_top`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow, false, showArrow);
-            this.bottomFace = createCollisionPlaneFree(bottomSpecs, `${name}_bottom`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow, false, showArrow);
+            this.topFace = createCollisionPlaneFree(topSpecs, `${name}_top`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow, false);
+            this.bottomFace = createCollisionPlaneFree(bottomSpecs, `${name}_bottom`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow, false);
 
             this.tops = [this.topFace];
             this.bottoms = [this.bottomFace];
@@ -142,7 +141,7 @@ class SquarePillar extends InWallObjectBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         const width = this._width * this.scale[0];
         const height = this._height * this.scale[1];
@@ -166,7 +165,7 @@ class SquarePillar extends InWallObjectBase {
         this.bottomFace.setScaleWithTexUpdate([this.scale[0], this.scale[2], 1])
             .setPosition([0, - height * .5, 0]);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

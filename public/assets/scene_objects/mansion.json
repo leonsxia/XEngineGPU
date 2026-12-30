@@ -706,7 +706,6 @@
             "repeatModeU": 1000,
             "repeatModeV": 1002,
             "name": "room1",
-            "showArrow": false,
             "enableWallOBBs": false,
             "position": [0, 3.5, 0],
             "rotationY": 0,

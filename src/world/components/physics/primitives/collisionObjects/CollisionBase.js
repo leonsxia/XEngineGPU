@@ -73,17 +73,15 @@ class CollisionBase extends EventDispatcher {
 
     }
 
-    updateOBBnRay(needUpdateMatrixWorld = true) {
+    updateOBB(needUpdateMatrixWorld = true) {
 
         for (let i = 0, il = this.walls.length; i < il; i++) {
 
             const wall = this.walls[i];
 
-            wall.updateRay(needUpdateMatrixWorld);
-
             if (wall.isOBB) {
 
-                wall.updateOBB(false);
+                wall.updateOBB(needUpdateMatrixWorld);
 
 
             }

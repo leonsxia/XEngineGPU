@@ -23,7 +23,6 @@ class Door extends EntryBase {
     initComponents() {
 
         const { name, scale = [1, 1, 1] } = this.specs;
-        const { showArrow = false } = this.specs;
         const { src = this._gltfSrc, receiveShadow = true, castShadow = true } = this.specs;
 
         this._scale = new Array(...scale);
@@ -31,7 +30,7 @@ class Door extends EntryBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
         const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };        
+        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };        
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -71,7 +70,7 @@ class Door extends EntryBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         // update box scale
         this.box.setScale(this.scale);
@@ -87,7 +86,7 @@ class Door extends EntryBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

@@ -31,7 +31,6 @@ class LWall extends InWallObjectBase {
         super(specs);
 
         const { name, thicknessS = this.defaultThickS, thicknessT = this.defaultThickT } = specs;
-        const { showArrow = false } = specs;
         const { outTMap, outSMap, inTMap, inSMap, sideTMap, sideSMap, topMap, bottomMap } = specs;
         const { outTNormal, outSNormal, inTNormal, inSNormal, sideTNormal, sideSNormal, topNormal, bottomNormal } = specs;
         const { outTArm, outSArm, inTArm, inSArm, sideTArm, sideSArm, topArm, bottomArm } = specs;
@@ -54,19 +53,19 @@ class LWall extends InWallObjectBase {
         const bottomSSpecs = this.makePlaneConfig({ width: this._width - this.defaultThickS, height: this.defaultThickT, color: yankeesBlue, map: bottomMap, normalMap: bottomNormal, armMap: bottomArm });
         const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
 
-        this.outWallS = createWallFunction(outWallSSpecs, `${name}_outS`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
-        this.outWallT = createWallFunction(outWallTSpecs, `${name}_outT`, [0, 0, 0], - Math.PI / 2, receiveShadow, castShadow, showArrow);
-        this.inWallT = createWallFunction(inWallTSpecs, `${name}_inT`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow, showArrow);
-        this.inWallS = createWallFunction(inWallSSpecs, `${name}_inS`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.sideWallT = createWallFunction(sideWallTSpecs, `${name}_sideT`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow, showArrow);
-        this.sideWallS = createWallFunction(sideWallSSpecs, `${name}_sideS`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
+        this.outWallS = createWallFunction(outWallSSpecs, `${name}_outS`, [0, 0, 0], Math.PI, receiveShadow, castShadow);
+        this.outWallT = createWallFunction(outWallTSpecs, `${name}_outT`, [0, 0, 0], - Math.PI / 2, receiveShadow, castShadow);
+        this.inWallT = createWallFunction(inWallTSpecs, `${name}_inT`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow);
+        this.inWallS = createWallFunction(inWallSSpecs, `${name}_inS`, [0, 0, 0], 0, receiveShadow, castShadow);
+        this.sideWallT = createWallFunction(sideWallTSpecs, `${name}_sideT`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow);
+        this.sideWallS = createWallFunction(sideWallSSpecs, `${name}_sideS`, [0, 0, 0], 0, receiveShadow, castShadow);
 
         if (!this.enableOBBs) {
 
-            this.topWallT = createCollisionPlaneFree(topTSpecs, `${name}_topT`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow, false, showArrow);
-            this.topWallS = createCollisionPlaneFree(topSSpecs, `${name}_topS`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow, false, showArrow);
-            this.bottomWallT = createCollisionPlaneFree(bottomTSpecs, `${name}_bottomT`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow, false, showArrow);
-            this.bottomWallS = createCollisionPlaneFree(bottomSSpecs, `${name}_bottomS`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow, false, showArrow);
+            this.topWallT = createCollisionPlaneFree(topTSpecs, `${name}_topT`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow, false);
+            this.topWallS = createCollisionPlaneFree(topSSpecs, `${name}_topS`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow, false);
+            this.bottomWallT = createCollisionPlaneFree(bottomTSpecs, `${name}_bottomT`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow, false);
+            this.bottomWallS = createCollisionPlaneFree(bottomSSpecs, `${name}_bottomS`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow, false);
 
             this.tops.push(this.topWallT, this.topWallS);
             this.bottoms.push(this.bottomWallT, this.bottomWallS);
@@ -173,7 +172,7 @@ class LWall extends InWallObjectBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         const thicknessS = this._thicknessS;
         const thicknessT = this._thicknessT;
@@ -202,7 +201,7 @@ class LWall extends InWallObjectBase {
         this.bottomWallS.setScaleWithTexUpdate([(width - thicknessS) / this.defaultThickS, thicknessT / this.defaultThickT, 1])
             .setPosition([thicknessS * .5, - height * .5, - (depth - thicknessT) * .5]);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

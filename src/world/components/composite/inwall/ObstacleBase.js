@@ -801,11 +801,9 @@ class ObstacleBase extends ObstacleMoveable {
             
                 const w = this.walls[i];
 
-                w.updateRay(needUpdateMatrixWorld);
-
                 if (w.isOBB) {
 
-                    w.updateOBB(false);
+                    w.updateOBB(needUpdateMatrixWorld);
 
                 }
 

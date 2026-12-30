@@ -31,7 +31,6 @@ class Sofa03 extends ObstacleBase {
         super(specs);
 
         const { name, scale = [1, 1, 1] } = specs;
-        const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
         this._scale = new Array(...scale);
@@ -41,10 +40,10 @@ class Sofa03 extends ObstacleBase {
 
         const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
 
-        const cBoxBottomSpecs = { name: `${name}_bottom`, width: this._bottomWidth, depth: this._bottomDepth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
-        const cBoxLeftSideSpecs = { name: `${name}_left_side`, width: this._sideWidth, depth: this._depth, height: this._sideHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
-        const cBoxRightSideSpecs = { name: `${name}_right_side`, width: this._sideWidth, depth: this._depth, height: this._sideHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
-        const cBoxBackSpecs = { name: `${name}_back`, width: this._bottomWidth, depth: this._backDepth, height: this._backHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxBottomSpecs = { name: `${name}_bottom`, width: this._bottomWidth, depth: this._bottomDepth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs };
+        const cBoxLeftSideSpecs = { name: `${name}_left_side`, width: this._sideWidth, depth: this._depth, height: this._sideHeight, enableWallOBBs: this.enableWallOBBs };
+        const cBoxRightSideSpecs = { name: `${name}_right_side`, width: this._sideWidth, depth: this._depth, height: this._sideHeight, enableWallOBBs: this.enableWallOBBs };
+        const cBoxBackSpecs = { name: `${name}_back`, width: this._bottomWidth, depth: this._backDepth, height: this._backHeight, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -89,7 +88,7 @@ class Sofa03 extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         // update gltf scale
         this.gltf.setScale(this.scale);
@@ -125,7 +124,7 @@ class Sofa03 extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

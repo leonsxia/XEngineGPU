@@ -8,11 +8,9 @@ import { CollisionTrianglePlane } from './primitives/CollisionTrianglePlane';
 import { OBBPlane } from './primitives/OBBPlane';
 import { OBBBox } from './primitives/OBBBox';
 import { violetBlue } from '../basic/colorBase';
-import { PHYSICS_TYPES } from '../utils/constants';
-import { GLOBALS } from '../../systems/globals';
 
 // create plane with line and rays, only support rotationY for collision for now.
-function createCollisionPlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false, showArrow = false) {
+function createCollisionPlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false) {
 
     const cPlane = new CollisionPlane(specs);
 
@@ -20,23 +18,14 @@ function createCollisionPlane(specs, name, position, rotationY, receiveShadow = 
         .receiveShadow(receiveShadow)
         .castShadow(castShadow)
         .setPosition(position)
-        .setRotationY(rotationY)
-
-    const createRay = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE ? true : false;
-    if (createRay) {
-
-        cPlane.createRay();
-        if (cPlane.leftArrow) cPlane.leftArrow.visible = showArrow;
-        if (cPlane.rightArrow) cPlane.rightArrow.visible = showArrow;
-
-    }
+        .setRotationY(rotationY);
 
     return cPlane;
 
 }
 
 // create triangle plane with line and rays, only support rotationY for collision for now.
-function createCollisionTrianglePlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false, showArrow = false) {
+function createCollisionTrianglePlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false) {
 
     const cTriPlane = new CollisionTrianglePlane(specs);
 
@@ -44,23 +33,14 @@ function createCollisionTrianglePlane(specs, name, position, rotationY, receiveS
         .receiveShadow(receiveShadow)
         .castShadow(castShadow)
         .setPosition(position)
-        .setRotationY(rotationY)
-
-    const createRay = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE ? true : false;
-    if (createRay) {
-
-        cTriPlane.createRay();
-        if (cTriPlane.leftArrow) cTriPlane.leftArrow.visible = showArrow;
-        if (cTriPlane.rightArrow) cTriPlane.rightArrow.visible = showArrow;
-
-    }
+        .setRotationY(rotationY);
 
     return cTriPlane;
 
 }
 
 // create plane with line, rays and OBB, only support rotationY for collision for now.
-function createCollisionOBBPlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false, showArrow = false) {
+function createCollisionOBBPlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false) {
 
     const cObbPlane = new CollisionOBBPlane(specs);
 
@@ -68,16 +48,7 @@ function createCollisionOBBPlane(specs, name, position, rotationY, receiveShadow
         .receiveShadow(receiveShadow)
         .castShadow(castShadow)
         .setPosition(position)
-        .setRotationY(rotationY)
-
-    const createRay = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE ? true : false;
-    if (createRay) {
-
-        cObbPlane.createRay();
-        if (cObbPlane.leftArrow) cObbPlane.leftArrow.visible = showArrow;
-        if (cObbPlane.rightArrow) cObbPlane.rightArrow.visible = showArrow;
-
-    }
+        .setRotationY(rotationY);
     
     return cObbPlane;
 
@@ -85,7 +56,7 @@ function createCollisionOBBPlane(specs, name, position, rotationY, receiveShadow
 
 
 // create plane with line, optional rays
-function createCollisionPlaneFree(specs, name, position, rotation, receiveShadow = false, castShadow = false, createRay = false, showArrow = false) {
+function createCollisionPlaneFree(specs, name, position, rotation, receiveShadow = false, castShadow = false) {
 
     const cPlane = new CollisionPlane(specs);
 
@@ -94,15 +65,6 @@ function createCollisionPlaneFree(specs, name, position, rotation, receiveShadow
         .castShadow(castShadow)
         .setPosition(position)
         .setRotation(rotation);
-
-    createRay = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE ? createRay : false;
-    if (createRay) {
-
-        cPlane.createRay();
-        if (cPlane.leftArrow) cPlane.leftArrow.visible = showArrow;
-        if (cPlane.rightArrow) cPlane.rightArrow.visible = showArrow;
-
-    }
 
     return cPlane;
 

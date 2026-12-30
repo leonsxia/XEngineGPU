@@ -63,7 +63,7 @@ class Room {
 
         this.specs = specs;
 
-        const { name, sequence = 0, width, depth, height, showArrow = false, enableWallOBBs = false } = specs;
+        const { name, sequence = 0, width, depth, height, enableWallOBBs = false } = specs;
         const { frontMap, backMap, leftMap, rightMap } = this.specs;
         const { frontNormal, backNormal, leftNormal, rightNormal } = this.specs;
         const { frontArm, backArm, leftArm, rightArm } = this.specs;
@@ -98,7 +98,7 @@ class Room {
 
         if (!this.ignoreWall('front')) {
 
-            this.frontWall = createWallFunction(frontSpecs, `${name}_front`, [0, 0, depth / 2], Math.PI, true, true, showArrow);
+            this.frontWall = createWallFunction(frontSpecs, `${name}_front`, [0, 0, depth / 2], Math.PI, true, true);
             this.frontWall.isWall = true;
             this.walls.push(this.frontWall);
             this.group.add(this.frontWall.mesh);
@@ -109,7 +109,7 @@ class Room {
 
         if (!this.ignoreWall('back')) {
 
-            this.backWall = createWallFunction(backSpecs, `${name}_back`, [0, 0, - depth / 2], 0, true, true, showArrow);
+            this.backWall = createWallFunction(backSpecs, `${name}_back`, [0, 0, - depth / 2], 0, true, true);
             this.backWall.isWall = true;
             this.walls.push(this.backWall);
             this.group.add(this.backWall.mesh);
@@ -120,7 +120,7 @@ class Room {
 
         if (!this.ignoreWall('left')) {
 
-            this.leftWall = createWallFunction(leftSpecs, `${name}_left`, [width / 2, 0, 0], - Math.PI / 2, true, true, showArrow);
+            this.leftWall = createWallFunction(leftSpecs, `${name}_left`, [width / 2, 0, 0], - Math.PI / 2, true, true);
             this.leftWall.isWall = true;
             this.walls.push(this.leftWall);
             this.group.add(this.leftWall.mesh);
@@ -131,7 +131,7 @@ class Room {
 
         if (!this.ignoreWall('right')) {
 
-            this.rightWall = createWallFunction(rightSpecs, `${name}_right`, [- width / 2, 0, 0], Math.PI / 2, true, true, showArrow);
+            this.rightWall = createWallFunction(rightSpecs, `${name}_right`, [- width / 2, 0, 0], Math.PI / 2, true, true);
             this.rightWall.isWall = true;
             this.walls.push(this.rightWall);
             this.group.add(this.rightWall.mesh);
@@ -616,7 +616,7 @@ class Room {
         }
     }
 
-    updateOBBnRay() {
+    updateOBB() {
 
         // this will update all children mesh matrixWorld.
         this.group.updateMatrixWorld();
@@ -626,8 +626,6 @@ class Room {
         for (let i = 0, il = allWalls.length; i < il; i++) {
 
             const w = allWalls[i];
-
-            w.updateRay(false);
 
             if (w.isOBB) {
 
@@ -682,7 +680,6 @@ class Room {
             const obs = this.obstacles[i];
 
             obs.updateOBBs(false, false, false);
-            obs.updateRay?.(false);
 
         }
 

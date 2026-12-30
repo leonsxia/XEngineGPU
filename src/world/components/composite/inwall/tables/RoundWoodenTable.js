@@ -19,7 +19,6 @@ class RoundWoodenTable extends ObstacleBase {
         super(specs);
 
         const { name, scale = [1, 1] } = specs;
-        const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
         this._scale = [scale[0], scale[1], scale[0]];
@@ -27,7 +26,7 @@ class RoundWoodenTable extends ObstacleBase {
         // gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
         const boxSpecs = { size: { width: this._radius * 2, depth: this._radius * 2, height: this._height } };
-        const chCylinderSpecs = { name, radius: this._radius, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const chCylinderSpecs = { name, radius: this._radius, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -96,7 +95,7 @@ class RoundWoodenTable extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         // update gltf scale
         this.gltf.setScale(this._scale);
@@ -111,7 +110,7 @@ class RoundWoodenTable extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

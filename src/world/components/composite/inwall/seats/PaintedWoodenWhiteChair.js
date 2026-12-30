@@ -28,7 +28,6 @@ class PaintedWoodenWhiteChair extends ObstacleBase {
         super(specs);
 
         const { name, scale = [1, 1, 1] } = specs;
-        const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
         this._scale = new Array(...scale);        
@@ -36,8 +35,8 @@ class PaintedWoodenWhiteChair extends ObstacleBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
         const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxBottomSpecs = { name: `${name}_bottom`, width: this._width, depth: this._bottomDepth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
-        const cBoxBackSpecs = { name: `${name}_back`, width: this._backWidth, depth: this._backDepth, height: this._backHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxBottomSpecs = { name: `${name}_bottom`, width: this._width, depth: this._bottomDepth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs };
+        const cBoxBackSpecs = { name: `${name}_back`, width: this._backWidth, depth: this._backDepth, height: this._backHeight, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -78,7 +77,7 @@ class PaintedWoodenWhiteChair extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         // update gltf scale
         this.gltf.setScale(this.scale);
@@ -103,7 +102,7 @@ class PaintedWoodenWhiteChair extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

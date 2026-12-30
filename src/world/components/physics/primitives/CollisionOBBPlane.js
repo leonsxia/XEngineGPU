@@ -38,13 +38,12 @@ class CollisionOBBPlane extends CollisionPlane {
         return this;
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         super.updateTexScale();
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
-            this.updateRay();
             this.updateOBB();
 
         }

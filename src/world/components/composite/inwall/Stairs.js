@@ -115,7 +115,7 @@ class Stairs extends Slope {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         const width = this._width * this.scale[0];   
 
@@ -129,7 +129,7 @@ class Stairs extends Slope {
         this.stepFront.setScaleWithTexUpdate(this.scale);
         this.stepTop.setScaleWithTexUpdate([this.scale[0], this.scale[2], this.scale[1]]);
 
-        super.update(needToUpdateOBBnRay);
+        super.update(needToUpdateOBB);
 
         this.updateEffectMaterials();
 

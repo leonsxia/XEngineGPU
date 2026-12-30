@@ -942,16 +942,6 @@ export default class MenuPanel extends Panel {
 
                 });
 
-            controllers.ctl_cPlanes_arrows = folders.folder_cPlanes
-                .add({ Arrows: GUI_OPTIONS.SHOW_HIDE[1] }, 'Arrows')
-                .options(GUI_OPTIONS.SHOW_HIDE)
-                .name('Arrows')
-                .onChange(value => {
-
-                    $scene.showCPlaneArrows.call($scene, value);
-
-                });
-
         }
 
     }

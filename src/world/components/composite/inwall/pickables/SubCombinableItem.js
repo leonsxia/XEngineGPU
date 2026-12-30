@@ -66,14 +66,14 @@ class SubCombinableItem {
 
     setGLTFScale() {}
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         this.setGLTFScale();
 
         // update box scale
         this.box.setScale(this.scale);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 
@@ -81,9 +81,9 @@ class SubCombinableItem {
 
     }
 
-    updateOBBs(needToUpdateOBBnRay = true) {
+    updateOBBs(needToUpdateOBB = true) {
 
-        this.box.updateOBB(needToUpdateOBBnRay);
+        this.box.updateOBB(needToUpdateOBB);
 
     }
     

@@ -29,7 +29,6 @@ class PaintedWoodenTable extends ObstacleBase {
         super(specs);
 
         const { name, scale = [1, 1, 1] } = specs;
-        const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
         this._scale = new Array(...scale);
@@ -37,7 +36,7 @@ class PaintedWoodenTable extends ObstacleBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
         const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
@@ -77,7 +76,7 @@ class PaintedWoodenTable extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {        
+    update(needToUpdateOBB = true) {        
 
         // update gltf scale
         this.gltf.setScale(this.scale);
@@ -92,7 +91,7 @@ class PaintedWoodenTable extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

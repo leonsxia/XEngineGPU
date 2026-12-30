@@ -17,7 +17,7 @@ class HexCylinderPillar extends ObstacleBase {
 
         super(specs);
 
-        const { name, showArrow = false } = specs;
+        const { name } = specs;
         const { segments = 16, baseSize, mapRatio, rotationC = Math.PI * .5 } = specs;
         const { map, normalMap, topMap, topNormal, bottomMap, bottomNormal, armMap, topArm, bottomArm } = specs;
         const { roughness = 1, metalness = 0, offsetX = 0, offsetY = 0 } = specs;
@@ -34,7 +34,7 @@ class HexCylinderPillar extends ObstacleBase {
             mapRatio, rotationC, transparent,
             roughness, metalness, offsetX, offsetY
         };
-        const chCylinderSpecs = { name: `${name}_collision_hex_cylinder`, radius: this._radius, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const chCylinderSpecs = { name: `${name}_collision_hex_cylinder`, radius: this._radius, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // cylinder
         this.cylinder = new CollisionCylinder(cylinderSpecs);
@@ -106,7 +106,7 @@ class HexCylinderPillar extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         this.cylinder.setScaleWithTexUpdate(this._scale);
 
@@ -117,7 +117,7 @@ class HexCylinderPillar extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

@@ -36,7 +36,6 @@ class Slope extends InWallObjectBase {
         super(specs);
 
         const { name } = specs;
-        const { showArrow = false } = specs;
         const { backMap, leftMap, rightMap, slopeMap, bottomMap } = specs;
         const { backNormal, leftNormal, rightNormal, slopeNormal, bottomNormal } = specs;
         const { backArm, leftArm, rightArm, slopeArm, bottomArm } = specs;
@@ -53,15 +52,15 @@ class Slope extends InWallObjectBase {
 
         const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;                
         this.slope = createOBBPlane(slopeSpecs, `${name}_slope`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
-        this.leftFace = createCollisionTrianglePlane(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI * .5, receiveShadow, castShadow, showArrow);
-        this.rightFace = createCollisionTrianglePlane(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI * .5, receiveShadow, castShadow, showArrow);
-        this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
+        this.leftFace = createCollisionTrianglePlane(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI * .5, receiveShadow, castShadow);
+        this.rightFace = createCollisionTrianglePlane(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI * .5, receiveShadow, castShadow);
+        this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow);
         
         this.slope.mesh.layers.enable(TOFU_RAY_LAYER);
                 
         if (!this.enableOBBs) {
 
-            this.bottomFace = createCollisionPlaneFree(bottomSpecs, `${name}_bottom`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, true, false, showArrow);
+            this.bottomFace = createCollisionPlaneFree(bottomSpecs, `${name}_bottom`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, true, false);
             this.bottoms = [this.bottomFace];
 
         } else {
@@ -177,11 +176,9 @@ class Slope extends InWallObjectBase {
 
                 const w = this.walls[i];
 
-                w.updateRay(needUpdateMatrixWorld);
-
                 if (w.isOBB) {
 
-                    w.updateOBB(false);
+                    w.updateOBB(needUpdateMatrixWorld);
 
                 }
 
@@ -215,7 +212,7 @@ class Slope extends InWallObjectBase {
 
     }
 
-    update(needToUpdateOBBnRay = true) {
+    update(needToUpdateOBB = true) {
 
         const width = this._width * this.scale[0];
         const height = this._height * this.scale[1];
@@ -266,7 +263,7 @@ class Slope extends InWallObjectBase {
         this.bottomFace.setScaleWithTexUpdate([this.scale[0], this.scale[2], 1])
             .setPosition([0, - height * .5, 0]);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 

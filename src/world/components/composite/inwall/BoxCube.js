@@ -21,7 +21,7 @@ class BoxCube extends ObstacleBase {
 
         this.specs = specs;
         const { name } = specs;
-        const { showArrow = false, freeTexture = false } = specs;
+        const { freeTexture = false } = specs;
         const { map, frontMap, backMap, leftMap, rightMap, topMap, bottomMap } = specs;
         const { normalMap, frontNormal, backNormal, leftNormal, rightNormal, topNormal, bottomNormal } = specs;
         const { armMap, frontArm, backArm, leftArm, rightArm, topArm, bottomArm } = specs;       
@@ -44,10 +44,10 @@ class BoxCube extends ObstacleBase {
 
         const createPlaneFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
 
-        this.frontFace = createPlaneFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.backFace = createPlaneFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
-        this.rightFace = createPlaneFunction(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI * .5, receiveShadow, castShadow, showArrow);
-        this.leftFace = createPlaneFunction(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI * .5, receiveShadow, castShadow, showArrow);
+        this.frontFace = createPlaneFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow);
+        this.backFace = createPlaneFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow);
+        this.rightFace = createPlaneFunction(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI * .5, receiveShadow, castShadow);
+        this.leftFace = createPlaneFunction(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI * .5, receiveShadow, castShadow);
 
         {
             this.topFace = createOBBPlane(topSpecs, `${name}_topOBB`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow);
@@ -75,7 +75,6 @@ class BoxCube extends ObstacleBase {
         if (this.isSimplePhysics) {
 
             this.setTriggers();
-            this.showArrows(false);
 
         }
 
@@ -138,7 +137,7 @@ class BoxCube extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBBnRay = true, needToUpdateFaceTrigger = true) {
+    update(needToUpdateOBB = true, needToUpdateFaceTrigger = true) {
 
         const width = this._width * this.scale[0];
         const height = this._height * this.scale[1];
@@ -171,7 +170,7 @@ class BoxCube extends ObstacleBase {
 
         }
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
             
             this.updateOBBs();
 

@@ -35,7 +35,6 @@ class Television01 extends LightingObjectBase {
         super(specs);
 
         const { name, scale = [1, 1, 1] } = specs;
-        const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;        
 
         this._scale = new Array(...scale);
@@ -45,7 +44,7 @@ class Television01 extends LightingObjectBase {
 
         const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
 
-        const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         
 
@@ -154,7 +153,7 @@ class Television01 extends LightingObjectBase {
 
     }
 
-    update(needToUpdateOBBnRay = true, needToUpdateLight = true) {
+    update(needToUpdateOBB = true, needToUpdateLight = true) {
 
         if (this.isSimplePhysics) {
 
@@ -178,7 +177,7 @@ class Television01 extends LightingObjectBase {
         // update gltf scale
         this.gltf.setScale(this.scale);
 
-        if (needToUpdateOBBnRay) {
+        if (needToUpdateOBB) {
 
             this.updateOBBs();
 
