@@ -45,12 +45,11 @@ class CreatureBase extends CustomizedCreatureTofu {
         const { src, receiveShadow = true, castShadow = true, hasBones = true } = specs;
         const { offsetX, offsetY, offsetZ } = specs;
         const { width = .9, depth = .9, height = 1.8, sovRadius = Math.max(width, depth, height) } = specs;
-        const { collisionSize = { width, depth, height } } = specs;
         const { rotateR = .9, vel = 0.7, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5 } = specs;
         const { clips, animationSetting } = specs;
         const { soundSetting } = specs;
         const { scale = [1, 1, 1], gltfScale = [1, 1, 1] } = specs;
-        const { isActive = true, showBS = false, enableCollision = true, typeMapping = {} } = specs;
+        const { isActive = true, showBS = false, typeMapping = {} } = specs;
         const { createDefaultBoundingObjects = true, enableTofuMeshes = false } = specs;
         const { HPMax = 100 } = specs;
         const { needAimRay = false, needFocusRay = true, focusHeight = 0, attackHeightRange = [- height * .5, height * .5] } = specs;
@@ -59,9 +58,9 @@ class CreatureBase extends CustomizedCreatureTofu {
 
         super({ 
             name, 
-            size: { width, depth, height, sovRadius }, collisionSize, 
+            size: { width, depth, height, sovRadius }, 
             rotateR, vel, turnbackVel, velEnlarge, rotateREnlarge, 
-            createDefaultBoundingObjects, enableCollision, typeMapping,
+            createDefaultBoundingObjects, typeMapping,
             HPMax, needAimRay, needFocusRay, focusHeight, 
             attackHeightRange,
             ignoreInSightObstacles,

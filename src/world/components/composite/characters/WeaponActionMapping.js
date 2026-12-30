@@ -12,12 +12,6 @@ class WeaponActionMapping {
     hurt;
     die;
 
-    ignoreCollisionBox = false;
-    idleCollisionSize;
-    walkCollisionSize;
-    runCollisionSize;
-    attackCollisionSize;
-
     ignoreBoundingBox = false;
     idleBoundingBoxSize;
     walkBoundingBoxSize;
@@ -31,7 +25,6 @@ class WeaponActionMapping {
 
         const { name } = specs;
         const { idle, walk, run, rotate, aim, shoot, attack, hurt, die } = specs;
-        const { ignoreCollisionBox = false, idleCollisionSize, walkCollisionSize, runCollisionSize, attackCollisionSize } = specs;
         const { ignoreBoundingBox = false, idleBoundingBoxSize, walkBoundingBoxSize, runBoundingBoxSize, attackBoundingBoxSize } = specs;
         const { ignorePushingBox = false, pushingBoxSize } = specs;
 
@@ -45,12 +38,6 @@ class WeaponActionMapping {
         this.attack = attack;
         this.hurt = hurt;
         this.die = die;
-
-        this.ignoreCollisionBox = ignoreCollisionBox;
-        this.idleCollisionSize = idleCollisionSize;
-        this.walkCollisionSize = walkCollisionSize;
-        this.runCollisionSize = runCollisionSize;
-        this.attackCollisionSize = attackCollisionSize;
 
         this.ignoreBoundingBox = ignoreBoundingBox;
         this.idleBoundingBoxSize = idleBoundingBoxSize;

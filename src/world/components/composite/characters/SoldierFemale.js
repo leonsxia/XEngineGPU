@@ -51,10 +51,6 @@ const WEAPON_ACTION_MAPPING = {
         idle: CLIPS.IDLE, walk: CLIPS.WALK, rotate: { nick: 'rotate' }, run: CLIPS.RUN, aim: CLIPS.IDLE_GUN_POINTING,
         hurt: { body: CLIPS.HIT_RECEIVE, head: CLIPS.HIT_RECEIVE_2 },
         die: CLIPS.DEATH,
-        idleCollisionSize: { width: .65, depth: .75, height: 1.78 },
-        walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
-        runCollisionSize: { width: .65, depth: .9, height: 1.78 },
-        attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .63, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .63, depth: .75, height: 1.78 },
@@ -66,10 +62,6 @@ const WEAPON_ACTION_MAPPING = {
         idle: CLIPS.IDLE_GUN, walk: CLIPS.WALK, rotate: { nick: 'rotate' }, run: CLIPS.RUN, aim: CLIPS.IDLE_GUN_POINTING, shoot: CLIPS.IDLE_GUN_SHOOT,
         hurt: { body: CLIPS.HIT_RECEIVE, head: CLIPS.HIT_RECEIVE_2 },
         die: CLIPS.DEATH,
-        idleCollisionSize: { width: .65, depth: .75, height: 1.78 },
-        walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
-        runCollisionSize: { width: .65, depth: .9, height: 1.78 },
-        attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -81,10 +73,6 @@ const WEAPON_ACTION_MAPPING = {
         idle: CLIPS.IDLE_GUN, walk: CLIPS.WALK, rotate: { nick: 'rotate' }, run: CLIPS.RUN, aim: CLIPS.IDLE_GUN_POINTING, shoot: CLIPS.IDLE_GUN_SHOOT,
         hurt: { body: CLIPS.HIT_RECEIVE, head: CLIPS.HIT_RECEIVE_2 },
         die: CLIPS.DEATH,
-        idleCollisionSize: { width: .65, depth: .75, height: 1.78 },
-        walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
-        runCollisionSize: { width: .65, depth: .9, height: 1.78 },
-        attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -96,10 +84,6 @@ const WEAPON_ACTION_MAPPING = {
         idle: CLIPS.IDLE_GUN, walk: CLIPS.WALK, rotate: { nick: 'rotate' }, run: CLIPS.RUN, aim: CLIPS.IDLE_GUN_POINTING, shoot: CLIPS.IDLE_GUN_SHOOT,
         hurt: { body: CLIPS.HIT_RECEIVE, head: CLIPS.HIT_RECEIVE_2 },
         die: CLIPS.DEATH,
-        idleCollisionSize: { width: .65, depth: .75, height: 1.78 },
-        walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
-        runCollisionSize: { width: .65, depth: .9, height: 1.78 },
-        attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -111,10 +95,6 @@ const WEAPON_ACTION_MAPPING = {
         idle: CLIPS.IDLE_GUN, walk: CLIPS.WALK, rotate: { nick: 'rotate' }, run: CLIPS.RUN, aim: CLIPS.IDLE_GUN_POINTING, shoot: CLIPS.IDLE_GUN_SHOOT,
         hurt: { body: CLIPS.HIT_RECEIVE, head: CLIPS.HIT_RECEIVE_2 },
         die: CLIPS.DEATH,
-        idleCollisionSize: { width: .65, depth: .75, height: 1.78 },
-        walkCollisionSize: { width: .65, depth: .85, height: 1.78 },
-        runCollisionSize: { width: .65, depth: .9, height: 1.78 },
-        attackCollisionSize: { width: .65, depth: .95, height: 1.78 },
         idleBoundingBoxSize: { width: .6, depth: .6, height: 1.78 },
         walkBoundingBoxSize: { width: .6, depth: .7, height: 1.78 },
         runBoundingBoxSize: { width: .6, depth: .75, height: 1.78 },
@@ -126,7 +106,6 @@ const WEAPON_ACTION_MAPPING = {
         idle: CLIPS.IDLE, attack: CLIPS.SWORD_SLASH,
         hurt: { body: CLIPS.HIT_RECEIVE, head: CLIPS.HIT_RECEIVE_2 },
         die: CLIPS.DEATH,
-        ignoreCollisionBox: true,
         ignoreBoundingBox: true,
         ignorePushingBox: true
     })
@@ -145,12 +124,9 @@ class SoldierFemale extends CombatPlayerBase {
 
         const { name, src = GLTF_SRC, receiveShadow = true, castShadow = true, hasBones = true } = specs;
         const { width = .6, depth = .8, height = 1.78 } = specs;
-        // if collision box's depth is less than bounding face's depth,
-        // it will let player harder to push against enemies
-        const { collisionSize = { width, depth, height } } = specs;
         const { vel = 1.2, rotateR = 1, velEnlarge = 2.8, aimVel = 3 * Math.PI, aimTime = .2 } = specs;
         const { scale = [1, 1, 1] } = specs;
-        const { sovRadius = 10, showBS = false, enableCollision = true } = specs;
+        const { sovRadius = 10, showBS = false } = specs;
         const { createDefaultBoundingObjects = false } = specs;    
         const { HPMax = 100 } = specs;
         const { characterControllerSettings } = specs;
@@ -232,12 +208,12 @@ class SoldierFemale extends CombatPlayerBase {
 
         const setup = { 
             name, src, receiveShadow, castShadow, hasBones, 
-            width, depth, height, collisionSize,
+            width, depth, height,
             vel, velEnlarge, rotateR, aimVel, aimTime,
             scale,
             clips: CLIPS,  animationSetting: ANIMATION_SETTINGS,
             soundSetting: SOUND_SETTINGS,
-            sovRadius, showBS, enableCollision, createDefaultBoundingObjects,
+            sovRadius, showBS, createDefaultBoundingObjects,
             weaponActionMapping, initialWeaponType, weapons,
             HPMax,
             characterControllerSettings, physics,

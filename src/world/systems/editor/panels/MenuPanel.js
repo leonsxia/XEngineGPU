@@ -695,26 +695,6 @@ export default class MenuPanel extends Panel {
 
                     });
 
-                controllers.ctl_player_cbox = folders.folder_player_custom_helpers
-                    .add({ CBox: GUI_OPTIONS.SHOW_HIDE[1] }, 'CBox')
-                    .options(GUI_OPTIONS.SHOW_HIDE)
-                    .name('Collision-box')
-                    .onChange(value => {
-
-                        $scene.showPlayerCBox.call($scene, value);
-
-                    });
-
-                controllers.ctl_player_cbox_arrows = folders.folder_player_custom_helpers
-                    .add({ CBoxArrows: GUI_OPTIONS.SHOW_HIDE[1] }, 'CBoxArrows')
-                    .options(GUI_OPTIONS.SHOW_HIDE)
-                    .name('Collision-box Arrows')
-                    .onChange(value => {
-
-                        $scene.showPlayerCBoxArrows.call($scene, value);
-
-                    });
-
                 controllers.ctl_player_pushing_box = folders.folder_player_custom_helpers
                     .add({ PushingBox: GUI_OPTIONS.SHOW_HIDE[1] }, 'PushingBox')
                     .options(GUI_OPTIONS.SHOW_HIDE)
@@ -885,26 +865,6 @@ export default class MenuPanel extends Panel {
                     .onChange(value => {
 
                         $scene.showEnemyBBW.call($scene, value);
-
-                    });
-
-                controllers.ctl_enemy_cbox = folders.folder_enemy_custom_helpers
-                    .add({ CBox: GUI_OPTIONS.SHOW_HIDE[1] }, 'CBox')
-                    .options(GUI_OPTIONS.SHOW_HIDE)
-                    .name('Collision-box')
-                    .onChange(value => {
-
-                        $scene.showEnemyCBox.call($scene, value);
-
-                    });
-
-                controllers.ctl_enemy_cbox_arrows = folders.folder_enemy_custom_helpers
-                    .add({ CBoxArrows: GUI_OPTIONS.SHOW_HIDE[1] }, 'CBoxArrows')
-                    .options(GUI_OPTIONS.SHOW_HIDE)
-                    .name('Collision-box Arrows')
-                    .onChange(value => {
-
-                        $scene.showEnemyCBoxArrows.call($scene, value);
 
                     });
 

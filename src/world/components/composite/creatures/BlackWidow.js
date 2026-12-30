@@ -30,9 +30,6 @@ const BLACK_WIDOW_TYPES_MAPPING = {
     STANDARD: new CreatureTypeMapping({
         name: 'standard',
         idle: CLIPS.IDLE, walk: CLIPS.WALK, hurt: CLIPS.HIT_RECEIVE, die: CLIPS.DEATH, rotate: { nick: 'rotate' }, attack: CLIPS.ATTACK, walkTimeScale: 1, idleToWalk: 0.1, walkToIdle: 0.3,
-        idleCollisionSize: { width: .68, depth: .7, height: .75 },
-        walkCollisionSize: { width: .68, depth: 1.1, height: .75 },
-        attackCollisionSize: { width: .68, depth: .8, height: .75 },
         idleBoundingBoxSize: { width: .68, depth: .5, height: .75 },
         walkBoundingBoxSize: { width: .68, depth: .85, height: .75 },
         attackBoundingBoxSize: { width: .68, depth: .85, height: .75 },
@@ -55,9 +52,6 @@ const BLACK_WIDOW_TYPES_MAPPING = {
     DESCENDANT: new CreatureTypeMapping({
         name: 'descendant',
         idle: CLIPS.IDLE, walk: CLIPS.WALK, hurt: CLIPS.HIT_RECEIVE, die: CLIPS.DEATH, rotate: { nick: 'rotate' }, attack: CLIPS.ATTACK, walkTimeScale: 1.8, idleToWalk: 0.1, walkToIdle: 0.3,
-        idleCollisionSize: { width: .39, depth: .4, height: .75 },
-        walkCollisionSize: { width: .39, depth: .55, height: .75 },
-        attackCollisionSize: { width: .39, depth: .45, height: .75 },
         idleBoundingBoxSize: { width: .39, depth: .3, height: .75 },
         walkBoundingBoxSize: { width: .39, depth: .475, height: .75 },
         attackBoundingBoxSize: { width: .39, depth: .475, height: .75 },
@@ -88,7 +82,7 @@ class BlackWidow extends CreatureBase {
         const { name, src = GLTF_SRC, receiveShadow = true, castShadow = true, hasBones = true, currentRoom } = specs;
         const { vel = 1.2, rotateR = 1.1 } = specs;
         const { scale = [1, 1, 1] } = specs;
-        const { isActive = true, sovRadius = 6.5, showBS = false, enableCollision = true } = specs;
+        const { isActive = true, sovRadius = 6.5, showBS = false } = specs;
         const { variant = 'standard' } = specs;
         const { createDefaultBoundingObjects = false } = specs;
         const { HPMax = 80 } = specs;
@@ -118,7 +112,7 @@ class BlackWidow extends CreatureBase {
             scale, gltfScale,
             clips: CLIPS,  animationSetting: animationSetting,
             soundSetting,
-            isActive, sovRadius, showBS, enableCollision,
+            isActive, sovRadius, showBS,
             typeMapping,
             createDefaultBoundingObjects,
             HPMax,

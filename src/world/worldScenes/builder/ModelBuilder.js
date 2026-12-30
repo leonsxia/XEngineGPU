@@ -147,9 +147,9 @@ class ModelBuilder {
     createTofu(specs) {
 
         let object;
-        const { name, position = [0, 0, 0], rotation = [0, 0, 0], scale = [1, 1, 1], receiveShadow = false, castShadow = false, enableDefaultCBox = true } = specs;
+        const { name, position = [0, 0, 0], rotation = [0, 0, 0], scale = [1, 1, 1], receiveShadow = false, castShadow = false } = specs;
 
-        object = new Tofu({ name, enableDefaultCBox });
+        object = new Tofu({ name });
         object.setPosition(position)
             .setRotation(rotation)
             .setScale(scale)

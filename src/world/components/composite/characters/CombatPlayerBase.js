@@ -57,21 +57,20 @@ class CombatPlayerBase extends CustomizedCombatTofu {
 
         const { name, src, receiveShadow = true, castShadow = true, hasBones = true } = specs;
         const { width = .9, depth = .9, height = 1.8, sovRadius = Math.max(width, depth, height) } = specs;
-        const { collisionSize = { width, depth, height } } = specs;
         const { rotateR = .9, vel = 1.34, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5, aimVel = 3 * Math.PI, aimTime = .05 } = specs;
         const { clips, animationSetting } = specs;
         const { soundSetting } = specs;
         const { scale = [1, 1, 1], gltfScale = [1, 1, 1] } = specs;
         const { isActive = true, showBS = false } = specs;
-        const { createDefaultBoundingObjects = true, enableCollision = true, enableTofuMeshes = false } = specs;
+        const { createDefaultBoundingObjects = true, enableTofuMeshes = false } = specs;
         const { weaponActionMapping = {}, initialWeaponType, weapons = [] } = specs;
         const { HPMax = 100 } = specs;
 
         super({ 
             name, 
-            size: { width, depth, height, sovRadius }, collisionSize, 
+            size: { width, depth, height, sovRadius }, 
             rotateR, vel, turnbackVel, velEnlarge, rotateREnlarge, aimVel, aimTime,
-            createDefaultBoundingObjects, enableCollision, enableTofuMeshes,
+            createDefaultBoundingObjects, enableTofuMeshes,
             weaponActionMapping, initialWeaponType, weapons,
             HPMax
         });

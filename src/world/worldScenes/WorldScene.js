@@ -321,9 +321,6 @@ class WorldScene {
                 const player = this.players[i];
                 if (player.isCustomizedCombatTofu) {
 
-                    player.onBeforeCollisionBoxChanged.push(this.onBeforePlayerCBoxChanged.bind(this));
-                    player.onCollisionBoxChanged.push(this.onPlayerCBoxChanged.bind(this));
-
                     player.pda.onVisibleChanged.push((val) => {
 
                         if (val) {
@@ -380,13 +377,6 @@ class WorldScene {
             for (let i = 0, il = this.enemies.length; i < il; i++) {
 
                 const enemy = this.enemies[i];
-
-                if (enemy.isActive) {
-
-                    enemy.onBeforeCollisionBoxChanged.push(this.onBeforeEnemyCBoxChanged.bind(this));
-                    enemy.onCollisionBoxChanged.push(this.onEnemyCBoxChanged.bind(this));
-
-                }
 
                 for (let j = 0, jl = this.players.length; j < jl; j++) {
 
@@ -1088,8 +1078,6 @@ class WorldScene {
                 this.showPlayerBBHelper(cmdHide)
                     .showPlayerBB(cmdHide)
                     .showPlayerBBW(cmdHide)
-                    .showPlayerCBox(cmdHide)
-                    .showPlayerCBoxArrows(cmdHide)
                     .showPlayerPushingBox(cmdHide)
                     .showPlayerArrows(cmdHide)
                     .showPlayerSkeleton(cmdHide)
@@ -1368,68 +1356,6 @@ class WorldScene {
 
     }
 
-    showPlayerCBox(show) {
-
-        if (!this.player) return this;
-
-        const s = show === GUI_STRINGS.show;
-
-        this.player.showCollisionBox(s);
-
-        return this;
-
-    }
-
-    onBeforePlayerCBoxChanged(player) {
-
-        if (!player._showCBoxArrows) return;
-
-        for (let i = 0, il = player.walls.length; i < il; i++) {
-
-            const wall = player.walls[i];
-            if (wall.leftArrow) this.scene.remove(wall.leftArrow);
-            if (wall.rightArrow) this.scene.remove(wall.rightArrow);
-
-        }
-
-    }
-
-    onPlayerCBoxChanged(player) {
-
-        if (!player._showCBoxArrows) return;
-
-        for (let i = 0, il = player.walls.length; i < il; i++) {
-
-            const wall = player.walls[i];
-            if (wall.leftArrow) this.scene.add(wall.leftArrow);
-            if (wall.rightArrow) this.scene.add(wall.rightArrow);
-
-        }
-
-    }
-
-    showPlayerCBoxArrows(show) {
-
-        if (!this.player || !this.player.isCustomizedCombatTofu) return this;
-
-        const s = show === GUI_STRINGS.show;
-        
-        if (s) {
-
-            this.player.showCollisionBoxArrows(s);
-            this.onPlayerCBoxChanged(this.player);
-
-        } else {
-
-            this.onBeforePlayerCBoxChanged(this.player);
-            this.player.showCollisionBoxArrows(s);
-
-        }
-
-        return this;
-
-    }
-
     showPlayerPushingBox(show) {
 
         if (!this.player || !this.player.showPushingBox) return this;
@@ -1563,82 +1489,6 @@ class WorldScene {
             if (enemy.disposed) continue;
 
             enemy.showBBW(s);
-
-        }
-
-        return this;
-
-    }
-
-    showEnemyCBox(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        for (let i = 0, il = this.enemies.length; i < il; i++) {
-
-            const enemy = this.enemies[i];
-
-            if (enemy.disposed) continue;
-
-            enemy.showCollisionBox(s);
-
-        }
-
-        return this;
-
-    }
-
-    onBeforeEnemyCBoxChanged(enemy) {
-
-        if (!enemy._showCBoxArrows) return;
-
-        for (let i = 0, il = enemy.walls.length; i < il; i++) {
-
-            const wall = enemy.walls[i];
-            if (wall.leftArrow) this.scene.remove(wall.leftArrow);
-            if (wall.rightArrow) this.scene.remove(wall.rightArrow)
-
-        }
-
-    }
-
-    onEnemyCBoxChanged(enemy) {            
-
-        if (!enemy._showCBoxArrows) return;
-
-        enemy.updateWalls();
-
-        for (let i = 0, il = enemy.walls.length; i < il; i++) {
-
-            const wall = enemy.walls[i];
-            if (wall.leftArrow) this.scene.add(wall.leftArrow);
-            if (wall.rightArrow) this.scene.add(wall.rightArrow);
-
-        }
-
-    }    
-
-    showEnemyCBoxArrows(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        for (let i = 0, il = this.enemies.length; i < il; i++) {
-
-            const enemy = this.enemies[i];
-
-            if (enemy.disposed) continue;
-            
-            if (s) {
-
-                enemy.showCollisionBoxArrows(s);
-                this.onEnemyCBoxChanged(enemy);
-
-            } else {
-
-                this.onBeforeEnemyCBoxChanged(enemy);
-                enemy.showCollisionBoxArrows(s);
-
-            }
 
         }
 

@@ -1,8 +1,7 @@
-import { GLOBALS } from '../../../systems/globals';
 import { Logger } from '../../../systems/Logger';
-import { CollisionBox, Tofu } from '../../Models';
+import { Tofu } from '../../Models';
 import { createBoundingBox, createTofuPushingOBBBox } from '../../physics/collisionHelper';
-import { PHYSICS_TYPES, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, WEAPONS } from '../../utils/constants';
+import { TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, WEAPONS } from '../../utils/constants';
 
 const DEBUG = false;
 
@@ -14,12 +13,9 @@ class CustomizedCombatTofu extends Tofu {
     currentActionType;
     weapons = [];
 
-    collisionBoxMap = new Map();
     boundingBoxMap = new Map();
     pushingBoxMap = new Map();
 
-    onBeforeCollisionBoxChanged = [];
-    onCollisionBoxChanged = [];
     onDisposed = [];
 
     #logger = new Logger(DEBUG, 'CustomizedCombatTofu');
@@ -28,20 +24,11 @@ class CustomizedCombatTofu extends Tofu {
 
         super(specs);
 
-        let enableCollision = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE ? (specs.enableCollision ?? true) : false;
         const { weaponActionMapping = {}, initialWeaponType, weapons = [] } = specs;
         const { createDefaultBoundingObjects = true } = specs;
 
         this.weaponActionMapping = weaponActionMapping;
         this.weapons = weapons;
-
-        if (enableCollision) {
-            
-            this.createCollisionBoxes();
-            this.switchCollisionBox(initialWeaponType, this.weaponActionMapping[initialWeaponType].idle.nick, false);
-            this.showCollisionBox(false);
-
-        }
 
         if (!createDefaultBoundingObjects) {
 
@@ -58,26 +45,6 @@ class CustomizedCombatTofu extends Tofu {
     trackResources() {
 
         super.trackResources();
-
-        for (const mapping of this.collisionBoxMap.values()) {
-
-            const cboxes = mapping.values();
-
-            for (const cbox of cboxes) {
-
-                this.track(cbox.group);
-
-                for (let j = 0, jl = cbox.walls.length; j < jl; j++) {
-
-                    const wall = cbox.walls[j];
-                    this.track(wall.leftArrow);
-                    this.track(wall.rightArrow);
-
-                }
-
-            }
-
-        }
 
         for (const mapping of this.boundingBoxMap.values()) {
 
@@ -244,99 +211,6 @@ class CustomizedCombatTofu extends Tofu {
 
     }
 
-    createCollisionBoxes() {
-
-        const weaponTypes = Object.keys(this.weaponActionMapping);
-        
-        for (let i = 0, il = weaponTypes.length; i < il; i++) {
-
-            const weaponType = weaponTypes[i];
-            const typeMapping = this.weaponActionMapping[weaponType];
-            const {
-                name, ignoreCollisionBox,
-                idleCollisionSize, walkCollisionSize, runCollisionSize, attackCollisionSize
-            } = typeMapping;
-
-            if (ignoreCollisionBox) continue;
-
-            const cboxes = new Map();
-
-            const setCBox = (size, nick) => {
-
-                if (!size) return;
-
-                const { width, depth, height } = size;
-                const specs = {
-                    name: `${this.name}-${name}-${nick}-cBox`,
-                    width, depth, height,
-                    enableWallOBBs: true, showArrow: false,
-                    ignoreFaces: [4, 5]
-                }
-                const box = new CollisionBox(specs);
-                cboxes.set(nick, box);
-
-                // for SimplyPhysics self-check
-                box.father = this;
-                
-            }
-
-            setCBox(idleCollisionSize, typeMapping.idle.nick);
-            setCBox(walkCollisionSize, typeMapping.walk.nick);
-            setCBox(runCollisionSize, typeMapping.run.nick);
-            setCBox(attackCollisionSize, typeMapping.aim.nick);
-
-            this.collisionBoxMap.set(weaponType, cboxes);
-
-        }
-        
-    }
-
-    switchCollisionBox(weaponType, action, forceEvent = true) {
-
-        if (this.collisionBoxMap.size === 0) return;
-
-        if (forceEvent) this.doBeforeCollisionBoxChangedEvents();
-
-        const cbox = this.collisionBoxMap.get(weaponType).get(action);
-
-        this.walls.length = 0;
-        this.walls.push(...cbox.walls);
-
-        if (this.collisionBox) {
-
-            this.group.remove(this.collisionBox.group);
-
-        }
-
-        this.group.add(cbox.group);
-        this.collisionBox = cbox;        
-
-        if (forceEvent) this.doCollisionBoxChangedEvents();
-
-    }
-
-    doBeforeCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onBeforeCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onBeforeCollisionBoxChanged[i];
-            event(this);
-
-        }
-
-    }
-
-    doCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onCollisionBoxChanged[i];
-            event(this);
-
-        }
-
-    }
-
     showBB(show) {
 
         this._showBB = show;
@@ -387,55 +261,13 @@ class CustomizedCombatTofu extends Tofu {
 
     }
 
-    showCollisionBox(show) {
-
-        for (const mapping of this.collisionBoxMap.values()) {
-
-            const cboxes = mapping.values();
-
-            for (const cbox of cboxes) {
-
-                cbox.group.children.forEach(p => p.visible = show);
-                this.enablePickLayers(...cbox.group.children);
-
-            }
-
-        }
-
-    }
-
-    showCollisionBoxArrows(show) {
-
-        this._showCBoxArrows = show;
-
-        for (const mapping of this.collisionBoxMap.values()) {
-
-            const cboxes = mapping.values();
-
-            for (const cbox of cboxes) {
-
-                for (let i = 0, il = cbox.walls.length; i < il; i++) {
-
-                    const wall = cbox.walls[i];
-                    if (wall.leftRay) wall.leftArrow.visible = show;
-                    if (wall.rightRay) wall.rightArrow.visible = show;
-
-                }
-
-            }
-
-        }
-
-    }
-
-    switchHelperComponents(forceEvent = true) {
+    switchHelperComponents() {
 
         this.#logger.func = 'switchHelperComponents';
 
         const action = this.currentAction;
         const weaponType = this.armedWeapon ? this.armedWeapon.weaponType : WEAPONS.NONE;
 
-        this.switchCollisionBox(weaponType, action, forceEvent);
         this.switchBoundingBox(weaponType, action);
         this.switchPushingBox(weaponType);
 
@@ -461,8 +293,6 @@ class CustomizedCombatTofu extends Tofu {
     destroy() {
 
         this.doDisposedEvents();
-        this.onBeforeCollisionBoxChanged.length = 0;
-        this.onCollisionBoxChanged.length = 0;
         this.onDisposed.length = 0;
         super.destroy();
 

@@ -1,7 +1,6 @@
-import { GLOBALS } from "../../../systems/globals";
-import { CollisionBox, Tofu } from "../../Models";
-import { createBoundingBox, createTofuPushingOBBBox } from "../../physics/collisionHelper";
-import { PHYSICS_TYPES, TOFU_AIM_LAYER } from "../../utils/constants";
+import { Tofu } from '../../Models';
+import { createBoundingBox, createTofuPushingOBBBox } from '../../physics/collisionHelper';
+import { TOFU_AIM_LAYER } from '../../utils/constants';
 
 class CustomizedCreatureTofu extends Tofu {
 
@@ -9,30 +8,18 @@ class CustomizedCreatureTofu extends Tofu {
 
     typeMapping;
 
-    collisionBoxes = new Map();
     boundingBoxes = new Map();
 
-    onBeforeCollisionBoxChanged = [];
-    onCollisionBoxChanged = [];
     onDisposed = [];
 
     constructor(specs) {
 
         super(specs);
 
-        let enableCollision = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE ? (specs.enableCollision ?? true) : false;
         const { typeMapping = {} } = specs;
         const { createDefaultBoundingObjects = true } = specs;
 
         this.typeMapping = typeMapping;
-
-        if (enableCollision) {
-
-            this.createCollisionBoxes();
-            this.switchCollisionBox(this.typeMapping.idle.nick, false);
-            this.showCollisionBox(false);
-
-        }
         
         if (!createDefaultBoundingObjects) {
 
@@ -48,20 +35,6 @@ class CustomizedCreatureTofu extends Tofu {
     trackResources() {
 
         super.trackResources();
-
-        for (const cbox of this.collisionBoxes.values()) {
-
-            this.track(cbox.group);
-
-            for (let i = 0, il = cbox.walls.length; i < il; i++) {
-
-                const wall = cbox.walls[i];
-                this.track(wall.leftArrow);
-                this.track(wall.rightArrow);
-
-            }
-
-        }
 
         for (const bb of this.boundingBoxes.values()) {
 
@@ -159,70 +132,6 @@ class CustomizedCreatureTofu extends Tofu {
 
     }
 
-    createCollisionBoxes() {
-
-        const { name, idleCollisionSize, walkCollisionSize, attackCollisionSize } = this.typeMapping;
-        const idleCBoxSpecs = {
-            name: `${this.name}-${name}-idle-cBox`,
-            width: idleCollisionSize.width, depth: idleCollisionSize.depth, height: idleCollisionSize.height,
-            enableWallOBBs: true, showArrow: false,
-            ignoreFaces: [4, 5]
-        };
-        const walkCBoxSpecs = {
-            name: `${this.name}-${name}-walk-cBox`,
-            width: walkCollisionSize.width, depth: walkCollisionSize.depth, height: walkCollisionSize.height,
-            enableWallOBBs: true, showArrow: false,
-            ignoreFaces: [4, 5]
-        };
-        const attackCBoxSpecs = {
-            name: `${this.name}-${name}-walk-cBox`,
-            width: attackCollisionSize.width, depth: attackCollisionSize.depth, height: attackCollisionSize.height,
-            enableWallOBBs: true, showArrow: false,
-            ignoreFaces: [4, 5]
-        };
-
-        this.collisionBoxes.clear();
-
-        const setCBox = (specs, nick) => {
-
-            const box = new CollisionBox(specs);
-            this.collisionBoxes.set(nick, box);
-
-            // for SimplyPhysics self-check
-            box.father = this;
-
-        }
-
-        setCBox(idleCBoxSpecs, this.typeMapping.idle.nick);
-        setCBox(walkCBoxSpecs, this.typeMapping.walk.nick);
-        setCBox(attackCBoxSpecs, this.typeMapping.attack.nick);
-
-    }
-
-    switchCollisionBox(action, forceEvent = true) {
-
-        if (this.collisionBoxes.size === 0) return;
-
-        if (forceEvent) this.doBeforeCollisionBoxChangedEvents();
-
-        const cbox = this.collisionBoxes.get(action);
-
-        this.walls.length = 0;
-        this.walls.push(...cbox.walls);
-
-        if (this.collisionBox) {
-
-            this.group.remove(this.collisionBox.group);
-
-        }
-
-        this.group.add(cbox.group);
-        this.collisionBox = cbox;
-
-        if (forceEvent) this.doCollisionBoxChangedEvents();
-
-    }
-
     showBB(show) {
 
         this._showBB = show;
@@ -248,57 +157,6 @@ class CustomizedCreatureTofu extends Tofu {
 
     }
 
-    showCollisionBox(show) {
-
-        for (const cbox of this.collisionBoxes.values()) {
-
-            cbox.group.children.forEach(p => p.visible = show);
-            this.enablePickLayers(...cbox.group.children);
-
-        }
-
-    }
-
-    showCollisionBoxArrows(show) {
-
-        this._showCBoxArrows = show;
-
-        for (const cbox of this.collisionBoxes.values()) {
-
-            for (let i = 0, il = cbox.walls.length; i < il; i++) {
-
-                const wall = cbox.walls[i];
-                if (wall.leftRay) wall.leftArrow.visible = show;
-                if (wall.rightRay) wall.rightArrow.visible = show;
-
-            }
-
-        }
-
-    }
-
-    doBeforeCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onBeforeCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onBeforeCollisionBoxChanged[i];
-            event(this);
-
-        }
-
-    }
-
-    doCollisionBoxChangedEvents() {
-
-        for (let i = 0, il = this.onCollisionBoxChanged.length; i < il; i++) {
-
-            const event = this.onCollisionBoxChanged[i];
-            event(this);
-
-        }
-
-    }
-
     doDisposedEvents() {
 
         for (let i = 0, il = this.onDisposed.length; i < il; i++) {
@@ -310,11 +168,10 @@ class CustomizedCreatureTofu extends Tofu {
 
     }
 
-    switchHelperComponents(forceEvent = true) {
+    switchHelperComponents() {
 
         const action = this.currentAction;
 
-        this.switchCollisionBox(action, forceEvent);
         this.switchBoundingBox(action);
 
         // this is a must call !!!
@@ -328,8 +185,6 @@ class CustomizedCreatureTofu extends Tofu {
     destroy() {
 
         this.doDisposedEvents();
-        this.onBeforeCollisionBoxChanged.length = 0;
-        this.onCollisionBoxChanged.length = 0;
         this.onDisposed.length = 0;
         super.destroy();
 

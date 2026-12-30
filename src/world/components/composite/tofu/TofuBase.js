@@ -3,7 +3,7 @@ import { createMeshes, createDefaultBoundingObjectMeshes, createSovBoundingSpher
 import { Moveable2D } from '../../movement/Moveable2D';
 import { orange, green, yellow, red } from '../../basic/colorBase';
 import { CAMERA_RAY_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, TOFU_RAY_LAYER } from '../../utils/constants';
-import { CollisionBox, RapierContainer } from '../../Models';
+import { RapierContainer } from '../../Models';
 import { ResourceTracker } from '../../../systems/ResourceTracker';
 import { Logger } from '../../../systems/Logger';
 import { Health } from '../../mechanism/Health';
@@ -74,11 +74,6 @@ class TofuBase extends Moveable2D {
     _needFocusRay;
 
     intersectSlope;
-
-    // collision box
-    _collisionSize;
-    collisionBox;
-    walls = [];
     
     _size;
     _showBBHelper = false;
@@ -157,15 +152,12 @@ class TofuBase extends Moveable2D {
             recoverCt = .01, quickRecoverCt = .03, slopeCt = 1, slowdownCt = 1, backwardSlowdownCt = .7, backwardRotatingRCt = .7,
             aimVel = 3 * Math.PI, aimTime = .05
         } = specs;
-        const { collisionSize = { width, depth, height } } = specs;
         const { createDefaultBoundingObjects = true } = specs;
-        const { enableDefaultCBox = false } = specs;
         const { needAimRay = true, needFocusRay = false, focusHeight = 0, attackHeightRange = [- height * .5, height * .5] } = specs;
         const { ignoreInSightObstacles = false } = specs;
         const { enableTofuMeshes = true } = specs;
 
         this._size = { width, depth, height, sovRadius };
-        this._collisionSize = collisionSize;
         this._ignoreInSightObstacles = ignoreInSightObstacles;
 
         this.#sightOfView = sovRadius;
@@ -195,13 +187,6 @@ class TofuBase extends Moveable2D {
         this.group.isTofu = true;
         this.group.father = this;
         this.group.name = name;
-
-        // default collision box
-        if (enableDefaultCBox) {
-
-            this.createCollisionBox();
-
-        }
 
         // tofu meshes
         if (enableTofuMeshes) {
@@ -628,17 +613,6 @@ class TofuBase extends Moveable2D {
 
     }
 
-    showCollisionBox(show) {
-
-        if (this.collisionBox) {
-
-            this.collisionBox.group.children.forEach(p => p.visible = show);
-            this.enablePickLayers(...this.collisionBox.group.children);
-
-        }
-
-    }
-
     showHealth(show) {
 
         this.health.showStrip(show);
@@ -859,63 +833,10 @@ class TofuBase extends Moveable2D {
 
     }
 
-    createCollisionBox() {
-
-        const cBoxSpecs = {
-            name: `${this.name}-cBox`, 
-            width: this._collisionSize.width, depth: this._collisionSize.depth, height: this._collisionSize.height, 
-            enableWallOBBs: true, showArrow: false,
-            ignoreFaces: [4, 5]
-        };
-
-        this.collisionBox = new CollisionBox(cBoxSpecs);
-        // for SimplePhysics self-check
-        this.collisionBox.father = this;
-
-        this.walls.push(...this.collisionBox.walls);
-        this.group.add(this.collisionBox.group);
-
-        this.showCollisionBox(false);
-
-    }
-
-    updateWalls(needUpdateParentMatrixWorld = true) {
-
-        if (!this.collisionBox) return this;
-
-        if (needUpdateParentMatrixWorld) {
-
-            this.collisionBox.group.updateWorldMatrix(true, true);
-
-        } else {
-
-            this.collisionBox.group.updateWorldMatrix(false, true);
-
-        }
-        
-        for (let i = 0, il = this.walls.length; i < il; i++) {
-
-            const w = this.walls[i];
-
-            w.updateRay(false);
-
-            if (w.isOBB) {
-
-                w.updateOBB(false);
-
-            }
-
-        }
-
-        return this;
-
-    }
-
     updateAccessories(needUpdateMatrixWorld = true) {
         
         this.updateOBB(needUpdateMatrixWorld);
         this.updateRay(false);
-        this.updateWalls(false);
 
     }
 

@@ -36,9 +36,6 @@ const ZOMBIE_TYPES_MAPPING = {
     STANDARD: new CreatureTypeMapping({
         name: 'standard',
         idle: CLIPS.IDLE, walk: CLIPS.WALK, hurt: CLIPS.HIT_RECEIVE, die: CLIPS.DEATH, rotate: { nick: 'rotate' }, attack: CLIPS.ATTACK, walkTimeScale: 2.1, idleToWalk: 0.1, walkToIdle: 0.3,
-        idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
-        walkCollisionSize: { width: .63, depth: .9, height: 1.8 },
-        attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -67,9 +64,6 @@ const ZOMBIE_TYPES_MAPPING = {
     VARIANT1: new CreatureTypeMapping({
         name: 'variant1',
         idle: CLIPS.IDLE, walk: CLIPS.WALK2, hurt: CLIPS.HIT_RECEIVE, die: CLIPS.DEATH2, rotate: { nick: 'rotate' }, attack: CLIPS.ATTACK, walkTimeScale: 1.5, idleToWalk: 0.1, walkToIdle: 0.3,
-        idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
-        walkCollisionSize: { width: .63, depth: .9, height: 1.8 },
-        attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -98,9 +92,6 @@ const ZOMBIE_TYPES_MAPPING = {
     VARIANT2: new CreatureTypeMapping({
         name: 'variant2',
         idle: CLIPS.IDLE, walk: CLIPS.WLAK3, hurt: CLIPS.HIT_RECEIVE, die: CLIPS.DEATH, rotate: { nick: 'rotate' }, attack: CLIPS.ATTACK, walkTimeScale: 1, idleToWalk: 0.2, walkToIdle: 0.3,
-        idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
-        walkCollisionSize: { width: .63, depth: 1.17, height: 0.8 },
-        attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: 1.12, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -129,9 +120,6 @@ const ZOMBIE_TYPES_MAPPING = {
     VARIANT3: new CreatureTypeMapping({
         name: 'variant3',
         idle: CLIPS.IDLE, walk: CLIPS.CRAWL, hurt: CLIPS.HIT_RECEIVE, die: CLIPS.DEATH2, rotate: { nick: 'rotate' }, attack: CLIPS.ATTACK, walkTimeScale: 1, idleToWalk: 0.3, walkToIdle: 0.3,
-        idleCollisionSize: { width: .63, depth: .6, height: 1.8 },
-        walkCollisionSize: { width: .63, depth: 1.12, height: 0.8 },
-        attackCollisionSize: { width: .63, depth: .7, height: 1.8 },
         idleBoundingBoxSize: { width: .63, depth: .4, height: 1.8 },
         walkBoundingBoxSize: { width: .63, depth: 1.12, height: 1.8 },
         attackBoundingBoxSize: { width: .63, depth: .75, height: 1.8 },
@@ -168,10 +156,9 @@ class ZombieMale extends CreatureBase {
 
         const { name, src = GLTF_SRC, receiveShadow = true, castShadow = true, hasBones = true, currentRoom } = specs;
         const { width = .63, depth = .9, height = 1.8 } = specs;
-        const { collisionSize = { width, depth: .7, height } } = specs;
         const { vel = .37, rotateR = 1.1 } = specs;
         const { scale = [1, 1, 1], gltfScale = [.4, .4, .4] } = specs;
-        const { isActive = true, sovRadius = 6.5, showBS = false, enableCollision = true } = specs;
+        const { isActive = true, sovRadius = 6.5, showBS = false } = specs;
         const { variant = 'standard' } = specs;
         const { createDefaultBoundingObjects = false } = specs;
         const { HPMax = 100 } = specs;
@@ -195,12 +182,12 @@ class ZombieMale extends CreatureBase {
 
         const setup = { 
             name, src, receiveShadow, castShadow, hasBones, currentRoom,
-            width, depth, height, collisionSize,
+            width, depth, height,
             vel, rotateR,
             scale, gltfScale,
             clips: CLIPS,  animationSetting: animationSetting,
             soundSetting,
-            isActive, sovRadius, showBS, enableCollision,
+            isActive, sovRadius, showBS,
             typeMapping,
             createDefaultBoundingObjects,
             HPMax,
