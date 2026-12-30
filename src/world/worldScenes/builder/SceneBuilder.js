@@ -356,17 +356,6 @@ class SceneBuilder {
                 const group = this.buildObject(spec);
                 groups.push(group);
 
-                // for debug BoxCube rays and arrows
-                // if (group instanceof BoxCube) {
-
-                //     if (group.hasRays) {
-
-                //         this.worldScene.scene.add(group.leftArrow, group.rightArrow, group.backLeftArrow, group.backRightArrow);
-
-                //     }
-
-                // }
-
             }
 
             room.addGroups(groups);

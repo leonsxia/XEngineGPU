@@ -15,7 +15,6 @@ const ENABLE_CLIMBING = true;
 const SLOWDOWN_COEFFICIENT = .78;
 const SLOPE_COEFFICIENT = .75;
 const DETECT_SCOPE_MIN = 1;
-const RAY_PADDING = .11;
 
 const HEAD_LENGTH = .5;
 const HEAD_WIDTH = .1;
@@ -61,21 +60,11 @@ class TofuBase extends Moveable2D {
     boundingBoxHelper;
 
     // rays
-    hasRays = false;
-    leftRay;
-    rightRay;
-    backLeftRay;
-    backRightRay;
     centerRay;
     aimRay;
     focusRay;
     navigationRay;
-    rays = [];
-    
-    leftArrow;
-    rightArrow;
-    backLeftArrow;
-    backRightArrow;
+
     centerArrow;
     aimArrow;
     focusArrow;
@@ -118,7 +107,6 @@ class TofuBase extends Moveable2D {
     #recoverCoefficient = .01;
     #quickRecoverCoefficient = .03;
     #climbingVel = 1.34;
-    #rayPadding = RAY_PADDING;
     #slopeCoefficient = 1;
     #slowDownCoefficient = 1;
     #backwardSlowdownCoefficient = .7;
@@ -165,7 +153,7 @@ class TofuBase extends Moveable2D {
             sovRadius: sovRadius = Math.max(width, depth, height)
         }} = specs;
         const { 
-            rotateR = .9, vel = 1.34, stoodTurningVel = 1.5, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5, climbingVel = 1.34, rayPaddiing = RAY_PADDING,
+            rotateR = .9, vel = 1.34, stoodTurningVel = 1.5, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5, climbingVel = 1.34,
             recoverCt = .01, quickRecoverCt = .03, slopeCt = 1, slowdownCt = 1, backwardSlowdownCt = .7, backwardRotatingRCt = .7,
             aimVel = 3 * Math.PI, aimTime = .05
         } = specs;
@@ -188,7 +176,6 @@ class TofuBase extends Moveable2D {
         this.#rotateREnlarge = rotateREnlarge;
         this.#turnBackVel = turnbackVel;
         this.#climbingVel = climbingVel;
-        this.#rayPadding = rayPaddiing;
         this.#recoverCoefficient = recoverCt;
         this.#quickRecoverCoefficient = quickRecoverCt;
         this.#slopeCoefficient = slopeCt;
@@ -660,38 +647,9 @@ class TofuBase extends Moveable2D {
 
     createRay() {
 
-        this.hasRays = true;
- 
-        const length = this.height * SLOPE_RAY_LENGTH;
         const navigationLength = this.height * TERRAIN_RAY_LENGTH;
         const posY = 0;
-        const posX = this.width * .5 - this.#rayPadding;
-        const posZ = this.depth * .5 - this.#rayPadding;
         let fromVec3;
-
-        // left
-        fromVec3 = new Vector3(posX, posY, posZ);
-        this.leftRay = new Raycaster(fromVec3, _down, 0, length);
-        this.leftRay.layers.set(TOFU_RAY_LAYER);
-        this.leftArrow = new ArrowHelper(_down, fromVec3, length, orange, HEAD_LENGTH, HEAD_WIDTH);
-
-        // right
-        fromVec3 = new Vector3(- posX, posY, posZ);
-        this.rightRay = new Raycaster(fromVec3, _down, 0, length);
-        this.rightRay.layers.set(TOFU_RAY_LAYER);
-        this.rightArrow = new ArrowHelper(_down, fromVec3, length, orange, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backLeft
-        fromVec3 = new Vector3(posX, posY, - posZ);
-        this.backLeftRay = new Raycaster(fromVec3, _down, 0, length);
-        this.backLeftRay.layers.set(TOFU_RAY_LAYER);
-        this.backLeftArrow = new ArrowHelper(_down, fromVec3, length, orange, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backRight
-        fromVec3 = new Vector3(- posX, posY, - posZ);
-        this.backRightRay = new Raycaster(fromVec3, _down, 0, length);
-        this.backRightRay.layers.set(TOFU_RAY_LAYER);
-        this.backRightArrow = new ArrowHelper(_down, fromVec3, length, orange, HEAD_LENGTH, HEAD_WIDTH);
 
         // center
         fromVec3 = new Vector3(0, posY, 0);
@@ -722,8 +680,6 @@ class TofuBase extends Moveable2D {
             this.focusArrow = new ArrowHelper(_forward, fromVec3, this.sightOfView, yellow, HEAD_LENGTH, HEAD_WIDTH);
 
         }
-
-        this.rays.push(this.leftRay, this.rightRay, this.backLeftRay, this.backRightRay);
 
         return this;
 
@@ -824,40 +780,6 @@ class TofuBase extends Moveable2D {
 
         // const length = this.height * SLOPE_RAY_LENGTH;
         const posY = 0;
-        const posX = this.#w * .5 - this.#rayPadding;
-        const posZ = this.#d * .5 - this.#rayPadding;
-
-        // left
-        _v1.set(posX, posY, posZ).applyMatrix4(this.group.matrixWorld);
-        this.leftRay.set(_v1, _down);
-        // this.leftRay.far = length;
-        this.leftArrow.position.copy(_v1);
-        this.leftArrow.setDirection(_down);
-        // this.leftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        // right
-        _v1.set(- posX, posY, posZ).applyMatrix4(this.group.matrixWorld);
-        this.rightRay.set(_v1, _down);
-        // this.rightRay.far = length;
-        this.rightArrow.position.copy(_v1);
-        this.rightArrow.setDirection(_down);
-        // this.rightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backLeft
-        _v1.set(posX, posY, - posZ).applyMatrix4(this.group.matrixWorld);
-        this.backLeftRay.set(_v1, _down);
-        // this.backLeftRay.far = length;
-        this.backLeftArrow.position.copy(_v1);
-        this.backLeftArrow.setDirection(_down);
-        // this.backLeftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backRight
-        _v1.set(- posX, posY, - posZ).applyMatrix4(this.group.matrixWorld);
-        this.backRightRay.set(_v1, _down);
-        // this.backRightRay.far = length;
-        this.backRightArrow.position.copy(_v1);
-        this.backRightArrow.setDirection(_down);
-        // this.backRightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
 
         // center
         _v1.set(0, posY, 0).applyMatrix4(this.group.matrixWorld);
@@ -896,17 +818,9 @@ class TofuBase extends Moveable2D {
         }
         const navigationLength = this.height * TERRAIN_RAY_LENGTH;
 
-        this.leftRay.far = length;
-        this.rightRay.far = length;
-        this.backLeftRay.far = length;
-        this.backRightRay.far = length;
         this.centerRay.far = length;
         this.navigationRay.far = navigationLength;
 
-        this.leftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-        this.rightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-        this.backLeftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-        this.backRightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
         this.centerArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
         this.navigationArrow.setLength(navigationLength, HEAD_LENGTH, HEAD_WIDTH);
 

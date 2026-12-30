@@ -1,7 +1,7 @@
 import { createCollisionPlane, createCollisionOBBPlane, createOBBPlane, createCollisionTrianglePlane, createCollisionPlaneFree, createOBBBox } from '../../physics/collisionHelper';
 import { InWallObjectBase } from './InWallObjectBase';
 import { yankeesBlue, basic, green, red } from '../../basic/colorBase';
-import { TOFU_RAY_LAYER, OBSTACLE_RAY_LAYER } from '../../utils/constants';
+import { TOFU_RAY_LAYER } from '../../utils/constants';
 import { Plane } from '../../Models';
 
 const DEFAULT_STEP_HEIGHT = .25;
@@ -58,7 +58,6 @@ class Slope extends InWallObjectBase {
         this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
         
         this.slope.mesh.layers.enable(TOFU_RAY_LAYER);
-        this.slope.mesh.layers.enable(OBSTACLE_RAY_LAYER);
                 
         if (!this.enableOBBs) {
 

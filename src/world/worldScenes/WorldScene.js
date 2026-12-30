@@ -1444,25 +1444,17 @@ class WorldScene {
 
     showPlayerArrows(show) {
 
-        if (!this.player || !this.player.hasRays) return this;
+        if (!this.player) return this;
 
         const s = show === GUI_STRINGS.show;
 
         if (s) {
 
-            this.scene.add(this.player.leftArrow);
-            this.scene.add(this.player.rightArrow);
-            this.scene.add(this.player.backLeftArrow);
-            this.scene.add(this.player.backRightArrow);
             this.scene.add(this.player.centerArrow);
             this.scene.add(this.player.aimArrow);
 
         } else {
 
-            this.scene.remove(this.player.leftArrow);
-            this.scene.remove(this.player.rightArrow);
-            this.scene.remove(this.player.backLeftArrow);
-            this.scene.remove(this.player.backRightArrow);
             this.scene.remove(this.player.centerArrow);
             this.scene.remove(this.player.aimArrow);
 
@@ -1474,7 +1466,7 @@ class WorldScene {
 
     showPlayerNavigationArrow(show) {
 
-        if (!this.player || !this.player.hasRays) return this;
+        if (!this.player) return this;
 
         const s = show === GUI_STRINGS.show;
 
@@ -1684,18 +1676,10 @@ class WorldScene {
 
             if (s) {
 
-                this.scene.add(enemy.leftArrow);
-                this.scene.add(enemy.rightArrow);
-                this.scene.add(enemy.backLeftArrow);
-                this.scene.add(enemy.backRightArrow);
                 this.scene.add(enemy.centerArrow);
 
             } else {
 
-                this.scene.remove(enemy.leftArrow);
-                this.scene.remove(enemy.rightArrow);
-                this.scene.remove(enemy.backLeftArrow);
-                this.scene.remove(enemy.backRightArrow);
                 this.scene.remove(enemy.centerArrow);
 
             }

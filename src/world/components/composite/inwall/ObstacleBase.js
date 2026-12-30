@@ -1,8 +1,8 @@
-import { Group, MathUtils, Vector3, Layers, Raycaster, ArrowHelper, Quaternion } from 'three';
+import { Group, MathUtils, Vector3, Layers, Quaternion } from 'three';
 import { createOBBPlane } from '../../physics/collisionHelper';
 import { ObstacleMoveable } from '../../movement/ObstacleMoveable';
-import { violetBlue, red } from '../../basic/colorBase';
-import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, OBSTACLE_RAY_LAYER, FRONT_TRIGGER_LAYER, BACK_TRIGGER_LAYER, LEFT_TRIGGER_LAYER, RIGHT_TRIGGER_LAYER, FRONT_FACE_LAYER, BACK_FACE_LAYER, LEFT_FACE_LAYER, RIGHT_FACE_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, BOX_GEOMETRY, PHYSICS_TYPES } from '../../utils/constants';
+import { violetBlue } from '../../basic/colorBase';
+import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, FRONT_TRIGGER_LAYER, BACK_TRIGGER_LAYER, LEFT_TRIGGER_LAYER, RIGHT_TRIGGER_LAYER, FRONT_FACE_LAYER, BACK_FACE_LAYER, LEFT_FACE_LAYER, RIGHT_FACE_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, BOX_GEOMETRY, PHYSICS_TYPES } from '../../utils/constants';
 import { getVisibleMeshes } from '../../utils/objectHelper';
 import { Logger } from '../../../systems/Logger';
 import { BasicObject } from '../../basic/BasicObject';
@@ -30,15 +30,11 @@ backFaceLayer.set(BACK_FACE_LAYER);
 leftFaceLayer.set(LEFT_FACE_LAYER);
 rightFaceLayer.set(RIGHT_FACE_LAYER);
 
-const HEAD_LENGTH = .3;
-const HEAD_WIDTH = .08;
-
 const DEBUG = false;
 
 const _v1 = new Vector3();
 const _v2 = new Vector3();
 const _q1 = new Quaternion();
-const _down = new Vector3(0, -1, 0);
 
 class ObstacleBase extends ObstacleMoveable {
 
@@ -56,8 +52,6 @@ class ObstacleBase extends ObstacleMoveable {
 
     #triWidthPercentage = .6;
     #triHeightPercentage = .85;
-    #rayPadding = .2;
-    hasRays = false;
 
     walls = [];
     topOBBs = [];
@@ -82,8 +76,6 @@ class ObstacleBase extends ObstacleMoveable {
 
     pushable = false;
     draggable = false;
-
-    rays = [];
 
     specs;
 
@@ -801,132 +793,6 @@ class ObstacleBase extends ObstacleMoveable {
 
     }
 
-    showArrows(show) {
-
-        if (this.hasRays) {
-
-            this.leftArrow.visible = show;
-            this.rightArrow.visible = show;
-            this.backLeftArrow.visible = show;
-            this.backRightArrow.visible = show;
-
-        }
-
-    }
-
-    createRay() {
-
-        const { movable } = this.specs;
-
-        if (!movable) return;
-
-        this.hasRays = true;
- 
-        const length = this.box.geometry.parameters.height;
-        const posY = this.box.geometry.parameters.height * .5;
-        const posX = this.box.geometry.parameters.width * .5 - this.#rayPadding;
-        const posZ = this.box.geometry.parameters.depth * .5 - this.#rayPadding;
-        let fromVec3;
-
-        // left
-        fromVec3 = new Vector3(posX, posY, posZ);
-        this.leftRay = new Raycaster(fromVec3, _down, 0, length);
-        this.leftRay.layers.set(OBSTACLE_RAY_LAYER);
-        this.leftArrow = new ArrowHelper(_down, fromVec3, length, red, HEAD_LENGTH, HEAD_WIDTH);
-
-        // right
-        fromVec3 = new Vector3(- posX, posY, posZ);
-        this.rightRay = new Raycaster(fromVec3, _down, 0, length);
-        this.rightRay.layers.set(OBSTACLE_RAY_LAYER);
-        this.rightArrow = new ArrowHelper(_down, fromVec3, length, red, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backLeft
-        fromVec3 = new Vector3(posX, posY, - posZ);
-        this.backLeftRay = new Raycaster(fromVec3, _down, 0, length);
-        this.backLeftRay.layers.set(OBSTACLE_RAY_LAYER);
-        this.backLeftArrow = new ArrowHelper(_down, fromVec3, length, red, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backRight
-        fromVec3 = new Vector3(- posX, posY, - posZ);
-        this.backRightRay = new Raycaster(fromVec3, _down, 0, length);
-        this.backRightRay.layers.set(OBSTACLE_RAY_LAYER);
-        this.backRightArrow = new ArrowHelper(_down, fromVec3, length, red, HEAD_LENGTH, HEAD_WIDTH);
-
-        // center
-        fromVec3 = new Vector3(0, posY, 0);
-        this.centerRay = new Raycaster(fromVec3, _down, 0, length);
-        this.centerRay.layers.set(OBSTACLE_RAY_LAYER);
-        this.centerArrow = new ArrowHelper(_down, fromVec3, length, red, HEAD_LENGTH, HEAD_WIDTH);
-
-        this.rays.push(this.leftRay, this.rightRay, this.backLeftRay, this.backRightRay);
-
-        return this;
-    }
-
-    updateRay(needUpdateMatrixWorld = true) {
-
-        if (!this.hasRays) return;
-
-        if (needUpdateMatrixWorld) {
-
-            this.group.updateWorldMatrix(true, true);
-
-        }
-
-        const length = this.height;
-        const posY = this.height * .5;
-        const posX = this.width * .5 - this.#rayPadding;
-        const posZ = this.depth * .5 - this.#rayPadding;
-
-        // left
-        _v1.set(posX, posY, posZ).applyMatrix4(this.group.matrixWorld);
-        this.leftRay.set(_v1, _down);
-        this.leftRay.far = length;
-
-        this.leftArrow.position.copy(_v1);
-        this.leftArrow.setDirection(_down);
-        this.leftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        // right
-        _v1.set(- posX, posY, posZ).applyMatrix4(this.group.matrixWorld);
-        this.rightRay.set(_v1, _down);
-        this.rightRay.far = length;
-
-        this.rightArrow.position.copy(_v1);
-        this.rightArrow.setDirection(_down);
-        this.rightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backLeft
-        _v1.set(posX, posY, - posZ).applyMatrix4(this.group.matrixWorld);
-        this.backLeftRay.set(_v1, _down);
-        this.backLeftRay.far = length;
-
-        this.backLeftArrow.position.copy(_v1);
-        this.backLeftArrow.setDirection(_down);
-        this.backLeftArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        // backRight
-        _v1.set(- posX, posY, - posZ).applyMatrix4(this.group.matrixWorld);
-        this.backRightRay.set(_v1, _down);
-        this.backRightRay.far = length;
-
-        this.backRightArrow.position.copy(_v1);
-        this.backRightArrow.setDirection(_down);
-        this.backRightArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        // center
-        _v1.set(0, posY, 0).applyMatrix4(this.group.matrixWorld);
-        this.centerRay.set(_v1, _down);
-        this.centerRay.far = length;
-
-        this.centerArrow.position.copy(_v1);
-        this.centerArrow.setDirection(_down);
-        this.centerArrow.setLength(length, HEAD_LENGTH, HEAD_WIDTH);
-
-        return this;
-
-    }
-
     updateOBBs(needUpdateMatrixWorld = true, needUpdateWalls = true, needUpdateTopBottom = true) {
 
         if (needUpdateWalls) {
@@ -1046,7 +912,6 @@ class ObstacleBase extends ObstacleMoveable {
         this.fallingTick({ delta, obstacle: this });
 
         this.updateOBBs();
-        this.updateRay(false);
 
     }
 
@@ -1055,7 +920,6 @@ class ObstacleBase extends ObstacleMoveable {
         this.onGroundTick({ floor: this.hittingGround, obstacle: this });
         
         this.updateOBBs();
-        this.updateRay(false);
         
     }
 
@@ -1064,7 +928,6 @@ class ObstacleBase extends ObstacleMoveable {
         const result = this.onSlopeTick({ obstacle: this, type });
 
         this.updateOBBs();
-        this.updateRay(false);
 
         return result;
 
@@ -1075,7 +938,6 @@ class ObstacleBase extends ObstacleMoveable {
         this.setOnLandPoint({ points, obstacle: this });
 
         this.updateOBBs();
-        this.updateRay(false);
 
     }
 
@@ -1084,7 +946,6 @@ class ObstacleBase extends ObstacleMoveable {
         this.onWaterWithAnimeTick({ waterCube: this.hittingWater, obstacle: this });
 
         this.updateOBBs();
-        this.updateRay(false);
 
     }
 
@@ -1096,7 +957,6 @@ class ObstacleBase extends ObstacleMoveable {
         this.movingTick({ dist, obstacle: this });
 
         this.updateOBBs();
-        this.updateRay(false);
 
     }
 
