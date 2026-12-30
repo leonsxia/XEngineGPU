@@ -119,9 +119,6 @@ export default class ObjectsPanel extends Panel {
             // 12. terrain controls
             this.buildTerrainControls(object);
 
-            // 13. rotatable ladder controls
-            this.buildRotatableLadderControls(object, changeFn);
-
             // 14. rotation controls for weapon and scene model
             this.buildWeaponOrSceneModelRotationControls(object, postChangeFn);
 
@@ -173,7 +170,6 @@ export default class ObjectsPanel extends Panel {
             !object.father.isFloor && !object.father.isCeiling &&
             !object.father.isArea &&
             !object.father.isWater && !object.father.isWaterCube &&
-            !object.father.isRotatableLadder &&
             GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE
         ) {
 
@@ -786,38 +782,6 @@ export default class ObjectsPanel extends Panel {
             terrain_folder.add(target, 'offsetY', 0, 1, steps)
                 .name('offsetY')
                 .listen();
-
-        }
-
-    }
-
-    /**
-     * 13. rotatable ladder controls
-     */
-    buildRotatableLadderControls(object, changeFn) {
-
-        const target = object.father;
-        if (target?.isRotatableLadder) {
-
-            const min = - GUI_MEASURES.MAX_ANGLE;
-            const max = GUI_MEASURES.MAX_ANGLE;
-            const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
-            const { $scene } = this.domain;
-
-            $scene.picker.rotationXEnabled = false;
-            $scene.picker.rotationYEnabled = true;
-            $scene.picker.rotationZEnabled = false;
-            $scene.picker.rotationEEnabled = false;
-
-            this.folder.add(target, 'rotationXDegree', min, max, steps)
-                .name('rotation.x')
-                .listen()
-                .changeFn = changeFn;
-
-            this.folder.add(target, 'rotationYDegree', min, max, steps)
-                .name('rotation.y')
-                .listen()
-                .changeFn = changeFn;
 
         }
 

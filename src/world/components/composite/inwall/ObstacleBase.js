@@ -1065,7 +1065,7 @@ class ObstacleBase extends ObstacleMoveable {
 
         let result = false;
 
-        if (this.isPickableItem || this.isRotatableLadder) {
+        if (this.isPickableItem) {
 
             result = this.box.obb.intersectsOBB(obb);
 
