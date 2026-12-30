@@ -12,7 +12,7 @@ class CollisionHexCylinder extends CollisionBase {
 
         super(specs);
 
-        const { name, enableWallOBBs, showArrow, lines = false } = specs;
+        const { name, enableWallOBBs, showArrow } = specs;
         const { radius, height } = specs;
 
         const theta = Math.PI / 16;
@@ -22,7 +22,7 @@ class CollisionHexCylinder extends CollisionBase {
 
         const prefix = 'cHexCylinder';
         const ignoreFaces = [2, 3];
-        const boxSpecs = { width: w, height: h, depth: d, enableWallOBBs, showArrow, lines, ignoreFaces };
+        const boxSpecs = { width: w, height: h, depth: d, enableWallOBBs, showArrow, ignoreFaces };
         const boxSpecs1 = this.makeBoxConfig(`${name}_${prefix}_cbox_1`, boxSpecs);
         const boxSpecs2 = this.makeBoxConfig(`${name}_${prefix}_cbox_2`, boxSpecs);;
         const boxSpecs3 = this.makeBoxConfig(`${name}_${prefix}_cbox_3`, boxSpecs);;
@@ -89,8 +89,8 @@ class CollisionHexCylinder extends CollisionBase {
 
     makeBoxConfig(name, specs) {
 
-        const { width, height, depth, enableWallOBBs, showArrow, lines, ignoreFaces } = specs;
-        const config = { name, width, height, depth, enableWallOBBs, showArrow, lines, ignoreFaces };
+        const { width, height, depth, enableWallOBBs, showArrow, ignoreFaces } = specs;
+        const config = { name, width, height, depth, enableWallOBBs, showArrow, ignoreFaces };
 
         return config;
         

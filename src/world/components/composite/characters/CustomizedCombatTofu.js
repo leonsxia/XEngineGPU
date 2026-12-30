@@ -391,7 +391,7 @@ class CustomizedCombatTofu extends Tofu {
                 const specs = {
                     name: `${this.name}-${name}-${nick}-cBox`,
                     width, depth, height,
-                    enableWallOBBs: true, showArrow: false, lines: false,
+                    enableWallOBBs: true, showArrow: false,
                     ignoreFaces: [4, 5]
                 }
                 const box = new CollisionBox(specs);

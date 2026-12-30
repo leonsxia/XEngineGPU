@@ -1,6 +1,5 @@
 import { Object3D, Group } from 'three';
 import { createCollisionPlane, createCollisionOBBPlane } from '../../physics/collisionHelper';
-import { green } from '../../basic/colorBase';
 import { REPEAT_WRAPPING, CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, TOFU_RAY_LAYER, OBSTACLE_RAY_LAYER, PHYSICS_TYPES } from '../../utils/constants';
 import { Logger } from '../../../systems/Logger';
 import { isRapierObject } from '../../utils/objectHelper';
@@ -96,7 +95,18 @@ class Room {
         this.physics = GLOBALS.CURRENT_PHYSICS;
 
         const createWallFunction = enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
-        
+
+        if (!this.ignoreWall('front')) {
+
+            this.frontWall = createWallFunction(frontSpecs, `${name}_front`, [0, 0, depth / 2], Math.PI, true, true, showArrow);
+            this.frontWall.isWall = true;
+            this.walls.push(this.frontWall);
+            this.group.add(this.frontWall.mesh);
+            this.bindWallEvents(this.frontWall);
+            this.frontWall.visible = true;
+
+        }
+
         if (!this.ignoreWall('back')) {
 
             this.backWall = createWallFunction(backSpecs, `${name}_back`, [0, 0, - depth / 2], 0, true, true, showArrow);
@@ -128,19 +138,7 @@ class Room {
             this.bindWallEvents(this.rightWall);
             this.rightWall.visible = true;
 
-        }
-        
-        if (!this.ignoreWall('front')) {
-
-            this.frontWall = createWallFunction(frontSpecs, `${name}_front`, [0, 0, depth / 2], Math.PI, true, true, showArrow);
-            this.frontWall.isWall = true;
-            this.frontWall.line?.material.color.set(green);
-            this.walls.push(this.frontWall);
-            this.group.add(this.frontWall.mesh);
-            this.bindWallEvents(this.frontWall);
-            this.frontWall.visible = true;
-
-        }
+        }            
 
     }
 
@@ -509,11 +507,10 @@ class Room {
 
         const { width, height } = specs;
 
-        const { baseSize = height, mapRatio, lines = false } = this.specs;
+        const { baseSize = height, mapRatio } = this.specs;
         const { repeatU, repeatV, repeatModeU = REPEAT_WRAPPING, repeatModeV = REPEAT_WRAPPING } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
 
-        specs.lines = lines;
         specs.roughness = roughness;
         specs.metalness = metalness;
 

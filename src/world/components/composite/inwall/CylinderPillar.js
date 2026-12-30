@@ -1,6 +1,6 @@
 import { createCollisionPlane, createCollisionOBBPlane, createCollisionOctagonFree, createOBBPlane } from '../../physics/collisionHelper';
 import { InWallObjectBase } from './InWallObjectBase';
-import { green, yankeesBlue } from '../../basic/colorBase';
+import { yankeesBlue } from '../../basic/colorBase';
 import { GeometryDesc, MeshDesc } from '../../Models';
 import { BOX_GEOMETRY } from '../../utils/constants';
 
@@ -67,6 +67,7 @@ class CylinderPillar extends InWallObjectBase {
         this.face4 = createWallFunction(pSpecs4, `${name}_face4`, [0, 0, 0], 3 * Math.PI / 4, receiveShadow, castShadow, showArrow);
         this.face3 = createWallFunction(pSpecs3, `${name}_face3`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow, showArrow);
         this.face2 = createWallFunction(pSpecs2, `${name}_face2`, [0, 0, 0],  Math.PI / 4, receiveShadow, castShadow, showArrow);
+        this.face1 = createWallFunction(pSpecs1, `${name}_face1`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
 
         this.top = createCollisionOctagonFree(topSpecs, `${name}_top`, [0, 0, 0], [- Math.PI * .5, 0, - Math.PI * .125], receiveShadow, castShadow);
         this.bottom = createCollisionOctagonFree(bottomSpecs, `${name}_bottom`, [0, - 0, 0], [Math.PI * .5, 0, Math.PI * .125], receiveShadow, castShadow);
@@ -105,10 +106,7 @@ class CylinderPillar extends InWallObjectBase {
                 this.bottomRF2LB.mesh
             );
 
-        }
-
-        this.face1 = createWallFunction(pSpecs1, `${name}_face1`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.face1.line?.material.color.set(green);
+        }        
 
         this.walls = [this.face1, this.face2, this.face3, this.face4, this.face5, this.face6, this.face7, this.face8];
 
@@ -154,7 +152,7 @@ class CylinderPillar extends InWallObjectBase {
 
     makePlaneConfig(specs, idx) {
 
-        const { baseSize = this._height, mapRatio, lines = false } = this.specs;
+        const { baseSize = this._height, mapRatio } = this.specs;
         const { separatedFace = false } = this.specs;
         const { scale = [1, 1] } = this.specs;
         const { transparent = true } = this.specs;
@@ -166,7 +164,6 @@ class CylinderPillar extends InWallObjectBase {
 
         }
 
-        specs.lines = lines;
         specs.mapRatio = mapRatio;
         specs.baseSize = baseSize;
         specs.transparent = transparent;
@@ -180,10 +177,9 @@ class CylinderPillar extends InWallObjectBase {
 
     makeTBPlaneConfig(specs, top = true) {
         
-        const { baseSize = this.radius * 2, mapRatio, lines = false, scale = [1, 1], transparent = true } = this.specs;
+        const { baseSize = this.radius * 2, mapRatio, scale = [1, 1], transparent = true } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
 
-        specs.lines = lines;
         specs.mapRatio = mapRatio;
         specs.baseSize = baseSize;
         specs.transparent = transparent;

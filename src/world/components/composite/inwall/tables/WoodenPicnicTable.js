@@ -34,7 +34,7 @@ class WoodenPicnicTable extends ObstacleBase {
 
         super(specs);
 
-        const { name, scale = [1, 1, 1], lines = false } = specs;
+        const { name, scale = [1, 1, 1] } = specs;
         const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
@@ -43,13 +43,13 @@ class WoodenPicnicTable extends ObstacleBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
 
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height }, lines };
+        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
 
         const topHeight = this._height - this._bottomHeight;
         const sideWidth = (this._width - this._topWidth) * .5;
-        const cBoxTopSpecs = { name: `${name}_top`, width: this._topWidth, depth: this._depth, height: topHeight, enableWallOBBs: this.enableWallOBBs, showArrow, lines };
-        const cBoxLeftSideSpecs = { name: `${name}_left_side`, width: sideWidth, depth: this._depth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs, showArrow, lines };
-        const cBoxRightSideSpecs = { name: `${name}_right_side`, width: sideWidth, depth: this._depth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs, showArrow, lines };
+        const cBoxTopSpecs = { name: `${name}_top`, width: this._topWidth, depth: this._depth, height: topHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxLeftSideSpecs = { name: `${name}_left_side`, width: sideWidth, depth: this._depth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
+        const cBoxRightSideSpecs = { name: `${name}_right_side`, width: sideWidth, depth: this._depth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs, showArrow };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);        

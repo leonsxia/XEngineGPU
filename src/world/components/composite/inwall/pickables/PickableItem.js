@@ -61,7 +61,7 @@ class PickableItem extends ObstacleBase {
 
         }
 
-        const { name, lines = false } = specs;
+        const { name } = specs;
         const { width = 1, height = 1, depth = 1 } = specs;
         const { gltfScale = [1, 1, 1] } = specs;
         const { gltfRotation = [0, 0, 0] } = specs;
@@ -72,7 +72,7 @@ class PickableItem extends ObstacleBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
 
-        const boxSpecs = { size: { width, depth, height }, lines };
+        const boxSpecs = { size: { width, depth, height } };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);

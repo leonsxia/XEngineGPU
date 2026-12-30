@@ -263,19 +263,19 @@ class CustomizedCreatureTofu extends Tofu {
         const idleCBoxSpecs = {
             name: `${this.name}-${name}-idle-cBox`,
             width: idleCollisionSize.width, depth: idleCollisionSize.depth, height: idleCollisionSize.height,
-            enableWallOBBs: true, showArrow: false, lines: false,
+            enableWallOBBs: true, showArrow: false,
             ignoreFaces: [4, 5]
         };
         const walkCBoxSpecs = {
             name: `${this.name}-${name}-walk-cBox`,
             width: walkCollisionSize.width, depth: walkCollisionSize.depth, height: walkCollisionSize.height,
-            enableWallOBBs: true, showArrow: false, lines: false,
+            enableWallOBBs: true, showArrow: false,
             ignoreFaces: [4, 5]
         };
         const attackCBoxSpecs = {
             name: `${this.name}-${name}-walk-cBox`,
             width: attackCollisionSize.width, depth: attackCollisionSize.depth, height: attackCollisionSize.height,
-            enableWallOBBs: true, showArrow: false, lines: false,
+            enableWallOBBs: true, showArrow: false,
             ignoreFaces: [4, 5]
         };
 

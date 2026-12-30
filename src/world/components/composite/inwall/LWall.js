@@ -1,6 +1,6 @@
 import { createCollisionPlane, createCollisionOBBPlane, createCollisionPlaneFree, createOBBPlane } from '../../physics/collisionHelper';
 import { InWallObjectBase } from './InWallObjectBase';
-import { green, yankeesBlue } from '../../basic/colorBase';
+import { yankeesBlue } from '../../basic/colorBase';
 import { GeometryDesc, MeshDesc } from '../../Models';
 import { BOX_GEOMETRY } from '../../utils/constants';
 
@@ -54,6 +54,7 @@ class LWall extends InWallObjectBase {
         const bottomSSpecs = this.makePlaneConfig({ width: this._width - this.defaultThickS, height: this.defaultThickT, color: yankeesBlue, map: bottomMap, normalMap: bottomNormal, armMap: bottomArm });
         const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
 
+        this.outWallS = createWallFunction(outWallSSpecs, `${name}_outS`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
         this.outWallT = createWallFunction(outWallTSpecs, `${name}_outT`, [0, 0, 0], - Math.PI / 2, receiveShadow, castShadow, showArrow);
         this.inWallT = createWallFunction(inWallTSpecs, `${name}_inT`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow, showArrow);
         this.inWallS = createWallFunction(inWallSSpecs, `${name}_inS`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
@@ -80,11 +81,7 @@ class LWall extends InWallObjectBase {
             this.topOBBs.push(this.topWallT, this.topWallS);
             this.bottomOBBs.push(this.bottomWallT, this.bottomWallS);
 
-        }
-
-        // create last for changing line color
-        this.outWallS = createWallFunction(outWallSSpecs, `${name}_outS`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
-        this.outWallS.line?.material.color.set(green);
+        }        
 
         this.walls = [this.outWallT, this.outWallS, this.inWallT, this.inWallS, this.sideWallT, this.sideWallS];
 

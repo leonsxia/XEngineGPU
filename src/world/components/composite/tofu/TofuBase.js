@@ -1153,7 +1153,7 @@ class TofuBase extends Moveable2D {
         const cBoxSpecs = {
             name: `${this.name}-cBox`, 
             width: this._collisionSize.width, depth: this._collisionSize.depth, height: this._collisionSize.height, 
-            enableWallOBBs: true, showArrow: false, lines: false,
+            enableWallOBBs: true, showArrow: false,
             ignoreFaces: [4, 5]
         };
 

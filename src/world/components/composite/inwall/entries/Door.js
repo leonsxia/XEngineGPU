@@ -22,7 +22,7 @@ class Door extends EntryBase {
 
     initComponents() {
 
-        const { name, scale = [1, 1, 1], lines = false } = this.specs;
+        const { name, scale = [1, 1, 1] } = this.specs;
         const { showArrow = false } = this.specs;
         const { src = this._gltfSrc, receiveShadow = true, castShadow = true } = this.specs;
 
@@ -30,8 +30,8 @@ class Door extends EntryBase {
 
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height }, lines };
-        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow, lines };        
+        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
+        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };        
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);

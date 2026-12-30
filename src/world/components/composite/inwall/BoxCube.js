@@ -1,6 +1,6 @@
 import { createCollisionPlane, createCollisionOBBPlane, createOBBPlane, createOBBBox } from '../../physics/collisionHelper';
 import { ObstacleBase } from './ObstacleBase';
-import { yankeesBlue, green, basic } from '../../basic/colorBase';
+import { yankeesBlue, basic } from '../../basic/colorBase';
 
 class BoxCube extends ObstacleBase {
 
@@ -44,6 +44,7 @@ class BoxCube extends ObstacleBase {
 
         const createPlaneFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
 
+        this.frontFace = createPlaneFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
         this.backFace = createPlaneFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
         this.rightFace = createPlaneFunction(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI * .5, receiveShadow, castShadow, showArrow);
         this.leftFace = createPlaneFunction(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI * .5, receiveShadow, castShadow, showArrow);
@@ -54,10 +55,6 @@ class BoxCube extends ObstacleBase {
             this.topOBBs = [this.topFace];
             this.bottomOBBs = [this.bottomFace];
         }
-
-        // create last for changing line color
-        this.frontFace = createPlaneFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.frontFace.line?.material.color.set(green);
 
         this.walls = [this.frontFace, this.backFace, this.leftFace, this.rightFace];
 
@@ -129,10 +126,9 @@ class BoxCube extends ObstacleBase {
 
     makeBoxConfig(specs) {
         
-        const { baseSize = this._height, mapRatio, lines = false, transparent = false, noRepeat = false } = this.specs;
+        const { baseSize = this._height, mapRatio, transparent = false, noRepeat = false } = this.specs;
          const { roughness = 1, metalness = 0 } = this.specs;
 
-        specs.lines = lines;
         specs.mapRatio = mapRatio;
         specs.baseSize = baseSize;
         specs.transparent = transparent;

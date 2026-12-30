@@ -1,6 +1,6 @@
-import { EdgesGeometry, LineSegments, LineBasicMaterial, Raycaster, Vector3, ArrowHelper, MathUtils } from 'three';
+import { Raycaster, Vector3, ArrowHelper, MathUtils } from 'three';
 import { TrianglePlane } from '../../Models';
-import { white, red, green } from '../../basic/colorBase';
+import { red, green } from '../../basic/colorBase';
 import { CORNOR_RAY_LAYER } from '../../utils/constants';
 
 const DEFAULT_RAY_LENGTH = 20;
@@ -16,19 +16,10 @@ class CollisionTrianglePlane extends TrianglePlane {
 
         super(specs);
 
-        const { width, rayLength = DEFAULT_RAY_LENGTH, lines = false } = specs;
+        const { width, rayLength = DEFAULT_RAY_LENGTH } = specs;
 
         this.#w = width;
         this.#rayLength = rayLength;
-        
-        if (lines) {
-
-            this.edges = new EdgesGeometry(this.geometry);
-            this.line = new LineSegments(this.edges, new LineBasicMaterial({ color: white }));
-            this.mesh.add(this.line);
-            this.line.visible = false;
-
-        }
 
     }
 

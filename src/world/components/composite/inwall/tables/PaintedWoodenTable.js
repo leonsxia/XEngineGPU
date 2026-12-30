@@ -28,7 +28,7 @@ class PaintedWoodenTable extends ObstacleBase {
     constructor(specs) {
         super(specs);
 
-        const { name, scale = [1, 1, 1], lines = false } = specs;
+        const { name, scale = [1, 1, 1] } = specs;
         const { showArrow = false } = specs;
         const { src = GLTF_SRC, receiveShadow = true, castShadow = true } = specs;
 
@@ -36,8 +36,8 @@ class PaintedWoodenTable extends ObstacleBase {
 
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height }, lines };
-        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow, lines };
+        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
+        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs, showArrow };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);

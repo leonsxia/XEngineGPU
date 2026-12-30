@@ -1,6 +1,6 @@
 import { createCollisionPlane, createCollisionOBBPlane, createCollisionPlaneFree, createOBBPlane } from '../../physics/collisionHelper';
 import { InWallObjectBase } from './InWallObjectBase';
-import { yankeesBlue, green } from '../../basic/colorBase';
+import { yankeesBlue } from '../../basic/colorBase';
 import { GeometryDesc, MeshDesc } from '../../Models';
 import { BOX_GEOMETRY } from '../../utils/constants';
 
@@ -41,6 +41,7 @@ class SquarePillar extends InWallObjectBase {
 
         const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
 
+        this.frontFace = createWallFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
         this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow, showArrow);
         this.rightFace = createWallFunction(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI / 2, receiveShadow, castShadow, showArrow);
         this.leftFace = createWallFunction(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow, showArrow);
@@ -61,11 +62,7 @@ class SquarePillar extends InWallObjectBase {
             this.topOBBs = [this.topFace];
             this.bottomOBBs = [this.bottomFace];
 
-        }
-
-        // create last for changing line color
-        this.frontFace = createWallFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow, showArrow);
-        this.frontFace.line?.material.color.set(green);
+        }        
 
         this.setInvisibleFaces();
 

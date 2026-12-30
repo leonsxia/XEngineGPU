@@ -1,7 +1,6 @@
-import { EdgesGeometry, LineSegments, LineBasicMaterial, Vector3 } from 'three';
+import { Vector3 } from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
 import { Plane } from '../../Models';
-import { white } from '../../basic/colorBase';
 
 class OBBPlane extends Plane {
     size;
@@ -10,7 +9,7 @@ class OBBPlane extends Plane {
     constructor(specs) {
         super(specs);
 
-        const { width, height, lines = false } = specs;
+        const { width, height } = specs;
 
         // setup OBB on geometry level
         this.size = new Vector3( width, height, 0);
@@ -19,15 +18,6 @@ class OBBPlane extends Plane {
 
         // bounding volume on object level (this will reflect the current world transform)
         this.mesh.userData.obb = new OBB();
-
-        if (lines) {
-
-            this.edges = new EdgesGeometry(this.geometry);
-            this.line = new LineSegments(this.edges, new LineBasicMaterial({ color: white }));
-            this.mesh.add(this.line);
-            this.line.visible = false;
-
-        }
 
     }
 

@@ -88,10 +88,9 @@ class LadderItem {
 
     makeBoxConfig(specs, idx) {
         
-        const { bodyBaseSize = this._height, bodyMapRatio, lines = false, transparent = true } = this.specs;
+        const { bodyBaseSize = this._height, bodyMapRatio, transparent = true } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
 
-        specs.lines = lines;
         specs.offsetX = idx / 2;
         specs.mapRatio = bodyMapRatio;
         specs.baseSize = bodyBaseSize;
@@ -105,10 +104,9 @@ class LadderItem {
 
     makeCylinderConfig(specs, idx) {
 
-        const { baseSize = this._height, mapRatio, lines = false, transparent = true } = this.specs;
+        const { baseSize = this._height, mapRatio, transparent = true } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
 
-        specs.lines = lines;
         specs.offsetX = idx / this._stickNum;
         specs.mapRatio = mapRatio;
         specs.baseSize = baseSize;

@@ -783,11 +783,10 @@ class ObstacleBase extends ObstacleMoveable {
     makePlaneConfig(specs) {
         
         const { height, matName, customMat = false, map, normalMap } = specs;
-        const { baseSize = height, mapRatio, lines = false, transparent = false, noRepeat = false } = this.specs;
+        const { baseSize = height, mapRatio, transparent = false, noRepeat = false } = this.specs;
         const { roughness = 1, metalness = 0 } = this.specs;
         const { effectMaterial } = this.specs;
 
-        specs.lines = lines;
         specs.mapRatio = mapRatio;
         specs.baseSize = baseSize;
         specs.transparent = transparent;

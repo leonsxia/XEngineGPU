@@ -483,7 +483,6 @@ class WorldScene {
         // bloom must set after gui setup, bloomStrength and bloomRadius will be initialized in the gui setup
         this.enableBloom(postProcessing.bloomEnable ? GUI_STRINGS.enable : GUI_STRINGS.disable);
 
-        this.showCPlaneLines(false);
         this.showCPlaneArrows(false);
 
         this.loaded = true;
@@ -1938,18 +1937,6 @@ class WorldScene {
         this.cPlanes.forEach(cp => {
 
             cp.setWireframe(s);
-
-        });
-
-    }
-
-    showCPlaneLines(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        this.cPlanes.forEach(cp => {
-
-            if (cp.line) cp.line.visible = s;
 
         });
 

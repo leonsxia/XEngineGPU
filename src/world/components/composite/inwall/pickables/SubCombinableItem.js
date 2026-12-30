@@ -17,7 +17,7 @@ class SubCombinableItem {
 
     constructor(specs) {
 
-        const { name, lines = false } = specs;
+        const { name } = specs;
         const { healthType } = specs;
         const { itemSize = 1 } = specs;
         const { width = 1, height = 1, depth = 1 } = specs;
@@ -34,7 +34,7 @@ class SubCombinableItem {
         this._scale = new Array(...scale);
         this._gltfScale = gltfScale;
 
-        const boxSpecs = { size: { width, depth, height }, lines };
+        const boxSpecs = { size: { width, depth, height } };
         // obb box
         this.box = createOBBBox(boxSpecs, `${name}_${healthType}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
         this.box.visible = false;

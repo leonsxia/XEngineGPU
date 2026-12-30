@@ -1,8 +1,8 @@
-import { EdgesGeometry, LineSegments, LineBasicMaterial, Raycaster, Vector3, ArrowHelper, MathUtils } from "three";
-import { Plane } from "../../Models";
-import { white, red, green } from "../../basic/colorBase";
-import { CORNOR_RAY_LAYER, PHYSICS_TYPES } from "../../utils/constants";
-import { GLOBALS } from "../../../systems/globals";
+import { Raycaster, Vector3, ArrowHelper, MathUtils } from 'three';
+import { Plane } from '../../Models';
+import { red, green } from '../../basic/colorBase';
+import { CORNOR_RAY_LAYER, PHYSICS_TYPES } from '../../utils/constants';
+import { GLOBALS } from '../../../systems/globals';
 
 const DEFAULT_RAY_LENGTH = 20;
 const HEAD_LENGTH = 1;
@@ -22,19 +22,10 @@ class CollisionPlane extends Plane {
 
         super(specs);
 
-        const { width, rayLength = DEFAULT_RAY_LENGTH, lines = false } = specs;
+        const { width, rayLength = DEFAULT_RAY_LENGTH } = specs;
 
         this.#w = width;
         this.#rayLength = rayLength;
-        
-        if (lines) {
-
-            this.edges = new EdgesGeometry(this.geometry);
-            this.line = new LineSegments(this.edges, new LineBasicMaterial({ color: white }));
-            this.mesh.add(this.line);
-            this.line.visible = false;
-            
-        }
 
     }
 
