@@ -1,6 +1,5 @@
 import { Box3, EventDispatcher, Group, SkeletonHelper, Vector3 } from 'three';
 import { loadGLTFModel } from '../../systems/resources/helpers/GltfHelper';
-import { clone } from '../utils/objectHelper';
 import { clone as skeletonClone } from 'three/addons/utils/SkeletonUtils.js';
 import { computeMikkTSpaceTangents } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as MikkTSpace from 'three/addons/libs/mikktspace.module.js';
@@ -340,35 +339,6 @@ class GLTFModel extends EventDispatcher {
             }
 
         });
-
-    }
-
-    clone(name) {
-
-        const emptyObjName = name ?? `${this.name}_clone`;
-        const emptyObj = new this.constructor({ name: emptyObjName });
-
-        const emptySpecs = {};
-        const ignore = ['name'];
-        if (typeof this.specs.src !== 'string') {
-            
-            ignore.push('src');
-            emptySpecs.src = this.specs.src;
-        
-        }
-
-        emptyObj.name = emptySpecs.name = emptyObjName;
-
-        emptyObj.specs = clone(emptySpecs, this.specs, ignore);
-
-        emptyObj.group.copy(this.group);
-        emptyObj.group.name = emptyObjName;
-
-        emptyObj.getMeshes(emptyObj.group);
-
-        emptyObj.gltf = this.gltf;
-
-        return emptyObj;
 
     }
 
