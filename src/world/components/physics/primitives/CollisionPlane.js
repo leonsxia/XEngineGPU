@@ -5,7 +5,6 @@ import { GLOBALS } from '../../../systems/globals';
 
 class CollisionPlane extends Plane {
 
-    isOBB = false;
     isCollision = true;
 
     constructor(specs) {

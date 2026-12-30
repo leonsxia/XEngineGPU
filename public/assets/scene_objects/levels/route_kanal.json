@@ -296,7 +296,6 @@
             "rightNormal": "CONCRETE_132_NORMAL",
             "mapRatio": 1.5,
             "name": "room1",
-            "enableWallOBBs": true,
             "position": [0, 2.5, 0],
             "rotationY": 0,
             "areas": [
@@ -575,7 +574,6 @@
                     "roughness": 0.68,
                     "name": "room1_hexCylinder1",
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": false,
                     "climbable": false,
                     "position": [-1, -2.12, 0],

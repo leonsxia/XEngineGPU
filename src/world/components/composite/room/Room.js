@@ -1,5 +1,5 @@
 import { Object3D, Group } from 'three';
-import { createCollisionPlane, createCollisionOBBPlane } from '../../physics/collisionHelper';
+import { createCollisionPlaneFree } from '../../physics/collisionHelper';
 import { REPEAT_WRAPPING, CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, TOFU_RAY_LAYER, PHYSICS_TYPES } from '../../utils/constants';
 import { Logger } from '../../../systems/Logger';
 import { isRapierObject } from '../../utils/objectHelper';
@@ -23,20 +23,15 @@ class Room {
     ceilings = [];
     tops = [];
     bottoms = [];
-    topOBBs = [];
-    bottomOBBs = [];
     obstacles = [];
     insideWalls = [];
-    airWalls = [];
     insideGroups = [];
     slopes = [];
-    slopeSideOBBWalls = [];
     slopeFaces = [];
     stairsSides = [];
     stairsStepFronts = [];
     stairsStepTops = [];
     waterCubes = [];
-    cObjects = [];
     terrains = [];
 
     _visibleWalls = [];
@@ -63,7 +58,7 @@ class Room {
 
         this.specs = specs;
 
-        const { name, sequence = 0, width, depth, height, enableWallOBBs = false } = specs;
+        const { name, sequence = 0, width, depth, height } = specs;
         const { frontMap, backMap, leftMap, rightMap } = this.specs;
         const { frontNormal, backNormal, leftNormal, rightNormal } = this.specs;
         const { frontArm, backArm, leftArm, rightArm } = this.specs;
@@ -94,11 +89,11 @@ class Room {
         this.sequence = sequence;
         this.physics = GLOBALS.CURRENT_PHYSICS;
 
-        const createWallFunction = enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
+        const createWallFunction = createCollisionPlaneFree;
 
         if (!this.ignoreWall('front')) {
 
-            this.frontWall = createWallFunction(frontSpecs, `${name}_front`, [0, 0, depth / 2], Math.PI, true, true);
+            this.frontWall = createWallFunction(frontSpecs, `${name}_front`, [0, 0, depth / 2], [0, Math.PI, 0], true, true);
             this.frontWall.isWall = true;
             this.walls.push(this.frontWall);
             this.group.add(this.frontWall.mesh);
@@ -109,7 +104,7 @@ class Room {
 
         if (!this.ignoreWall('back')) {
 
-            this.backWall = createWallFunction(backSpecs, `${name}_back`, [0, 0, - depth / 2], 0, true, true);
+            this.backWall = createWallFunction(backSpecs, `${name}_back`, [0, 0, - depth / 2], [0, 0, 0], true, true);
             this.backWall.isWall = true;
             this.walls.push(this.backWall);
             this.group.add(this.backWall.mesh);
@@ -120,7 +115,7 @@ class Room {
 
         if (!this.ignoreWall('left')) {
 
-            this.leftWall = createWallFunction(leftSpecs, `${name}_left`, [width / 2, 0, 0], - Math.PI / 2, true, true);
+            this.leftWall = createWallFunction(leftSpecs, `${name}_left`, [width / 2, 0, 0], [0, - Math.PI / 2, 0], true, true);
             this.leftWall.isWall = true;
             this.walls.push(this.leftWall);
             this.group.add(this.leftWall.mesh);
@@ -131,7 +126,7 @@ class Room {
 
         if (!this.ignoreWall('right')) {
 
-            this.rightWall = createWallFunction(rightSpecs, `${name}_right`, [- width / 2, 0, 0], Math.PI / 2, true, true);
+            this.rightWall = createWallFunction(rightSpecs, `${name}_right`, [- width / 2, 0, 0], [0, Math.PI / 2, 0], true, true);
             this.rightWall.isWall = true;
             this.walls.push(this.rightWall);
             this.group.add(this.rightWall.mesh);
@@ -163,7 +158,6 @@ class Room {
     async init() {
         
         const insideWallsInit = this.initObjects(this.insideWalls);
-        const airWallsInit = this.initObjects(this.airWalls);
         const floorsInit = this.initObjects(this.floors);
         const ceilingsInit = this.initObjects(this.ceilings);
         const insideGroupsInit = this.initObjects(this.insideGroups);
@@ -171,7 +165,7 @@ class Room {
         
         await Promise.all(
             this.initObjects(this.walls)
-            .concat(insideWallsInit, airWallsInit, floorsInit, ceilingsInit, insideGroupsInit, terrainInit)
+            .concat(insideWallsInit, floorsInit, ceilingsInit, insideGroupsInit, terrainInit)
         );
 
         this.initNavigationMesh();        
@@ -289,26 +283,6 @@ class Room {
         
     }
 
-    addAirWalls(walls) {
-
-        for (let i = 0, il = walls.length; i < il; i++) {
-
-            const w = walls[i];
-
-            this.group.add(w.mesh);
-
-            this.airWalls.push(w);
-
-            this.bindWallEvents(w);
-
-            w.isAirWall = true;
-
-            w.visible = false;
-
-        }
-        
-    }
-
     addFloors(floors) {
 
         for (let i = 0, il = floors.length; i < il; i++) {
@@ -324,14 +298,6 @@ class Room {
             f.isFloor = true;
 
             f.visible = true;
-
-            // set floor collider can be checked by ray to avoid falling into ground
-            // f.onSyncFinished = () => {
-
-            //     const { physics: { collider } } = f.mesh.userData;
-            //     if (collider) collider.isFloor = true;
-
-            // }
 
         }
 
@@ -421,17 +387,12 @@ class Room {
 
             if (g.bottoms) this.bottoms.push(...g.bottoms);
 
-            if (g.topOBBs) this.topOBBs.push(...g.topOBBs);
-
-            if (g.bottomOBBs) this.bottomOBBs.push(...g.bottomOBBs);
-
             if (g.isObstacle) this.obstacles.push(g);
 
             if (g.isSlope) {
                 
                 this.slopes.push(g);
                 this.slopeFaces.push(g.slope);
-                this.slopeSideOBBWalls.push(...g.sideOBBWalls);
             
             };
 
@@ -440,18 +401,6 @@ class Room {
                 this.stairsSides = this.stairsSides.concat(g.stepSides);
                 this.stairsStepFronts.push(g.stepFront);
                 this.stairsStepTops.push(g.stepTop);
-
-            }
-
-            if (g.cObjects) {
-
-                for (let j = 0, jl = g.cObjects.length; j < jl; j++) {
-
-                    const obj = g.cObjects[j];
-
-                    this.cObjects.push(obj);
-
-                }
 
             }
 
@@ -621,28 +570,6 @@ class Room {
         // this will update all children mesh matrixWorld.
         this.group.updateMatrixWorld();
 
-        const allWalls = this.walls.concat(...this.insideWalls, ...this.airWalls);
-
-        for (let i = 0, il = allWalls.length; i < il; i++) {
-
-            const w = allWalls[i];
-
-            if (w.isOBB) {
-
-                w.updateOBB(false);
-
-            }
-
-        }
-
-        for (let i = 0, il = this.slopeSideOBBWalls.length; i < il; i++) {
-
-            const s = this.slopeSideOBBWalls[i];
-
-            s.updateOBB(false);
-
-        }
-
         for (let i = 0, il = this.floors.length; i < il; i++) {
 
             const f = this.floors[i];
@@ -659,35 +586,11 @@ class Room {
 
         }
 
-        for (let i = 0, il = this.topOBBs.length; i < il; i++) {
-
-            const t = this.topOBBs[i];
-
-            t.updateOBB(false);
-
-        }
-
-        for (let i = 0, il = this.bottomOBBs.length; i < il; i++) {
-
-            const b = this.bottomOBBs[i];
-
-            b.updateOBB(false);
-
-        }
-
         for (let i = 0, il = this.obstacles.length; i < il; i++) {
 
             const obs = this.obstacles[i];
 
-            obs.updateOBBs(false, false, false);
-
-        }
-
-        for (let i = 0, il = this.slopes.length; i < il; i++) {
-
-            const slope = this.slopes[i];
-
-            slope.updateOBBs(false, false, false);
+            obs.updateOBBs?.();
 
         }
 
@@ -695,7 +598,7 @@ class Room {
 
             const waterCube = this.waterCubes[i];
 
-            waterCube.updateOBBs(false, false, false);
+            waterCube.updateOBBs();
 
         }
 

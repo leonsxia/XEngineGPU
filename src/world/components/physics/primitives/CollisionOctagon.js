@@ -1,8 +1,6 @@
 import { Circle } from '../../Models';
 
 class CollisionOctagon extends Circle {
-    
-    isOBB = false;
 
     constructor(specs) {
 

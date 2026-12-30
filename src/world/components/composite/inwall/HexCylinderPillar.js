@@ -1,6 +1,5 @@
-import { createOBBBox } from '../../physics/collisionHelper';
 import { ObstacleBase } from './ObstacleBase';
-import { CollisionHexCylinder, CollisionCylinder, GeometryDesc, MeshDesc } from '../../Models';
+import { Cylinder, GeometryDesc, MeshDesc } from '../../Models';
 import { CYLINDER_GEOMETRY } from '../../utils/constants';
 
 class HexCylinderPillar extends ObstacleBase {
@@ -27,39 +26,17 @@ class HexCylinderPillar extends ObstacleBase {
 
         this._scale = [scale[0], scale[1], scale[0]];
 
-        const boxSpecs = { size: { width: this._radius * 2, depth: this._radius * 2, height: this._height } };
         const cylinderSpecs = {
             name: `${name}_cylinder`, radius: this._radius, height: this._height, segments, baseSize,
             map, normalMap, topMap, topNormal, bottomMap, bottomNormal, armMap, topArm, bottomArm,
             mapRatio, rotationC, transparent,
             roughness, metalness, offsetX, offsetY
         };
-        const chCylinderSpecs = { name: `${name}_collision_hex_cylinder`, radius: this._radius, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // cylinder
-        this.cylinder = new CollisionCylinder(cylinderSpecs);
+        this.cylinder = new Cylinder(cylinderSpecs);
         this.cylinder.receiveShadow(receiveShadow)
             .castShadow(castShadow);
-
-        if (this.isSimplePhysics) {
-
-            // obb box
-            this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
-            this.box.visible = false;
-            this.group.add(this.box.mesh);
-
-            // collision cylinder
-            const chCylinder = this._chCylinder = new CollisionHexCylinder(chCylinderSpecs);
-            chCylinder.setRotationY(Math.PI / 16);
-
-            this.cObjects = [chCylinder];
-            this.walls = this.getWalls();
-            this.topOBBs = this.getTopOBBs();
-            this.bottomOBBs = this.getBottomOBBs();
-            this.addCObjects();
-            this.setCObjectsVisible(false);
-
-        }
 
         this.update(false);
 
@@ -106,22 +83,9 @@ class HexCylinderPillar extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBB = true) {
+    update() {
 
         this.cylinder.setScaleWithTexUpdate(this._scale);
-
-        if (this.isSimplePhysics) {
-
-            this._chCylinder.setScale(this._scale);
-            this.box.setScale(this._scale);
-
-        }
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

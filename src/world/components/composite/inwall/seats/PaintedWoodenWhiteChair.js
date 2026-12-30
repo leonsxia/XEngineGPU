@@ -1,6 +1,5 @@
-import { createOBBBox } from '../../../physics/collisionHelper';
 import { ObstacleBase } from '../ObstacleBase';
-import { GLTFModel, CollisionBox, GeometryDesc, MeshDesc } from '../../../Models';
+import { GLTFModel, GeometryDesc, MeshDesc } from '../../../Models';
 import { BOX_GEOMETRY } from '../../../utils/constants';
 
 const GLTF_SRC = 'in_room/seats/painted_wooden_chair_01_1k/painted_wooden_chair_01_1k.gltf';
@@ -20,9 +19,6 @@ class PaintedWoodenWhiteChair extends ObstacleBase {
 
     gltf;
 
-    _cBoxBottom;
-    _cBoxBack;
-
     constructor(specs) {
 
         super(specs);
@@ -34,34 +30,11 @@ class PaintedWoodenWhiteChair extends ObstacleBase {
 
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxBottomSpecs = { name: `${name}_bottom`, width: this._width, depth: this._bottomDepth, height: this._bottomHeight, enableWallOBBs: this.enableWallOBBs };
-        const cBoxBackSpecs = { name: `${name}_back`, width: this._backWidth, depth: this._backDepth, height: this._backHeight, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
 
-        if (this.isSimplePhysics) {
-
-            // obb box
-            this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
-            this.box.visible = false;
-            this.group.add(this.box.mesh)
-
-            // collision box
-            const cBoxBottom = this._cBoxBottom = new CollisionBox(cBoxBottomSpecs);
-            const cBoxBack = this._cBoxBack = new CollisionBox(cBoxBackSpecs);
-
-            this.cObjects = [cBoxBottom, cBoxBack];
-            this.walls = this.getWalls();
-            this.topOBBs = this.getTopOBBs();
-            this.bottomOBBs = this.getBottomOBBs();
-            this.addCObjects();
-            this.setCObjectsVisible(false);
-
-        }
-
-        this.update(false);
+        this.update();
 
         this.group.add(
             this.gltf.group
@@ -77,36 +50,10 @@ class PaintedWoodenWhiteChair extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBB = true) {
+    update() {
 
         // update gltf scale
         this.gltf.setScale(this.scale);
-
-        if (this.isSimplePhysics) {
-
-            // update cBox position and scale
-            const height = this._height * this.scale[1];
-            const bottomHeight = this._bottomHeight * this.scale[1];
-            const backHeight = this._backHeight * this.scale[1];
-
-            const bottomY = (bottomHeight - height) * .5;
-            const bottomZ = this._bottomPosZ * this.scale[2];
-            const backY = (backHeight - height) * .5 + bottomHeight;
-            const backZ = this._backPosZ * this.scale[2];
-
-            this._cBoxBottom.setPosition([0, bottomY, bottomZ]).setScale(this.scale);
-            this._cBoxBack.setPosition([0, backY, backZ]).setScale(this.scale);
-
-            // update box scale
-            this.box.setScale(this.scale);
-
-        }
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

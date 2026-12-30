@@ -105,13 +105,6 @@ class SceneBuilder {
                 this.buildLights(lights, room);
 
                 worldScene.rooms.push(room);
-
-                worldScene.cPlanes = worldScene.cPlanes.concat(room.walls, room.insideWalls, room.airWalls, room.floors, room.tops, room.bottoms, room.topOBBs, room.bottomOBBs, room.slopeFaces, room.stairsSides, room.stairsStepFronts, room.stairsStepTops);
-
-                worldScene.airWalls.push(...room.airWalls);
-
-                worldScene.cObjects.push(...room.cObjects);
-
                 worldScene.scene.add(room.group);
 
                 if (room.navigationMesh) {
@@ -343,7 +336,6 @@ class SceneBuilder {
             const ceilings = [];
             const walls = [];
             const insideWalls = [];
-            const airWalls = [];
             const waters = [];
             const entries = [];
             const terrains = [];
@@ -428,22 +420,6 @@ class SceneBuilder {
             }
 
             room.addInsideWalls(insideWalls);
-
-            if (roomSpec.airWalls) {
-
-                for (let j = 0, jl = roomSpec.airWalls.length; j < jl; j++) {
-
-                    const spec = roomSpec.airWalls[j];
-
-                    spec.updateOBB = false;
-                    const airWall = this.buildObject(spec);
-                    airWalls.push(airWall);
-
-                }
-
-            }
-
-            room.addAirWalls(airWalls);
 
             if (roomSpec.entries) {
 
@@ -730,18 +706,6 @@ class SceneBuilder {
 
             }
 
-            if (room.airWalls) {
-
-                for (let j = 0, jl = room.airWalls.length; j < jl; j++) {
-
-                    const airwall = room.airWalls[j];
-                    const _target = updateSetupOnly ? null : _targetSetup.objects.find(r => r.name === room.name).airWalls.find(f => f.type === airwall.type && f.name === airwall.name);
-                    this.updateObject(airwall, _target, updateSetupOnly, isCurrentRoom);
-
-                }
-
-            }
-
             if (room.waters) {
 
                 for (let j = 0, jl = room.waters.length; j < jl; j++) {
@@ -802,8 +766,7 @@ class SceneBuilder {
             findPlayer.setPosition(position)
                 .setRotation(rotation)
                 .updateOBB()
-                .updateRay?.()
-                .updateWalls?.()
+                .updateRay()
                 .syncRapierWorld?.(true);
 
             findPlayer.currentHP = currentHP ?? findPlayer.health.max;
@@ -832,8 +795,7 @@ class SceneBuilder {
             findEnemy.setPosition(position)
                 .setRotation(rotation)
                 .updateOBB()
-                .updateRay?.()
-                .updateWalls?.()
+                .updateRay()
                 .syncRapierWorld?.(true);
 
             findEnemy.currentHP = currentHP ?? findEnemy.health.max;
@@ -1219,19 +1181,9 @@ class SceneBuilder {
 
                     } else {
 
-                        if (GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE) {
-
-                            const { rotationY = 0 } = _target;
-                            find.father.setRotationY(rotationY);
-                            find.father.updateOBBs();
-
-                        } else {
-
-                            const { rotationY, rotation = [0, 0, 0] } = _target;
-                            find.father.setRotation([rotation[0], rotationY ?? rotation[1], rotation[2]]);
-                            find.father.updateOBBs?.();
-
-                        }
+                        const { rotationY, rotation = [0, 0, 0] } = _target;
+                        find.father.setRotation([rotation[0], rotationY ?? rotation[1], rotation[2]]);
+                        find.father.updateOBBs?.();
 
                     }
 

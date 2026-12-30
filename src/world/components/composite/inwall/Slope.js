@@ -1,10 +1,7 @@
-import { createCollisionPlane, createCollisionOBBPlane, createOBBPlane, createCollisionTrianglePlane, createCollisionPlaneFree, createOBBBox } from '../../physics/collisionHelper';
+import { createCollisionTrianglePlane, createCollisionPlaneFree } from '../../physics/collisionHelper';
 import { InWallObjectBase } from './InWallObjectBase';
-import { yankeesBlue, basic, green, red } from '../../basic/colorBase';
+import { yankeesBlue, basic } from '../../basic/colorBase';
 import { TOFU_RAY_LAYER } from '../../utils/constants';
-import { Plane } from '../../Models';
-
-const DEFAULT_STEP_HEIGHT = .25;
 
 class Slope extends InWallObjectBase {
 
@@ -26,11 +23,6 @@ class Slope extends InWallObjectBase {
     backFace;
     bottomFace;
 
-    leftOBBFace;
-    rightOBBFace;
-
-    sideOBBWalls = [];
-
     constructor(specs) {
 
         super(specs);
@@ -50,58 +42,21 @@ class Slope extends InWallObjectBase {
         const backSpecs = this.makePlaneConfig({ width: this._width, height: this._height, color: basic, map: backMap, normalMap: backNormal, armMap: backArm });
         const bottomSpecs = this.makePlaneConfig({ width: this._width, height: this._depth, color: yankeesBlue, map: bottomMap, normalMap: bottomNormal, armMap: bottomArm });
 
-        const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;                
-        this.slope = createOBBPlane(slopeSpecs, `${name}_slope`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
+        const createWallFunction = createCollisionPlaneFree;                
+        this.slope = createWallFunction(slopeSpecs, `${name}_slope`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
         this.leftFace = createCollisionTrianglePlane(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI * .5, receiveShadow, castShadow);
         this.rightFace = createCollisionTrianglePlane(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI * .5, receiveShadow, castShadow);
-        this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow);
+        this.backFace = createWallFunction(backSpecs, `${name}_back`, [0, 0, 0], [0, Math.PI, 0], receiveShadow, castShadow);
         
         this.slope.mesh.layers.enable(TOFU_RAY_LAYER);
-                
-        if (!this.enableOBBs) {
 
-            this.bottomFace = createCollisionPlaneFree(bottomSpecs, `${name}_bottom`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, true, false);
-            this.bottoms = [this.bottomFace];
-
-        } else {
-
-            this.bottomFace = createOBBPlane(bottomSpecs, `${name}_bottomOBB`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, true);
-            this.bottomOBBs = [this.bottomFace];
-
-        }
-
-        if (this.isSimplePhysics) {
-
-            const topPlaneSpecs = this.makePlaneConfig({ width: this._width, height: 1 });
-            this.topPlane = new Plane(Object.assign({ name: `${name}_top_plane` }, topPlaneSpecs));
-            this.topPlane.setRotation([- Math.PI * .5, 0, 0]);
-            this.group.add(this.topPlane.mesh);
-            this.topPlane.mesh.layers.enable(TOFU_RAY_LAYER);
-            this.topPlane.visible = false;
-
-            const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-            const bufferSpecs = { size: { width: this._width, depth: .2, height: .1 }, color: yankeesBlue };
-            this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], false, false);
-            this.bottomBoxBuffer = createOBBBox(bufferSpecs, `${name}_obb_bottom_buffer`, [0, 0, 0], [0, 0, 0], false, false);
-            this.topBoxBuffer = createOBBBox(bufferSpecs, `${name}_obb_top_buffer`, [0, 0, 0], [0, 0, 0], false, false);
-            this.group.add(
-                this.box.mesh,
-                this.bottomBoxBuffer.mesh,
-                this.topBoxBuffer.mesh
-            );
-            
-            this.box.visible = false;
-            this.bottomBoxBuffer.visible = false;
-            this.topBoxBuffer.visible = false;
-
-            this.createSideOBBs();
-
-        }
+        this.bottomFace = createWallFunction(bottomSpecs, `${name}_bottom`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, true, false);
+        this.bottoms = [this.bottomFace];
 
         const { needUpdate = true } = specs;
         if (needUpdate) {
 
-            this.update(false);
+            this.update();
 
         }
 
@@ -145,108 +100,11 @@ class Slope extends InWallObjectBase {
 
     }
 
-    createSideOBBs() {
-
-        if (this.enableWallOBBs) {
-
-            const { name, stepHeight = DEFAULT_STEP_HEIGHT } = this.specs;
-
-            const leftOBBSpecs = { width: this._depth, height: stepHeight, color: green };
-            const rightOBBSpecs = { width: this._depth, height: stepHeight, color: red };
-
-            this.leftOBBFace = createOBBPlane(leftOBBSpecs, `${name}_left_obb`, [0, 0, 0], [0, Math.PI * .5, 0], false, false);
-            this.rightOBBFace = createOBBPlane(rightOBBSpecs, `${name}_right_obb`, [0, 0, 0], [0, - Math.PI * .5, 0], false, false);
-
-            this.leftOBBFace.visible = false;
-            this.rightOBBFace.visible = false;
-
-            this.group.add(this.leftOBBFace.mesh, this.rightOBBFace.mesh);
-
-            this.sideOBBWalls.push(this.leftOBBFace, this.rightOBBFace);
-
-        }
-
-    }
-
-    updateOBBs(needUpdateMatrixWorld = true, needUpdateWalls = true, needUpdateBottom = true) {
-
-        if (needUpdateWalls) {
-
-            for (let i = 0, il = this.walls.length; i < il; i++) {
-
-                const w = this.walls[i];
-
-                if (w.isOBB) {
-
-                    w.updateOBB(needUpdateMatrixWorld);
-
-                }
-
-            }
-
-            for (let i = 0, il = this.sideOBBWalls.length; i < il; i++) {
-
-                const w = this.sideOBBWalls[i];
-
-                w.updateOBB(needUpdateMatrixWorld);
-
-            }
-
-        }
-
-        if (needUpdateBottom) {
-
-            this.bottomOBBs.forEach(obb => obb.updateOBB(needUpdateMatrixWorld));
-
-        }
-
-        this.slope.updateOBB(needUpdateMatrixWorld);
-
-        if (this.isSimplePhysics) {
-
-            this.box.updateOBB(needUpdateMatrixWorld);
-            this.bottomBoxBuffer.updateOBB(needUpdateMatrixWorld);
-            this.topBoxBuffer.updateOBB(needUpdateMatrixWorld);
-
-        }
-
-    }
-
-    update(needToUpdateOBB = true) {
+    update() {
 
         const width = this._width * this.scale[0];
         const height = this._height * this.scale[1];
         const depth = this._depth * this.scale[2];
-        const bufferSize = { width, depth: .2, height: .1 };
-
-        if (this.isSimplePhysics) {
-
-            // update box
-            this.box.setScale(this.scale);
-
-            // update buffer
-            this.bottomBoxBuffer.setScale([this.scale[0], 1, 1])
-                .setPosition([0, - height * .5 + bufferSize.height * .5, depth * .5 + bufferSize.depth * .5]);
-            this.topBoxBuffer.setScale([this.scale[0], 1, 1])
-                .setPosition([0, height * .5 + bufferSize.height * .5, - depth * .5 - bufferSize.depth * .5]);
-
-            // update top plane
-            this.topPlane.setScale([this.scale[0], 1, 1])
-            .setPosition([0, height * .5, - depth * .5 - this.topPlane.height * .5]);
-
-            // update side obbs
-            if (this.enableWallOBBs) {
-
-                const { stepHeight = DEFAULT_STEP_HEIGHT } = this.specs;
-                const bottomY = (stepHeight - height) * .5;
-                this.leftOBBFace.setScale([this.scale[2], 1, 1])
-                    .setPosition([width * .5, bottomY, 0]);
-                this.rightOBBFace.setScale([this.scale[2], 1, 1])
-                    .setPosition([- width * .5, bottomY, 0]);
-
-            }
-
-        }
 
         // update slope
         const slopeHeight = Math.sqrt(depth * depth + height * height);
@@ -262,12 +120,6 @@ class Slope extends InWallObjectBase {
             .setPosition([0, 0, - depth * .5]);
         this.bottomFace.setScaleWithTexUpdate([this.scale[0], this.scale[2], 1])
             .setPosition([0, - height * .5, 0]);
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

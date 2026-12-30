@@ -1,6 +1,5 @@
-import { createOBBBox } from '../../../physics/collisionHelper';
 import { ObstacleBase } from '../ObstacleBase';
-import { GLTFModel, CollisionBox, GeometryDesc, MeshDesc } from '../../../Models';
+import { GLTFModel, GeometryDesc, MeshDesc } from '../../../Models';
 import { BOX_GEOMETRY } from '../../../utils/constants';
 
 const GLTF_SRC = 'in_room/shelves/painted_wooden_cabinet_02_1k/painted_wooden_cabinet_02_1k.gltf';
@@ -13,12 +12,7 @@ class PaintedWoodenBlueCabinet extends ObstacleBase {
     _frontHeight = 1.169;
     _backDepth = .388;
 
-    _frontDepth = this._depth - this._backDepth;
-
     gltf;
-
-    _cBoxFront;
-    _cBoxBack;
 
     constructor(specs) {
 
@@ -31,35 +25,12 @@ class PaintedWoodenBlueCabinet extends ObstacleBase {
 
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxFrontSpecs = { name: `${name}_front`, width: this._width, depth: this._frontDepth, height: this._frontHeight, enableWallOBBs: this.enableWallOBBs };
-        const cBoxBackSpecs = { name: `${name}_back`, width: this._width, depth: this._backDepth, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
         this.gltf.setScale(scale);
 
-        if (this.isSimplePhysics) {
-
-            // obb box
-            this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
-            this.box.visible = false;
-            this.group.add(this.box.mesh);
-
-            // collision box
-            const cBoxFront = this._cBoxFront = new CollisionBox(cBoxFrontSpecs);
-            const cBoxBack = this._cBoxBack = new CollisionBox(cBoxBackSpecs);
-
-            this.cObjects = [cBoxFront, cBoxBack];
-            this.walls = this.getWalls();
-            this.topOBBs = this.getTopOBBs();
-            this.bottomOBBs = this.getBottomOBBs();
-            this.addCObjects();
-            this.setCObjectsVisible(false);
-
-        }
-
-        this.update(false);
+        this.update();
 
         this.group.add(
             this.gltf.group
@@ -75,37 +46,10 @@ class PaintedWoodenBlueCabinet extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBB = true) {
+    update() {
 
         // update gltf scale
         this.gltf.setScale(this.scale);
-
-        if (this.isSimplePhysics) {
-
-            // update cBox position and scale
-            const height = this._height * this.scale[1];
-            const depth = this._depth * this.scale[2];
-            const frontHeight = this._frontHeight * this.scale[1];
-            const backDepth = this._backDepth * this.scale[2];
-            const frontDepth = this._frontDepth * this.scale[2];
-
-            const frontY = (frontHeight - height) * .5;
-            const frontZ = (depth - frontDepth) * .5;
-            const backZ = (backDepth - depth) * .5;
-
-            this._cBoxFront.setPosition([0, frontY, frontZ]).setScale(this.scale);
-            this._cBoxBack.setPosition([0, 0, backZ]).setScale(this.scale);
-
-            // update box scale
-            this.box.setScale(this.scale);
-
-        }
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

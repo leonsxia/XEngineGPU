@@ -1,4 +1,4 @@
-import { createCollisionPlane, createCollisionOBBPlane, createCollisionOctagonFree, createOBBPlane } from '../../physics/collisionHelper';
+import { createCollisionPlaneFree, createCollisionOctagonFree } from '../../physics/collisionHelper';
 import { InWallObjectBase } from './InWallObjectBase';
 import { yankeesBlue } from '../../basic/colorBase';
 import { GeometryDesc, MeshDesc } from '../../Models';
@@ -21,16 +21,6 @@ class CylinderPillar extends InWallObjectBase {
 
     top;
     bottom;
-
-    // OBBs
-    topCenterS;
-    topCenterT;
-    topLF2RB;
-    topRF2LB;
-    bottomCenterS;
-    bottomCenterT;
-    bottomLF2RB;
-    bottomRF2LB;
 
     radius;
 
@@ -57,55 +47,21 @@ class CylinderPillar extends InWallObjectBase {
         const pSpecs8 = this.makePlaneConfig({ width: this._width, height: this._height, map, normalMap, armMap }, 7);
         const topSpecs = this.makeTBPlaneConfig({ radius: this.radius, color: yankeesBlue, map: topMap, normalMap: topNormal, armMap: topArm });
         const bottomSpecs = this.makeTBPlaneConfig({ radius: this.radius, color: yankeesBlue, map: bottomMap, normalMap: bottomNormal, armMap: bottomArm }, false);
-        const createWallFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
+        const createWallFunction = createCollisionPlaneFree;
 
-        this.face8 = createWallFunction(pSpecs8, `${name}_face8`, [0, 0, 0], - Math.PI / 4, receiveShadow, castShadow);
-        this.face7 = createWallFunction(pSpecs7, `${name}_face7`, [0, 0, 0], - Math.PI / 2, receiveShadow, castShadow);
-        this.face6 = createWallFunction(pSpecs6, `${name}_face6`, [0, 0, 0], - 3 * Math.PI / 4, receiveShadow, castShadow);
-        this.face5 = createWallFunction(pSpecs5, `${name}_face5`, [0, 0, 0], Math.PI, receiveShadow, castShadow);
-        this.face4 = createWallFunction(pSpecs4, `${name}_face4`, [0, 0, 0], 3 * Math.PI / 4, receiveShadow, castShadow);
-        this.face3 = createWallFunction(pSpecs3, `${name}_face3`, [0, 0, 0], Math.PI / 2, receiveShadow, castShadow);
-        this.face2 = createWallFunction(pSpecs2, `${name}_face2`, [0, 0, 0],  Math.PI / 4, receiveShadow, castShadow);
-        this.face1 = createWallFunction(pSpecs1, `${name}_face1`, [0, 0, 0], 0, receiveShadow, castShadow);
+        this.face8 = createWallFunction(pSpecs8, `${name}_face8`, [0, 0, 0], [0, - Math.PI / 4, 0], receiveShadow, castShadow);
+        this.face7 = createWallFunction(pSpecs7, `${name}_face7`, [0, 0, 0], [0, - Math.PI / 2, 0], receiveShadow, castShadow);
+        this.face6 = createWallFunction(pSpecs6, `${name}_face6`, [0, 0, 0], [0, - 3 * Math.PI / 4, 0], receiveShadow, castShadow);
+        this.face5 = createWallFunction(pSpecs5, `${name}_face5`, [0, 0, 0], [0, Math.PI, 0], receiveShadow, castShadow);
+        this.face4 = createWallFunction(pSpecs4, `${name}_face4`, [0, 0, 0], [0, 3 * Math.PI / 4, 0], receiveShadow, castShadow);
+        this.face3 = createWallFunction(pSpecs3, `${name}_face3`, [0, 0, 0], [0, Math.PI / 2, 0], receiveShadow, castShadow);
+        this.face2 = createWallFunction(pSpecs2, `${name}_face2`, [0, 0, 0], [0, Math.PI / 4, 0], receiveShadow, castShadow);
+        this.face1 = createWallFunction(pSpecs1, `${name}_face1`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
 
         this.top = createCollisionOctagonFree(topSpecs, `${name}_top`, [0, 0, 0], [- Math.PI * .5, 0, - Math.PI * .125], receiveShadow, castShadow);
         this.bottom = createCollisionOctagonFree(bottomSpecs, `${name}_bottom`, [0, - 0, 0], [Math.PI * .5, 0, Math.PI * .125], receiveShadow, castShadow);
         this.tops = [this.top];
         this.bottoms = [this.bottom];
-
-        if (this.enableOBBs) {
-
-            const halfWidth = this.radius * Math.sin(.375 * Math.PI);
-            const tbOBBSpecs = { width: halfWidth * 2, height: this._width, color: yankeesBlue };
-
-            this.topCenterS = createOBBPlane(tbOBBSpecs, `${name}_topS_OBB`, [0, 0, 0], [- Math.PI * .5, 0, 0], false, false);
-            this.topCenterT = createOBBPlane(tbOBBSpecs, `${name}_topT_OBB`, [0, 0, 0], [- Math.PI * .5, 0, Math.PI * .5], false, false);
-            this.topLF2RB = createOBBPlane(tbOBBSpecs, `${name}_topLF2RB_OBB`, [0, 0, 0], [- Math.PI * .5, 0, Math.PI * .25], false, false);
-            this.topRF2LB = createOBBPlane(tbOBBSpecs, `${name}_topRF2LB_OBB`, [0, 0, 0], [- Math.PI * .5, 0, - Math.PI * .25], false, false);
-
-            this.topOBBs = [this.topCenterS, this.topCenterT, this.topLF2RB, this.topRF2LB];
-
-            this.bottomCenterS = createOBBPlane(tbOBBSpecs, `${name}_bottomS_OBB`, [0, 0, 0], [Math.PI * .5, 0, 0], false, false);
-            this.bottomCenterT = createOBBPlane(tbOBBSpecs, `${name}_bottomT_OBB`, [0, 0, 0], [Math.PI * .5, 0, Math.PI * .5], false, false);
-            this.bottomLF2RB = createOBBPlane(tbOBBSpecs, `${name}_bottomLF2RB_OBB`, [0, 0, 0], [Math.PI * .5, 0, Math.PI * .25], false, false);
-            this.bottomRF2LB = createOBBPlane(tbOBBSpecs, `${name}_bottomRF2LB_OBB`, [0, 0, 0], [Math.PI * .5, 0, - Math.PI * .25], false, false);
-
-            this.bottomOBBs = [this.bottomCenterS, this.bottomCenterT, this.bottomLF2RB, this.bottomRF2LB];
-
-            this.setOBBPlaneVisible(false);
-            
-            this.group.add(
-                this.topCenterS.mesh,
-                this.topCenterT.mesh,
-                this.topLF2RB.mesh,
-                this.topRF2LB.mesh,
-                this.bottomCenterS.mesh,
-                this.bottomCenterT.mesh,
-                this.bottomLF2RB.mesh,
-                this.bottomRF2LB.mesh
-            );
-
-        }        
 
         this.walls = [this.face1, this.face2, this.face3, this.face4, this.face5, this.face6, this.face7, this.face8];
 
@@ -139,13 +95,6 @@ class CylinderPillar extends InWallObjectBase {
         this.walls.forEach(w => promises.push(w.init()));
 
         return promises;
-
-    }
-
-    setOBBPlaneVisible(visible) {
-
-        this.topOBBs.forEach(t => t.visible = visible);
-        this.bottomOBBs.forEach(b => b.visible = visible);
 
     }
 
@@ -223,7 +172,7 @@ class CylinderPillar extends InWallObjectBase {
 
     }
 
-    update(needToUpdateOBB = true) {
+    update() {
 
         const width = this._width * this.scale[0];
         const height = this._height * this.scale[1];
@@ -254,34 +203,6 @@ class CylinderPillar extends InWallObjectBase {
             .setPosition([0, height * .5, 0]);
         this.bottom.setScaleWithTexUpdate(tbScale)
             .setPosition([0, - height * .5, 0]);
-
-        if (this.enableOBBs) {
-
-            this.topCenterS.setScale(tbScale)
-                .setPosition([0, height * .5, 0]);
-            this.topCenterT.setScale(tbScale)
-                .setPosition([0, height * .5, 0]);
-            this.topLF2RB.setScale(tbScale)
-                .setPosition([0, height * .5, 0]);
-            this.topRF2LB.setScale(tbScale)
-                .setPosition([0, height * .5, 0]);
-
-            this.bottomCenterS.setScale(tbScale)
-                .setPosition([0, - height * .5, 0]);
-            this.bottomCenterT.setScale(tbScale)
-                .setPosition([0, - height * .5, 0]);
-            this.bottomLF2RB.setScale(tbScale)
-                .setPosition([0, - height * .5, 0]);
-            this.bottomRF2LB.setScale(tbScale)
-                .setPosition([0, - height * .5, 0]);
-
-        }
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

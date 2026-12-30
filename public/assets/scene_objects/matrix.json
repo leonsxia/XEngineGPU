@@ -881,7 +881,6 @@
                 }
             },
             "name": "room1",
-            "enableWallOBBs": false,
             "position": [
                 0,
                 2.5,
@@ -917,7 +916,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": true,
                     "climbable": true,
                     "pushable": true,
@@ -960,7 +958,6 @@
                     "freeTexture": true,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": true,
                     "climbable": true,
                     "pushable": true,
@@ -985,7 +982,6 @@
                         0.8
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": true,
                     "climbable": true,
                     "position": [
@@ -1006,7 +1002,6 @@
                         2
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": true,
                     "climbable": true,
                     "position": [
@@ -1041,7 +1036,6 @@
                     "roughness": 0.57,
                     "name": "room1_hexCylinder1",
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": true,
                     "climbable": false,
                     "position": [
@@ -1060,7 +1054,6 @@
                         3
                     ],
                     "baseSize": 3,
-                    "enableOBBs": false,
                     "frontMap": "BRICK_WALL_005",
                     "frontNormal": "BRICK_WALL_005_NORMAL",
                     "frontArm": "BRICK_WALL_005_ARM",
@@ -1082,7 +1075,6 @@
                     "mapRatio": 1,
                     "roughness": 0.68,
                     "name": "room1_square_pillar1",
-                    "enableWallOBBs": false,
                     "isObstacle": true,
                     "climbable": true,
                     "position": [
@@ -1100,7 +1092,6 @@
                         1
                     ],
                     "baseSize": 3,
-                    "enableOBBs": false,
                     "map": "BRICK_WALL_005",
                     "normalMap": "BRICK_WALL_005_NORMAL",
                     "armMap": "BRICK_WALL_005_ARM",
@@ -1113,7 +1104,6 @@
                     "mapRatio": 1,
                     "roughness": 0.68,
                     "name": "room1_cylinder_pillar1",
-                    "enableWallOBBs": false,
                     "isObstacle": true,
                     "climbable": true,
                     "position": [
@@ -1159,8 +1149,6 @@
                     "mapRatio": 1,
                     "roughness": 0.71,
                     "name": "room1_saferoom_LWall1",
-                    "enableWallOBBs": false,
-                    "enableOBBs": false,
                     "isObstacle": true,
                     "climbable": false,
                     "position": [
@@ -1206,8 +1194,6 @@
                     "mapRatio": 1,
                     "roughness": 0.71,
                     "name": "room1_saferoom_LWall2",
-                    "enableWallOBBs": false,
-                    "enableOBBs": false,
                     "isObstacle": true,
                     "climbable": false,
                     "position": [
@@ -1226,7 +1212,6 @@
                         7
                     ],
                     "baseSize": 4,
-                    "enableOBBs": false,
                     "frontMap": "CASTLE_BRICK_02_RED",
                     "frontNormal": "CASTLE_BRICK_02_RED_NORMAL",
                     "frontArm": "CASTLE_BRICK_02_RED_ARM",
@@ -1248,7 +1233,6 @@
                     "mapRatio": 1,
                     "roughness": 0.71,
                     "name": "room1_square_pillar_safe_room_roof",
-                    "enableWallOBBs": false,
                     "isObstacle": true,
                     "climbable": false,
                     "position": [
@@ -1294,8 +1278,6 @@
                     "mapRatio": 1,
                     "roughness": 0.68,
                     "name": "room1_pool_LWall1",
-                    "enableWallOBBs": false,
-                    "enableOBBs": false,
                     "isObstacle": true,
                     "climbable": true,
                     "position": [
@@ -1341,8 +1323,6 @@
                     "mapRatio": 1,
                     "roughness": 0.68,
                     "name": "room1_pool_LWall2",
-                    "enableWallOBBs": false,
-                    "enableOBBs": false,
                     "isObstacle": true,
                     "climbable": true,
                     "position": [
@@ -1381,8 +1361,6 @@
                     "slopeArm": "BRICK_WALL_005_ARM",
                     "mapRatio": 1,
                     "roughness": 0.68,
-                    "enableOBBs": false,
-                    "enableWallOBBs": false,
                     "name": "room1_Slope1",
                     "position": [
                         11.94,
@@ -1418,8 +1396,6 @@
                     "bottomArm": "BRICK_WALL_005_ARM",
                     "mapRatio": 1,
                     "roughness": 0.68,
-                    "enableOBBs": false,
-                    "enableWallOBBs": false,
                     "name": "room1_Stairs1",
                     "position": [
                         -11.28,
@@ -1586,7 +1562,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -1612,7 +1587,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -1638,7 +1612,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -1665,7 +1638,6 @@
             "ignoreWalls": [0, 1, 2, 3],
             "mapRatio": 1.5,
             "name": "safe_room_1",
-            "enableWallOBBs": false,
             "position": [
                 0,
                 2.5,
@@ -1702,8 +1674,6 @@
                     "bottomNormal": "BRICK_159_NORMAL",
                     "mapRatio": 1.5,
                     "name": "safe_room_1_saferoom_LWall1",
-                    "enableWallOBBs": false,
-                    "enableOBBs": false,
                     "isObstacle": true,
                     "climbable": false,
                     "position": [
@@ -1742,8 +1712,6 @@
                     "bottomNormal": "BRICK_159_NORMAL",
                     "mapRatio": 1.5,
                     "name": "safe_room_1_saferoom_LWall2",
-                    "enableWallOBBs": false,
-                    "enableOBBs": false,
                     "isObstacle": true,
                     "climbable": false,
                     "position": [
@@ -1762,7 +1730,6 @@
                         7
                     ],
                     "baseSize": 7,
-                    "enableOBBs": false,
                     "frontMap": "BRICK_159",
                     "frontNormal": "BRICK_159_NORMAL",
                     "backMap": "BRICK_159",
@@ -1777,7 +1744,6 @@
                     "bottomNormal": "FABRIC_190_NORMAL",
                     "mapRatio": 1,
                     "name": "safe_room_1_square_pillar_safe_room_roof",
-                    "enableWallOBBs": false,
                     "isObstacle": true,
                     "climbable": false,
                     "position": [
@@ -1816,7 +1782,6 @@
                     "freeTexture": true,
                     "noRepeat": false,
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": true,
                     "climbable": true,
                     "pushable": false,
@@ -1890,7 +1855,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -1916,7 +1880,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -1943,7 +1906,6 @@
             "ignoreWalls": [0, 1, 2, 3],
             "mapRatio": 1.5,
             "name": "safe_room_2",
-            "enableWallOBBs": false,
             "position": [
                 0,
                 0,
@@ -2047,7 +2009,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": false,
                     "movable": false,
                     "climbable": false,
                     "position": [

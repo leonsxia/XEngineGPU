@@ -1,6 +1,5 @@
-import { createOBBBox } from '../../../physics/collisionHelper';
 import { ObstacleBase } from '../ObstacleBase';
-import { GLTFModel, CollisionBox, GeometryDesc, MeshDesc } from '../../../Models';
+import { GLTFModel, GeometryDesc, MeshDesc } from '../../../Models';
 import { BOX_GEOMETRY } from '../../../utils/constants';
 
 const GLTF_SRC = 'in_room/seats/painted_wooden_stool_1k/painted_wooden_stool_1k.gltf';
@@ -13,8 +12,6 @@ class PaintedWoodenStool extends ObstacleBase {
 
     gltf;
 
-    _cBox;
-
     constructor(specs) {
 
         super(specs);
@@ -26,30 +23,9 @@ class PaintedWoodenStool extends ObstacleBase {
 
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
-
-        if (this.isSimplePhysics) {
-
-            // obb box
-            this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
-            this.box.visible = false;
-            this.group.add(this.box.mesh);
-
-            // collision box
-            const cBox = this._cBox = new CollisionBox(cBoxSpecs);
-
-            this.cObjects = [cBox];
-            this.walls = this.getWalls();
-            this.topOBBs = this.getTopOBBs();
-            this.bottomOBBs = this.getBottomOBBs();
-            this.addCObjects();
-            this.setCObjectsVisible(false);
-
-        }
 
         this.update(false);
 
@@ -67,26 +43,10 @@ class PaintedWoodenStool extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBB = true) {
+    update() {
         
         // update gltf scale
         this.gltf.setScale(this.scale);
-
-        if (this.isSimplePhysics) {
-
-            // update box scale
-            this.box.setScale(this.scale);
-
-            // update cBox position and scale
-            this._cBox.setScale(this.scale);
-
-        }
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

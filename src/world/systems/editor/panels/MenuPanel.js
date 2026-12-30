@@ -82,15 +82,6 @@ export default class MenuPanel extends Panel {
         // 17. add enemy controls
         this.addEnemyControls();
 
-        // 18. add cPlane controls
-        this.addCPlaneControls();
-
-        // 19. add cObject controls
-        this.addCObjectControls();
-
-        // 20. add air wall controls
-        this.addAirWallControls();
-
     }
 
     /**
@@ -918,78 +909,6 @@ export default class MenuPanel extends Panel {
                     $scene.showEnemySkeleton.call($scene, value);
 
                 });
-        }
-
-    }
-
-    /**
-     * 18. add cPlane controls
-     */
-    addCPlaneControls() {
-
-        const { $scope, $scene, folders, controllers } = this.domain;
-        if ($scene.cPlanes.length) {
-
-            folders.folder_cPlanes = $scope.panel_menu.addFolder(GUI_CONFIG.C_PLANES).close();
-
-            controllers.ctl_cPlanes_wire = folders.folder_cPlanes
-                .add({ Wire: GUI_OPTIONS.SHOW_HIDE[1] }, 'Wire')
-                .options(GUI_OPTIONS.SHOW_HIDE)
-                .name('Wire')
-                .onChange(value => {
-
-                    $scene.showWireframe.call($scene, value);
-
-                });
-
-        }
-
-    }
-
-    /**
-     * 19. add cObject controls
-     */
-    addCObjectControls() {
-
-        const { $scope, $scene, folders, controllers } = this.domain;
-        if ($scene.cObjects.length) {
-
-            folders.folder_cObjects = $scope.panel_menu.addFolder(GUI_CONFIG.C_OBJECTS).close();
-
-            controllers.ctl_cObjects_visible = folders.folder_cObjects
-                .add({ Visible: GUI_OPTIONS.SHOW_HIDE[1] }, 'Visible')
-                .options(GUI_OPTIONS.SHOW_HIDE)
-                .name('Visible')
-                .onChange(value => {
-
-                    $scene.showCObjects.call($scene, value);
-
-                });
-
-        }
-
-    }
-
-    /**
-     * 20. add air wall controls
-     */
-    addAirWallControls() {
-
-        const { $scope, $scene, folders, controllers } = this.domain;
-        if ($scene.airWalls.length) {
-
-            folders.folder_airwall = $scope.panel_menu.addFolder(GUI_CONFIG.AIR_WALLS).close();
-
-            controllers.ctl_airwall_visible = folders.folder_airwall
-                .add({ Visible: GUI_OPTIONS.SHOW_HIDE[1] }, 'Visible')
-                .options(GUI_OPTIONS.SHOW_HIDE)
-                .name('Visible')
-                .onChange(value => {
-
-                    $scene.showAirWalls.call($scene, value);
-
-                });
-
         }
 
     }

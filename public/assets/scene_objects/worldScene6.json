@@ -267,7 +267,6 @@
             "rightNormal": "CONCRETE_132_NORMAL",
             "mapRatio": 1.5,
             "name": "room1",
-            "enableWallOBBs": true,
             "position": [0, 2.5, 0],
             "rotationY": 0,
             "groups": [
@@ -291,8 +290,6 @@
                     "bottomMap": "BRICK_159",
                     "bottomNormal": "BRICK_159_NORMAL",
                     "mapRatio": 1.5,
-                    "enableOBBs": false,
-                    "enableWallOBBs": true,
                     "name": "room1_Stairs1",
                     "position": [
                         -8,
@@ -310,7 +307,6 @@
                         5
                     ],
                     "baseSize": 4.6,
-                    "enableOBBs": true,
                     "frontMap": "BRICK_159",
                     "frontNormal": "BRICK_159_NORMAL",
                     "backMap": "BRICK_159",
@@ -325,7 +321,6 @@
                     "bottomNormal": "BRICK_159_NORMAL",
                     "mapRatio": 1.5,
                     "name": "room1_square_pillar1",
-                    "enableWallOBBs": true,
                     "isObstacle": true,
                     "climbable": true,
                     "position": [
@@ -379,7 +374,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": true,
                     "climbable": false,
                     "position": [
@@ -403,7 +397,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -427,7 +420,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -448,7 +440,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -469,7 +460,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -490,7 +480,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -511,7 +500,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -532,7 +520,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -553,7 +540,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -574,7 +560,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -595,7 +580,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -616,7 +600,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -637,7 +620,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -658,7 +640,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -679,7 +660,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -700,7 +680,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -721,7 +700,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -742,7 +720,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -763,7 +740,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [
@@ -784,7 +760,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "enableWallOBBs": true,
                     "movable": false,
                     "climbable": false,
                     "position": [

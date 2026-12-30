@@ -1,6 +1,5 @@
-import { createOBBBox } from '../../../physics/collisionHelper';
 import { ObstacleBase } from '../ObstacleBase';
-import { GLTFModel, CollisionBox, GeometryDesc, MeshDesc } from '../../../Models';
+import { GLTFModel, GeometryDesc, MeshDesc } from '../../../Models';
 import { BOX_GEOMETRY } from '../../../utils/constants';
 
 const GLTF_SRC = 'in_room/tables/painted_wooden_table_1k/painted_wooden_table_1k.gltf';
@@ -23,9 +22,8 @@ class PaintedWoodenTable extends ObstacleBase {
 
     gltf;
 
-    _cBox;
-
     constructor(specs) {
+
         super(specs);
 
         const { name, scale = [1, 1, 1] } = specs;
@@ -35,32 +33,11 @@ class PaintedWoodenTable extends ObstacleBase {
 
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-        const cBoxSpecs = { name, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
 
-        if (this.isSimplePhysics) {
-
-            // obb box
-            this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
-            this.box.visible = false;
-            this.group.add(this.box.mesh);
-
-            // collision box
-            const cBox = this._cBox = new CollisionBox(cBoxSpecs);
-
-            this.cObjects = [cBox];
-            this.walls = this.getWalls();
-            this.topOBBs = this.getTopOBBs();
-            this.bottomOBBs = this.getBottomOBBs();
-            this.addCObjects();
-            this.setCObjectsVisible(false);
-
-        }
-
-        this.update(false);
+        this.update();
 
         this.group.add(
             this.gltf.group
@@ -76,26 +53,10 @@ class PaintedWoodenTable extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBB = true) {        
+    update() {        
 
         // update gltf scale
         this.gltf.setScale(this.scale);
-
-        if (this.isSimplePhysics) {
-
-            // update box scale
-            this.box.setScale(this.scale);
-
-            // update cBox scale
-            this._cBox.setScale(this.scale);
-
-        }
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

@@ -1,34 +1,12 @@
-import { Group, MathUtils, Vector3, Layers, Quaternion } from 'three';
-import { createOBBPlane } from '../../physics/collisionHelper';
+import { Group, MathUtils, Vector3, Quaternion } from 'three';
 import { ObstacleMoveable } from '../../movement/ObstacleMoveable';
-import { violetBlue } from '../../basic/colorBase';
-import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, FRONT_TRIGGER_LAYER, BACK_TRIGGER_LAYER, LEFT_TRIGGER_LAYER, RIGHT_TRIGGER_LAYER, FRONT_FACE_LAYER, BACK_FACE_LAYER, LEFT_FACE_LAYER, RIGHT_FACE_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, BOX_GEOMETRY, PHYSICS_TYPES } from '../../utils/constants';
+import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, BOX_GEOMETRY, PHYSICS_TYPES } from '../../utils/constants';
 import { getVisibleMeshes } from '../../utils/objectHelper';
 import { Logger } from '../../../systems/Logger';
 import { BasicObject } from '../../basic/BasicObject';
 import { GeometryDesc, MeshDesc } from '../../Models';
 import { GLOBALS } from '../../../systems/globals';
 import { EffectMaterialTypes } from '../../effects/EffectMaterials';
-
-const frontTriggerLayer = new Layers();
-const backTriggerLayer = new Layers();
-const leftTriggerLayer = new Layers();
-const rightTriggerLayer = new Layers();
-
-frontTriggerLayer.set(FRONT_TRIGGER_LAYER);
-backTriggerLayer.set(BACK_TRIGGER_LAYER);
-leftTriggerLayer.set(LEFT_TRIGGER_LAYER);
-rightTriggerLayer.set(RIGHT_TRIGGER_LAYER);
-
-const frontFaceLayer = new Layers();
-const backFaceLayer = new Layers();
-const leftFaceLayer = new Layers();
-const rightFaceLayer = new Layers();
-
-frontFaceLayer.set(FRONT_FACE_LAYER);
-backFaceLayer.set(BACK_FACE_LAYER);
-leftFaceLayer.set(LEFT_FACE_LAYER);
-rightFaceLayer.set(RIGHT_FACE_LAYER);
 
 const DEBUG = false;
 
@@ -50,15 +28,9 @@ class ObstacleBase extends ObstacleMoveable {
 
     _scale = [1, 1, 1];
 
-    #triWidthPercentage = .6;
-    #triHeightPercentage = .85;
-
     walls = [];
-    topOBBs = [];
-    bottomOBBs = [];
-    triggers = [];
-
-    cObjects = [];
+    tops = [];
+    bottoms = [];
     
     _frontTrigger;
     _backTrigger;
@@ -67,8 +39,6 @@ class ObstacleBase extends ObstacleMoveable {
 
     // set to false, will not add to room obstacles, so the physics engine will ignore this object.
     isObstacle = false;
-    // set four vetical face to OBBPlane, so it can iteract with other object or player
-    enableWallOBBs = false;
     // set this obstacle is climable by player
     climbable = false;
     // set this obstacle can be pushed by player
@@ -90,12 +60,11 @@ class ObstacleBase extends ObstacleMoveable {
         this.specs = specs;
 
         const { name, density = .5 } = specs;
-        const { isObstacle = false, enableWallOBBs = false, climbable = false, movable = false, pushable = false, draggable = false } = specs;
+        const { isObstacle = false, climbable = false, movable = false, pushable = false, draggable = false } = specs;
         const { canBeIgnored = false } = specs;
 
         this.name = name;
         this.isObstacle = isObstacle;
-        this.enableWallOBBs = enableWallOBBs;
         this.climbable = climbable;
         this.movable = movable;
         this.pushable = pushable;
@@ -234,65 +203,6 @@ class ObstacleBase extends ObstacleMoveable {
     // this should be inherited and implemented by child class
     update() { }
 
-    getWalls() {
-
-        let walls = [];
-
-        this.cObjects.forEach(obj => walls.push(...obj.walls));
-
-        return walls;
-
-    }
-
-    getTopOBBs() {
-
-        let tops = [];
-
-        this.cObjects.forEach(obj => tops.push(...obj.topOBBs));
-
-        return tops;
-
-    }
-
-    getBottomOBBs() {
-
-        let bottoms = [];
-
-        this.cObjects.forEach(obj => bottoms.push(...obj.bottomOBBs));
-
-        return bottoms;
-    }
-
-    addCObjects() {
-
-        this.cObjects.forEach(obj => {
-
-            this.group.add(obj.group);
-            obj.father = this;
-
-        });
-
-        return this;
-
-    }
-
-    bindCObjectEvents(obj) {
-
-        const listener = (event) => {
-
-            this.#logger.func = 'bindCObjectEvents';
-            this.#logger.log(`${obj.name}: ${event.message}`);
-            obj.setLayers(CAMERA_RAY_LAYER);
-            obj.setLayers(PLAYER_CAMERA_RAY_LAYER);
-            obj.setLayers(PLAYER_CAMERA_TRANSPARENT_LAYER);
-
-        }
-        const type = 'visibleChanged';
-
-        obj.addEventListener(type, listener);
-        
-    }
-
     bindBasicObjectEvents(obj) {
         
         const listener = (event) => {
@@ -382,169 +292,6 @@ class ObstacleBase extends ObstacleMoveable {
             this.gltf.setCanBeIgnored(this.canBeIgnored);
 
         }
-
-    }
-
-    setCObjectsVisible(show) {
-
-        this.cObjects.forEach(obj => {
-            
-            this.bindCObjectEvents(obj);
-
-            obj.setVisible(show);
-        
-        });
-
-        return this;
-
-    }
-
-    setTriggers() {
-
-        const { name, movable = false, pushable = false, draggable = false } = this.specs;
-
-        if (movable && (pushable || draggable)) {
-
-            const width = this.box.geometry.parameters.width;
-            const height = this.box.geometry.parameters.height;
-            const depth = this.box.geometry.parameters.depth;
-
-            const triggerSpecs = { width: width * this.#triWidthPercentage, height: height * this.#triHeightPercentage, color: violetBlue };
-
-            const frontTrigger = this._frontTrigger = createOBBPlane(triggerSpecs, `${name}_front_trigger`, [0, 0, depth * .5], [0, 0, 0], false, false );
-            const backTrigger = this._backTrigger = createOBBPlane(triggerSpecs, `${name}_back_trigger`, [0, 0, - depth * .5], [0, Math.PI, 0], false, false);
-            const leftTrigger = this._leftTrigger = createOBBPlane(triggerSpecs, `${name}_left_trigger`, [width * .5, 0, 0], [0, Math.PI * .5, 0], false, false);
-            const rightTrigger = this._rightTrigger = createOBBPlane(triggerSpecs, `${name}_right_trigger`, [- width * .5, 0, 0], [0, - Math.PI * .5, 0], false, false);
-
-            frontTrigger.setLayer(FRONT_TRIGGER_LAYER);
-            backTrigger.setLayer(BACK_TRIGGER_LAYER);
-            leftTrigger.setLayer(LEFT_TRIGGER_LAYER);
-            rightTrigger.setLayer(RIGHT_TRIGGER_LAYER);
-
-            this.triggers = [frontTrigger, backTrigger, leftTrigger, rightTrigger];
-
-            this.group.add(
-                frontTrigger.mesh,
-                backTrigger.mesh,
-                leftTrigger.mesh,
-                rightTrigger.mesh
-            );
-
-            this.setTriggerVisible(false);
-
-        }
-
-    }
-
-    updateTriggers() {
-
-        const { movable = false, pushable = false, draggable = false } = this.specs;
-
-        if (this.triggers.length === 0 || !movable || !(pushable || draggable)) return;
-
-        const ZOffset = this.depth / 2;
-        const XOffset = this.width / 2;
-
-        this._frontTrigger.setScale([this.scale[0], this.scale[1], 1]).setPosition([0, 0, ZOffset]);
-        this._backTrigger.setScale([this.scale[0], this.scale[1], 1]).setPosition([0, 0, - ZOffset]);
-        this._leftTrigger.setScale([this.scale[2], this.scale[1], 1]).setPosition([XOffset, 0, 0]);
-        this._rightTrigger.setScale([this.scale[2], this.scale[1], 1]).setPosition([- XOffset, 0, 0]);
-        
-    }
-
-    testFrontTrigger(trigger) {
-
-        if (frontTriggerLayer.test(trigger.layers)) {
-
-            return true;
-
-        }
-
-        return false;
-
-    }
-
-    testBackTrigger(trigger) {
-
-        if (backTriggerLayer.test(trigger.layers)) {
-
-            return true;
-            
-        }
-
-        return false;
-
-    }
-
-    testLeftTrigger(trigger) {
-
-        if (leftTriggerLayer.test(trigger.layers)) {
-
-            return true;
-
-        }
-
-        return false;
-
-    }
-
-    testRightTrigger(trigger) {
-
-        if (rightTriggerLayer.test(trigger.layers)) {
-
-            return true;
-
-        }
-
-        return false;
-
-    }
-
-    testFrontFace(face) {
-
-        if (frontFaceLayer.test(face.layers)) {
-
-            return true;
-
-        }
-
-        return false;
-
-    }
-
-    testBackFace(face) {
-
-        if (backFaceLayer.test(face.layers)) {
-
-            return true;
-            
-        }
-
-        return false;
-
-    }
-
-    testLeftFace(face) {
-
-        if (leftFaceLayer.test(face.layers)) {
-
-            return true;
-
-        }
-
-        return false;
-
-    }
-
-    testRightFace(face) {
-
-        if (rightFaceLayer.test(face.layers)) {
-
-            return true;
-
-        }
-
-        return false;
 
     }
 
@@ -731,7 +478,7 @@ class ObstacleBase extends ObstacleMoveable {
 
         }
 
-        for (const topBottom of this.topOBBs.concat(this.bottomOBBs, this.tops, this.bottoms)) {
+        for (const topBottom of this.tops.concat(this.bottoms)) {
 
             if (topBottom.material.isEffectMaterial) this.effectMaterials.push(topBottom.material);
 
@@ -746,15 +493,9 @@ class ObstacleBase extends ObstacleMoveable {
 
         this.walls.forEach(w => w.visible = show);
 
-        this.topOBBs.forEach(t => t.visible = show);
+        this.tops.forEach(t => t.visible = show);
 
-        this.bottomOBBs.forEach(b => b.visible = show);
-
-    }
-
-    setTriggerVisible(show) {
-
-        this.triggers.forEach(tri => tri.visible = show);
+        this.bottoms.forEach(b => b.visible = show);
 
     }
 
@@ -793,97 +534,9 @@ class ObstacleBase extends ObstacleMoveable {
 
     }
 
-    updateOBBs(needUpdateMatrixWorld = true, needUpdateWalls = true, needUpdateTopBottom = true) {
+    updateOBBs() {
 
-        if (needUpdateWalls) {
-
-            for (let i = 0, il = this.walls.length; i < il; i++) {
-            
-                const w = this.walls[i];
-
-                if (w.isOBB) {
-
-                    w.updateOBB(needUpdateMatrixWorld);
-
-                }
-
-            }
-        }
-
-        if (needUpdateTopBottom) {
-
-            const topBottoms = this.topOBBs.concat(this.bottomOBBs);
-
-            for (let i = 0, il = topBottoms.length; i < il; i++) {
-
-                const obb = topBottoms[i];
-
-                obb.updateOBB(needUpdateMatrixWorld);
-
-            }
-
-        }
-
-        for (let i = 0, il = this.triggers.length; i < il; i++) {
-
-            const tri = this.triggers[i];
-
-            tri.updateOBB(needUpdateMatrixWorld);
-
-        }
-
-        this.box?.updateOBB(needUpdateMatrixWorld);
-
-    }
-
-    get obbPlanes() {
-
-        return this.walls.filter(w => w.isOBB).concat(...this.topOBBs, ...this.bottomOBBs);
-
-    }
-
-    intersectsOBB(obb) {
-
-        let result = false;
-
-        if (this.isPickableItem) {
-
-            result = this.box.obb.intersectsOBB(obb);
-
-        } else {
-
-            for (let i = 0; i < this.obbPlanes.length; i++) {
-
-                const plane = this.obbPlanes[i];
-
-                if (plane.obb.intersectsOBB(obb)) {
-
-                    result = true;
-                    break;
-
-                }
-
-            }
-
-        }
-
-        return result;
-
-        // return this.box.obb.intersectsOBB(obb);
-
-    }
-
-    intersects(plane) {
-
-        let result = false;
-
-        if (plane.isOBB) {
-
-            result = this.intersectsOBB(plane.obb);
-
-        }
-
-        return result;
+        this.box?.updateOBB();
 
     }
 
@@ -909,23 +562,17 @@ class ObstacleBase extends ObstacleMoveable {
 
         this.fallingTick({ delta, obstacle: this });
 
-        this.updateOBBs();
-
     }
 
     onGround() {
 
         this.onGroundTick({ floor: this.hittingGround, obstacle: this });
         
-        this.updateOBBs();
-        
     }
 
     onSlope(type = 'normal') {
 
         const result = this.onSlopeTick({ obstacle: this, type });
-
-        this.updateOBBs();
 
         return result;
 
@@ -935,15 +582,11 @@ class ObstacleBase extends ObstacleMoveable {
 
         this.setOnLandPoint({ points, obstacle: this });
 
-        this.updateOBBs();
-
     }
 
     onWater() {
 
         this.onWaterWithAnimeTick({ waterCube: this.hittingWater, obstacle: this });
-
-        this.updateOBBs();
 
     }
 
@@ -953,8 +596,6 @@ class ObstacleBase extends ObstacleMoveable {
         const dist = velocity * delta;
 
         this.movingTick({ dist, obstacle: this });
-
-        this.updateOBBs();
 
     }
 
@@ -1057,11 +698,7 @@ class ObstacleBase extends ObstacleMoveable {
     }
 
     // can be inherited by children
-    onRapierUpdated() {
-
-        this.updateOBBs();
-
-    }
+    onRapierUpdated() {}
 
     clearRapierEvents() {
 

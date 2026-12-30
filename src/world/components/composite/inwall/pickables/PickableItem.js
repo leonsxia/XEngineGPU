@@ -83,7 +83,7 @@ class PickableItem extends ObstacleBase {
         this.box.visible = false;
         // this.box.setTransparent(true, .5);
 
-        this.update(false);
+        this.update();
         
         this.setLableTip();
         this.updateLabelTip();
@@ -185,18 +185,13 @@ class PickableItem extends ObstacleBase {
 
     setGLTFScale() {}
 
-    update(needToUpdateOBB = true) {
+    update() {
 
         this.setGLTFScale();
 
         // update box scale
         this.box.setScale(this.scale);
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
+        this.updateOBBs();
 
     }
 

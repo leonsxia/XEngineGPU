@@ -81,9 +81,6 @@ class WorldScene {
     players = [];
     enemies = [];
     rooms = [];
-    cPlanes = [];
-    cObjects = [];
-    airWalls = [];
     player;
     loadSequence = 0;
     showRoleSelector = false;
@@ -1731,18 +1728,6 @@ class WorldScene {
         
     }
 
-    showWireframe(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        this.cPlanes.forEach(cp => {
-
-            cp.setWireframe(s);
-
-        });
-
-    }
-
     enablePostEffect(enable) {
 
         const e = enable === GUI_STRINGS.enable;
@@ -2028,38 +2013,6 @@ class WorldScene {
             this.controls.enableDefControl();
 
         }
-
-    }
-
-    showAirWalls(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        this.airWalls.forEach(w => {
-
-            w.visible = s;
-
-        });
-
-    }
-
-    showCObjects(show) {
-
-        const s = show === GUI_STRINGS.show;
-
-        this.cObjects.forEach(obj => {
-
-            const father = obj.father?.isObstacleBase ? obj.father : obj.father?.father;
-
-            obj.setVisible(s);
-
-            if (father) {
-
-                father.setModelVisible(!s);
-
-            }
-
-        });
 
     }
 

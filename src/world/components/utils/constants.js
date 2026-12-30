@@ -68,7 +68,6 @@ const AMMOS = {
 const PLANE = 'Plane';
 const OBBPLANE = 'OBBPlane';
 const COLLISIONPLANE = 'CollisionPlane';
-const COLLISIONOBBPLANE = 'CollisionOBBPlane';
 const BOX = 'Box';
 const ROUNDED_BOX = 'RoundedBox';
 const SPHERE = 'Sphere';
@@ -183,16 +182,6 @@ const TOFU_FOCUS_LAYER = 8;
 // post processing layers
 const BLOOM_SCENE_LAYER = 7;
 
-// obstacle layers
-const FRONT_TRIGGER_LAYER = 11;
-const BACK_TRIGGER_LAYER = 12;
-const LEFT_TRIGGER_LAYER = 13;
-const RIGHT_TRIGGER_LAYER = 14;
-const FRONT_FACE_LAYER = 15;
-const BACK_FACE_LAYER = 16;
-const LEFT_FACE_LAYER = 17;
-const RIGHT_FACE_LAYER = 18;
-
 // animation clips
 const SOLDIER_FEMALE_CLIPS = {
     DEATH: { nick: 'death', name: 'CharacterArmature|Death', idx: 0, enable: true, loopOnce: true },
@@ -303,7 +292,6 @@ export {
     PLANE,
     OBBPLANE,
     COLLISIONPLANE,
-    COLLISIONOBBPLANE,
     BOX,
     ROUNDED_BOX,
     SPHERE,
@@ -390,15 +378,6 @@ export {
     TOFU_FOCUS_LAYER,
 
     BLOOM_SCENE_LAYER,
-
-    FRONT_TRIGGER_LAYER,
-    BACK_TRIGGER_LAYER,
-    LEFT_TRIGGER_LAYER,
-    RIGHT_TRIGGER_LAYER,
-    FRONT_FACE_LAYER,
-    BACK_FACE_LAYER,
-    LEFT_FACE_LAYER,
-    RIGHT_FACE_LAYER,
 
     SOLDIER_FEMALE_CLIPS,
     ZOMBIE_MALE_CLIPS,

@@ -24,12 +24,8 @@ class InWallObjectBase {
     walls = [];
     tops = [];
     bottoms = [];
-    topOBBs = [];
-    bottomOBBs = [];
 
     isObstacle = false;
-    enableOBBs = false;
-    enableWallOBBs = false;
     climbable = false;
 
     specs;
@@ -45,13 +41,11 @@ class InWallObjectBase {
         this.specs = specs;
 
         const { name } = specs;
-        const { isObstacle = false, enableOBBs = false, enableWallOBBs = false, climbable = false } = specs;
+        const { isObstacle = false, climbable = false } = specs;
         const { canBeIgnored = false } = specs;
 
         this.name = name;
         this.isObstacle = isObstacle;
-        this.enableOBBs = enableOBBs;
-        this.enableWallOBBs = enableWallOBBs;
         this.climbable = climbable;
         this.group = new Group();
         this.group.name = name;
@@ -404,7 +398,7 @@ class InWallObjectBase {
 
         }
 
-        for (const topBottom of this.topOBBs.concat(this.bottomOBBs, this.tops, this.bottoms)) {
+        for (const topBottom of this.tops.concat(this.bottoms)) {
 
             if (topBottom.material.isEffectMaterial) this.effectMaterials.push(topBottom.material);
 
@@ -414,40 +408,6 @@ class InWallObjectBase {
 
     // can be implemented by children
     updateEffectMaterials() {}
-
-    updateOBBs(needUpdateMatrixWorld = true, needUpdateWalls = true, needUpdateTopBottom = true) {
-
-        if (needUpdateWalls) {
-
-            for (let i = 0, il = this.walls.length; i < il; i++) {
-
-                const w = this.walls[i];
-
-                if (w.isOBB) {
-
-                    w.updateOBB(needUpdateMatrixWorld);
-
-                }
-
-            }
-
-        }
-
-        if (needUpdateTopBottom) {
-
-            const topBottoms = this.topOBBs.concat(this.bottomOBBs);
-
-            for (let i = 0, il = topBottoms.length; i < il; i++) {
-
-                const obb = topBottoms[i];
-
-                obb.updateOBB(needUpdateMatrixWorld);
-
-            }
-
-        }
-
-    }
 
     // Rapier physics function
     rapierInstances = [];
@@ -494,11 +454,7 @@ class InWallObjectBase {
 
     }
 
-    onRapierUpdated() {
-
-        this.updateOBBs();
-
-    }
+    onRapierUpdated() {}
 
     /**
      * tick can be inherited and implemented by children

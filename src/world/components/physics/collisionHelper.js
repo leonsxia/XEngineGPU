@@ -3,26 +3,10 @@ import { OBB } from 'three/addons/math/OBB.js';
 import { basicMaterials } from '../basic/basicMaterial';
 import { CollisionPlane } from './primitives/CollisionPlane';
 import { CollisionOctagon } from './primitives/CollisionOctagon';
-import { CollisionOBBPlane } from './primitives/CollisionOBBPlane';
 import { CollisionTrianglePlane } from './primitives/CollisionTrianglePlane';
 import { OBBPlane } from './primitives/OBBPlane';
 import { OBBBox } from './primitives/OBBBox';
 import { violetBlue } from '../basic/colorBase';
-
-// create plane with line and rays, only support rotationY for collision for now.
-function createCollisionPlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false) {
-
-    const cPlane = new CollisionPlane(specs);
-
-    cPlane.setName(name)
-        .receiveShadow(receiveShadow)
-        .castShadow(castShadow)
-        .setPosition(position)
-        .setRotationY(rotationY);
-
-    return cPlane;
-
-}
 
 // create triangle plane with line and rays, only support rotationY for collision for now.
 function createCollisionTrianglePlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false) {
@@ -38,22 +22,6 @@ function createCollisionTrianglePlane(specs, name, position, rotationY, receiveS
     return cTriPlane;
 
 }
-
-// create plane with line, rays and OBB, only support rotationY for collision for now.
-function createCollisionOBBPlane(specs, name, position, rotationY, receiveShadow = false, castShadow = false) {
-
-    const cObbPlane = new CollisionOBBPlane(specs);
-
-    cObbPlane.setName(name)
-        .receiveShadow(receiveShadow)
-        .castShadow(castShadow)
-        .setPosition(position)
-        .setRotationY(rotationY);
-    
-    return cObbPlane;
-
-}
-
 
 // create plane with line, optional rays
 function createCollisionPlaneFree(specs, name, position, rotation, receiveShadow = false, castShadow = false) {
@@ -190,9 +158,7 @@ function createTofuPushingOBBBox(specs) {
 
 }
 
-export { 
-    createCollisionPlane,
-    createCollisionOBBPlane,
+export {
     createCollisionTrianglePlane,
     createCollisionPlaneFree,
     createCollisionOctagonFree,

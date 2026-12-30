@@ -3,7 +3,6 @@ import { TrianglePlane } from '../../Models';
 
 class CollisionTrianglePlane extends TrianglePlane {
 
-    isOBB = false;
     isTriangle = true;
 
     constructor(specs) {

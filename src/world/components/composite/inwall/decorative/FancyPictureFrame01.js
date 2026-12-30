@@ -1,5 +1,5 @@
 import { ObstacleBase } from '../ObstacleBase';
-import { GLTFModel, CollisionBox, Plane, GeometryDesc, MeshDesc } from '../../../Models';
+import { GLTFModel, Plane, GeometryDesc, MeshDesc } from '../../../Models';
 import { BOX_GEOMETRY } from '../../../utils/constants';
 
 const GLTF_SRC = 'in_room/decorative/fancy_picture_frame_01_1k/fancy_picture_frame_01_1k.gltf';
@@ -14,7 +14,6 @@ class FancyPictureFrame01 extends ObstacleBase {
 
     gltf;
 
-    _cBox;
     _image;
     _imgPosZ = 0;
 
@@ -36,8 +35,6 @@ class FancyPictureFrame01 extends ObstacleBase {
         // basic gltf model
         const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
 
-        const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };
-
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
 
@@ -55,21 +52,7 @@ class FancyPictureFrame01 extends ObstacleBase {
 
         }
 
-        if (this.isSimplePhysics) {
-
-            // collision box
-            const cBox = this._cBox = new CollisionBox(cBoxSpecs);
-
-            this.cObjects = [cBox];
-            this.walls = this.getWalls();
-            this.topOBBs = this.getTopOBBs();
-            this.bottomOBBs = this.getBottomOBBs();
-            this.addCObjects();
-            this.setCObjectsVisible(false);
-
-        }
-
-        this.update(false);
+        this.update();
 
         this.group.add(
             this.gltf.group
@@ -144,7 +127,7 @@ class FancyPictureFrame01 extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBB = true) {
+    update() {
 
         // update image
         const { img } = this.specs;
@@ -160,19 +143,6 @@ class FancyPictureFrame01 extends ObstacleBase {
 
         // update gltf scale
         this.gltf.setScale(this.scale);
-
-        if (this.isSimplePhysics) {
-
-            // update cbox scale
-            this._cBox.setScale(this.scale);
-
-        }
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
     }
 

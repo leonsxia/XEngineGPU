@@ -706,7 +706,6 @@
             "repeatModeU": 1000,
             "repeatModeV": 1002,
             "name": "room1",
-            "enableWallOBBs": false,
             "position": [0, 3.5, 0],
             "rotationY": 0,
             "playerMaxClimbAngle": 65,
@@ -1973,7 +1972,7 @@
             ],
             "walls": [
                 {
-                    "type": "CollisionOBBPlane",
+                    "type": "OBBPlane",
                     "width": 23,
                     "height": 7,
                     "map": "METAL_168",
@@ -2005,10 +2004,10 @@
                     "repeatModeV": 1002,
                     "receiveShadow": true,
                     "position": [0, 0, 11.5],
-                    "rotationY": 3.1416
+                    "rotation": [0, 3.1416, 0]
                 },
                 {
-                    "type": "CollisionOBBPlane",
+                    "type": "OBBPlane",
                     "width": 23,
                     "height": 7,
                     "map": "METAL_168",
@@ -2040,7 +2039,7 @@
                     "repeatModeV": 1002,
                     "receiveShadow": true,
                     "position": [0, 0, -11.5],
-                    "rotationY": 0
+                    "rotation": [0, 0, 0]
                 }
             ],
             "insideWalls": []

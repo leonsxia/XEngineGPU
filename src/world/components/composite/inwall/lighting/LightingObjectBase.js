@@ -32,10 +32,9 @@ class LightingObjectBase extends ObstacleBase {
 
     constructor(specs) {
 
-        const { isObstacle = false, enableWallOBBs = false, movable = false, climbable = false } = specs;
+        const { isObstacle = false, movable = false, climbable = false } = specs;
 
         specs.isObstacle = isObstacle;
-        specs.enableWallOBBs = enableWallOBBs;
         specs.movable = movable;
         specs.climbable = climbable;
 

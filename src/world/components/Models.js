@@ -14,11 +14,6 @@ export { Capsule } from './basic/Capsule.js';
 // GLTF
 export { GLTFModel } from './basic/GLTFModel.js';
 
-// collision objects
-export { CollisionBase } from './physics/primitives/collisionObjects/CollisionBase.js';
-export { CollisionBox } from './physics/primitives/collisionObjects/CollisionBox.js';
-export { CollisionHexCylinder } from './physics/primitives/collisionObjects/CollisionHexCylinder.js';
-
 // Rapier physics helpers
 export { GeometryDesc } from './physics/rapier/helpers/GeometryDesc.js';
 export { MeshDesc } from './physics/rapier/helpers/MeshDesc.js';
@@ -60,9 +55,6 @@ export { BlackWidow } from './composite/creatures/BlackWidow.js';
 
 // physics
 export { CollisionPlane } from './physics/primitives/CollisionPlane.js';
-export { CollisionOctagon } from './physics/primitives/CollisionOctagon.js';
-export { CollisionCylinder } from './physics/primitives/CollisionCylinder.js';
-export { CollisionOBBPlane } from './physics/primitives/CollisionOBBPlane.js';
 export { OBBPlane } from './physics/primitives/OBBPlane.js';
 export { OBBBox } from './physics/primitives/OBBBox.js';
 

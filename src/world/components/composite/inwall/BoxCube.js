@@ -1,4 +1,4 @@
-import { createCollisionPlane, createCollisionOBBPlane, createOBBPlane, createOBBBox } from '../../physics/collisionHelper';
+import { createCollisionPlaneFree, createOBBBox } from '../../physics/collisionHelper';
 import { ObstacleBase } from './ObstacleBase';
 import { yankeesBlue, basic } from '../../basic/colorBase';
 
@@ -42,19 +42,17 @@ class BoxCube extends ObstacleBase {
 
         this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
 
-        const createPlaneFunction = this.enableWallOBBs ? createCollisionOBBPlane : createCollisionPlane;
+        const createPlaneFunction = createCollisionPlaneFree;
 
-        this.frontFace = createPlaneFunction(frontSpecs, `${name}_front`, [0, 0, 0], 0, receiveShadow, castShadow);
-        this.backFace = createPlaneFunction(backSpecs, `${name}_back`, [0, 0, 0], Math.PI, receiveShadow, castShadow);
-        this.rightFace = createPlaneFunction(rightSpecs, `${name}_right`, [0, 0, 0], - Math.PI * .5, receiveShadow, castShadow);
-        this.leftFace = createPlaneFunction(leftSpecs, `${name}_left`, [0, 0, 0], Math.PI * .5, receiveShadow, castShadow);
+        this.frontFace = createPlaneFunction(frontSpecs, `${name}_front`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
+        this.backFace = createPlaneFunction(backSpecs, `${name}_back`, [0, 0, 0], [0, Math.PI, 0], receiveShadow, castShadow);
+        this.rightFace = createPlaneFunction(rightSpecs, `${name}_right`, [0, 0, 0], [0, - Math.PI * .5, 0], receiveShadow, castShadow);
+        this.leftFace = createPlaneFunction(leftSpecs, `${name}_left`, [0, 0, 0], [0, Math.PI * .5, 0], receiveShadow, castShadow);
 
-        {
-            this.topFace = createOBBPlane(topSpecs, `${name}_topOBB`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow);
-            this.bottomFace = createOBBPlane(bottomSpecs, `${name}_bottomOBB`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow);
-            this.topOBBs = [this.topFace];
-            this.bottomOBBs = [this.bottomFace];
-        }
+        this.topFace = createPlaneFunction(topSpecs, `${name}_top`, [0, 0, 0], [- Math.PI * .5, 0, 0], receiveShadow, castShadow);
+        this.bottomFace = createPlaneFunction(bottomSpecs, `${name}_bottom`, [0, 0, 0], [Math.PI * .5, 0, 0], receiveShadow, castShadow);
+        this.tops.push(this.topFace);
+        this.bottoms.push(this.bottomFace);
 
         this.walls = [this.frontFace, this.backFace, this.leftFace, this.rightFace];
 
@@ -72,13 +70,7 @@ class BoxCube extends ObstacleBase {
         // this.setPlaneVisible(false); // for debug only
         // this.box.visible = false; // for debug only
 
-        if (this.isSimplePhysics) {
-
-            this.setTriggers();
-
-        }
-
-        this.update(false, true);
+        this.update();
 
         this.group.add(
             this.box.mesh,
@@ -137,7 +129,7 @@ class BoxCube extends ObstacleBase {
 
     }
 
-    update(needToUpdateOBB = true, needToUpdateFaceTrigger = true) {
+    update() {
 
         const width = this._width * this.scale[0];
         const height = this._height * this.scale[1];
@@ -163,18 +155,7 @@ class BoxCube extends ObstacleBase {
 
         // update box scale
         this.box.setScaleWithTexUpdate(this.scale);
-
-        if (needToUpdateFaceTrigger) {
-
-            this.updateTriggers();
-
-        }
-
-        if (needToUpdateOBB) {
-            
-            this.updateOBBs();
-
-        }
+        this.updateOBBs();
 
     }
 

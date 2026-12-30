@@ -79,8 +79,6 @@ const GUI_CONFIG = {
     WEAPON_CONTROL: 'Weapons',
     SELECT_WEAPONS: 'Select Weapons',
     WEAPON_ACTIONS: 'Weapon Actions',
-    C_PLANES: 'cPlanes Control',
-    C_OBJECTS: 'cObjects Control',
     AIR_WALLS: 'Air Walls Control',
     CLASS_INACTIVE: 'control-inactive'
 };

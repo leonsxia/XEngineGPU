@@ -1,6 +1,5 @@
 import { Object3D, Vector3 } from 'three';
-import { createOBBBox } from '../../../physics/collisionHelper';
-import { GLTFModel, CollisionBox, RoundedBox, GeometryDesc, MeshDesc } from '../../../Models';
+import { GLTFModel, RoundedBox, GeometryDesc, MeshDesc } from '../../../Models';
 import { TVNoise, colorArr } from '../../../basic/colorBase';
 import { LightingObjectBase } from '../lighting/LightingObjectBase';
 import { BOX_GEOMETRY } from '../../../utils/constants';
@@ -26,8 +25,6 @@ class Television01 extends LightingObjectBase {
 
     _bloomScreen;
 
-    _cBox;
-
     gltf;
 
     constructor(specs) {
@@ -40,39 +37,14 @@ class Television01 extends LightingObjectBase {
         this._scale = new Array(...scale);
 
         // basic gltf model
-        const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };
-
-        const boxSpecs = { size: { width: this._width, depth: this._depth, height: this._height } };
-
-        const cBoxSpecs = { name: `${name}_cbox`, width: this._width, depth: this._depth, height: this._height, enableWallOBBs: this.enableWallOBBs };
-
-        
+        const gltfSpecs = { name: `${name}_gltf_model`, src, receiveShadow, castShadow };     
 
         // gltf model
         this.gltf = new GLTFModel(gltfSpecs);
 
-        if (this.isSimplePhysics) {
-
-            // obb box
-            this.box = createOBBBox(boxSpecs, `${name}_obb_box`, [0, 0, 0], [0, 0, 0], receiveShadow, castShadow);
-            this.box.visible = false;
-            this.group.add(this.box.mesh);
-
-            // collision box
-            const cBox = this._cBox = new CollisionBox(cBoxSpecs);
-
-            this.cObjects = [cBox];
-            this.walls = this.getWalls();
-            this.topOBBs = this.getTopOBBs();
-            this.bottomOBBs = this.getBottomOBBs();
-            this.addCObjects();
-            this.setCObjectsVisible(false);
-
-        }
-
         this.setBloomObject();
 
-        this.update(false, false);
+        this.update(false);
 
         this.group.add(
             this.gltf.group
@@ -153,17 +125,7 @@ class Television01 extends LightingObjectBase {
 
     }
 
-    update(needToUpdateOBB = true, needToUpdateLight = true) {
-
-        if (this.isSimplePhysics) {
-
-            // update cBox scale and position
-            this._cBox.setScale(this.scale);
-
-            // update box scale
-            this.box.setScale(this.scale);
-
-        }
+    update(needToUpdateLight = true) {
 
         // update bloom screen scale and position
         const screenX = this._screenX * this.scale[0];
@@ -176,12 +138,6 @@ class Television01 extends LightingObjectBase {
 
         // update gltf scale
         this.gltf.setScale(this.scale);
-
-        if (needToUpdateOBB) {
-
-            this.updateOBBs();
-
-        }
 
         this.updateEffectMaterials();
 
