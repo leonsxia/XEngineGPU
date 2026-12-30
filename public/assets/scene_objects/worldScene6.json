@@ -39,7 +39,8 @@
         "postProcessing": {
             "bloomStrength": 1.68,
             "bloomRadius": 0.74
-        }
+        },
+        "physics": "rapier"
     },
     "players": [
         {
@@ -487,7 +488,7 @@
                     "name": "room1_wooden_pink_door_1",
                     "scale": [
                         1,
-                        1,
+                        0.8,
                         1
                     ],
                     "isObstacle": true,

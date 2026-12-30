@@ -1,5 +1,5 @@
 import {
-    Train, Tofu, SoldierFemale, CreatureBase, ZombieMale, BlackWidow,
+    Tofu, SoldierFemale, CreatureBase, ZombieMale, BlackWidow,
     Plane, WaterPlane, OBBPlane, CollisionPlane, CollisionOBBPlane, Terrain,
     Room, InspectorRoom, 
     SquarePillar, LWall, CylinderPillar, HexCylinderPillar, BoxCube, WaterCube, Slope, Stairs,
@@ -21,7 +21,7 @@ import {
     FirstAidKitItem
 } from '../../components/Models.js';
 import {
-    AXES, GRID, TRAIN, TOFU, SOLDIER_FEMALE, CREATURE_BASE, ZOMBIE_MALE, BLACK_WIDOW,
+    AXES, GRID, TOFU, SOLDIER_FEMALE, CREATURE_BASE, ZOMBIE_MALE, BLACK_WIDOW,
     PLANE, WATER_PLANE, OBBPLANE, COLLISIONPLANE, COLLISIONOBBPLANE, TERRAIN,
     ROOM, INSPECTOR_ROOM,
     SQUARE_PILLAR, LWALL, CYLINDER_PILLAR, HEX_CYLINDER_PILLAR, BOX_CUBE, WATER_CUBE, SLOPE, STAIRS,
@@ -70,7 +70,6 @@ class ModelBuilder {
     buildObjectCreationMapping() {
 
         this.objectCreationMapping[TOFU] = this.createTofu;
-        this.objectCreationMapping[TRAIN] = this.createTrain;
         this.objectCreationMapping[SOLDIER_FEMALE] = this.createSoldierFemale;
         this.objectCreationMapping[CREATURE_BASE] = this.createCreatureBase;
         this.objectCreationMapping[ZOMBIE_MALE] = this.createZombieMale;
@@ -160,23 +159,6 @@ class ModelBuilder {
             .castShadow(castShadow)
             .updateOBB()
             .updateRay();
-
-        return object;
-
-    }
-    
-    createTrain(specs) {
-
-        let object;
-        const { name, position = [0, 0, 0], rotation = [0, 0, 0], scale = [1, 1, 1], receiveShadow = false, castShadow = false } = specs;
-
-        object = new Train(name);
-        object.setPosition(position)
-            .setRotation(rotation)
-            .setScale(scale)
-            .receiveShadow(receiveShadow)
-            .castShadow(castShadow)
-            .updateOBB();
 
         return object;
 

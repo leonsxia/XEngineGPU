@@ -40,7 +40,6 @@ const GRID = 'Grid';
 
 // players & creatures
 const TOFU = 'Tofu';
-const TRAIN = 'Train';
 const SOLDIER_FEMALE = 'SoldierFemale';
 const CREATURE_BASE = 'CreatureBase';
 const ZOMBIE_MALE = 'ZombieMale';
@@ -294,7 +293,6 @@ export {
     GRID,
 
     TOFU,
-    TRAIN,
     SOLDIER_FEMALE,
     CREATURE_BASE,
     ZOMBIE_MALE,

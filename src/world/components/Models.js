@@ -1,6 +1,3 @@
-export * as CubeMaker from './basic/cubeMaker.js';
-export * as SphereMaker from './basic/sphereMaker.js';
-export * as MeshGroup from './basic/meshGroup.js';
 export { Box } from './basic/Box.js';
 export { RoundedBox } from './basic/RoundedBox.js';
 export { Sphere } from './basic/Sphere.js';
@@ -11,8 +8,6 @@ export { Cylinder } from './basic/Cylinder.js';
 export { TrianglePlane } from './basic/TrianglePlane.js';
 export { StairsSidePlane } from './basic/StairsSidePlane.js';
 export { StairsStepPlane } from './basic/StairsStepPlane.js';
-export { BirdsGroup } from './composite/birds/Birds.js';
-export { Train } from './composite/train/Train.js';
 export { Terrain } from './basic/Terrain.js';
 export { Capsule } from './basic/Capsule.js';
 
