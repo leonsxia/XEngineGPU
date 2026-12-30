@@ -43,8 +43,6 @@ import {
     ClassicWoodenDoor5,
     ClassicWoodenDoor6,
     DungeonGate1,
-    VerticalLadder,
-    RotatableLadder,
     Ladder,
     Terrain,
     BarrelExplosive,
@@ -236,8 +234,6 @@ function objectFilter(object) {
         object instanceof ClassicWoodenDoor5 ||
         object instanceof ClassicWoodenDoor6 ||
         object instanceof DungeonGate1 ||
-        object instanceof VerticalLadder ||
-        object instanceof RotatableLadder ||
         object instanceof Ladder ||
         object instanceof GlockItem ||
         object instanceof PistolItem ||

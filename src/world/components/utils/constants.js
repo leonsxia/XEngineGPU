@@ -133,8 +133,6 @@ const CLASSIC_WOODEN_DOOR_4 = 'ClassicWoodenDoor4';
 const CLASSIC_WOODEN_DOOR_5 = 'ClassicWoodenDoor5';
 const CLASSIC_WOODEN_DOOR_6 = 'ClassicWoodenDoor6';
 const DUNGEON_GATE_1 = 'DungeonGate1';
-const VERTICAL_LADDER = 'VerticalLadder';
-const ROTATABLE_LADDER = 'RotatableLadder';
 const LADDER = 'Ladder';
 
 // scene objects
@@ -371,8 +369,6 @@ export {
     CLASSIC_WOODEN_DOOR_5,
     CLASSIC_WOODEN_DOOR_6,
     DUNGEON_GATE_1,
-    VERTICAL_LADDER,
-    ROTATABLE_LADDER,
     LADDER,
 
     HAND_CRAFTED_STUDIO,

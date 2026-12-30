@@ -367,13 +367,6 @@ class SceneBuilder {
 
                 // }
 
-                // for debug RotatableLadder boundingbox
-                // if (group.isRotatableLadder) {
-
-                //     this.worldScene.scene.add(group.boundingBoxHelper);
-
-                // }
-
             }
 
             room.addGroups(groups);
