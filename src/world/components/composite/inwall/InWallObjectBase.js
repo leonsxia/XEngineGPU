@@ -1,9 +1,8 @@
 import { Group, MathUtils, Quaternion, Vector3 } from 'three';
-import { CAMERA_RAY_LAYER, PHYSICS_TYPES, PLAYER_CAMERA_RAY_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER } from '../../utils/constants';
+import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER } from '../../utils/constants';
 import { getVisibleMeshes } from '../../utils/objectHelper';
 import { Logger } from '../../../systems/Logger';
 import { BasicObject } from '../../basic/BasicObject';
-import { GLOBALS } from '../../../systems/globals';
 import { EffectMaterialTypes } from '../../effects/EffectMaterials';
 
 const _v1 = new Vector3();
@@ -17,7 +16,6 @@ class InWallObjectBase {
     isInWallObjectBase = true;
 
     canBeIgnored = false;
-    isSimplePhysics = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE;
 
     name = '';
 

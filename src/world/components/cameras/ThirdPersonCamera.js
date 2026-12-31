@@ -564,7 +564,6 @@ class ThirdPersonCamera {
     checkRayIntersection() {
 
         let intersects = [];
-        let collisionRayIntersects = [];
 
         for (let i = 0, il = this.rays.length; i < il; i++) {
 
@@ -617,31 +616,7 @@ class ThirdPersonCamera {
         }
 
         const { physics } = this.attachTo.setup;
-        if (physics === PHYSICS_TYPES.SIMPLE) {
-
-            collisionRayIntersects.push(...this.#collisionRay.intersectObjects(this._objectsNeedChecked));
-
-            if (collisionRayIntersects.length > 0) {
-
-                const { point, object } = collisionRayIntersects[0];
-
-                const dummy = this.dummyObject.copy(_obj0);
-                object.updateWorldMatrix(true, false);
-                dummy.applyMatrix4(object.matrixWorld);
-                dummy.scale.set(1, 1, 1);
-                // dummy.updateMatrixWorld();  // worldToLocal will do this
-
-                const pointToObject = dummy.worldToLocal(_v1.copy(point));
-                pointToObject.z += 0.1;
-                pointToObject.x += 0.05;
-                pointToObject.y += this.#camPosLocal.y - this.#collisionCamPosLocal.y;
-
-                const updatedPos = pointToObject.applyMatrix4(dummy.matrixWorld);
-                this.camera.position.copy(updatedPos);
-
-            }
-
-        } else if (physics === PHYSICS_TYPES.RAPIER) {
+        if (physics === PHYSICS_TYPES.RAPIER) {
 
             const origin = _v1.copy(this.#collisionRay.ray.origin);
             const dir = _v2.copy(this.#collisionRay.ray.direction);

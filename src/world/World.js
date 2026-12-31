@@ -49,7 +49,7 @@ import ScreenMask from './systems/ScreenMask';
 
 const config = {
     scenes,
-    physics: PHYSICS_TYPES.SIMPLE
+    physics: PHYSICS_TYPES.RAPIER
 };
 const controlTypes = Object.values(InputBase.CONTROL_TYPES);
 const controlActions = InputBase.CONTROL_ACTIONS.map(actions => {

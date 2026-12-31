@@ -243,8 +243,7 @@ const CONTROL_TYPES = {
 
 // physics
 const PHYSICS_TYPES = {
-    RAPIER: 'rapier',
-    SIMPLE: 'simple'
+    RAPIER: 'rapier'
 }
 
 const RIGID_BODY_TYPES = {

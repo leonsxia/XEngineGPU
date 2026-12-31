@@ -20,7 +20,6 @@ import EffectMixer from '../components/updatables/EffectMixer.js';
 import { independence } from '../components/basic/colorBase.js';
 import { InputBase } from '../systems/physicalInputs/InputBase.js';
 import { pdaItemViewer } from '../systems/ItemViewer.js';
-import { SimplePhysics } from '../components/physics/SimplePhysics.js';
 import { RapierWorld } from '../components/physics/rapier/RapierWorld.js';
 import { GLOBALS } from '../systems/globals.js';
 import { toneMappingStr } from '../systems/renderer.js';
@@ -258,18 +257,15 @@ class WorldScene {
         }
 
         // physics
-        if (physics === PHYSICS_TYPES.SIMPLE) {
-
-            this.physics = new SimplePhysics(this.players, this.enemies);
-
-        } else if (physics === PHYSICS_TYPES.RAPIER) {
+        if (physics === PHYSICS_TYPES.RAPIER) {
 
             this.physics = new RapierWorld({
                 players: this.players, enemies: this.enemies, attachTo: this
             });
 
-        }
-        this.updatableQueue.add(this.physics);
+            this.updatableQueue.add(this.physics);
+
+        }        
 
         // ai
         this.ai = new AI(this.players, this.enemies);

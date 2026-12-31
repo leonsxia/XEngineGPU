@@ -1,11 +1,10 @@
 import { Group, MathUtils, Vector3, Quaternion } from 'three';
 import { ObstacleMoveable } from '../../movement/ObstacleMoveable';
-import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, BOX_GEOMETRY, PHYSICS_TYPES } from '../../utils/constants';
+import { CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, PLAYER_CAMERA_TRANSPARENT_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, BOX_GEOMETRY } from '../../utils/constants';
 import { getVisibleMeshes } from '../../utils/objectHelper';
 import { Logger } from '../../../systems/Logger';
 import { BasicObject } from '../../basic/BasicObject';
 import { GeometryDesc, MeshDesc } from '../../Models';
-import { GLOBALS } from '../../../systems/globals';
 import { EffectMaterialTypes } from '../../effects/EffectMaterials';
 
 const DEBUG = false;
@@ -19,7 +18,6 @@ class ObstacleBase extends ObstacleMoveable {
     isObstacleBase = true;
 
     canBeIgnored = false;
-    isSimplePhysics = GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE;
 
     name = '';
     box;
@@ -698,7 +696,11 @@ class ObstacleBase extends ObstacleMoveable {
     }
 
     // can be inherited by children
-    onRapierUpdated() {}
+    onRapierUpdated() {
+
+        this.updateOBBs();
+
+    }
 
     clearRapierEvents() {
 

@@ -83,9 +83,6 @@ export default class ObjectsPanel extends Panel {
             // 1. basic position controls
             this.buildPositionControls(object, changeFn);
 
-            // 2. rotation.y for simple physics objects
-            this.buildSimplePhysicsRotationControls(object, changeFn);
-
             // 3. rotation for rapier physics objects
             this.buildRapierPhysicsRotationControls(object, changeFn);
 
@@ -97,9 +94,6 @@ export default class ObjectsPanel extends Panel {
 
             // 6. plane controls
             this.buildPlaneControls(object);
-
-            // 7. rotation controls for floor and ceiling in simple physics
-            this.buildFloorCeilingRotationControls(object);
 
             // 8. rotation controls for area and water
             this.buildAreaWaterRotationControls(object);
@@ -155,37 +149,6 @@ export default class ObjectsPanel extends Panel {
             .name('position.z')
             .listen()
             .changeFn = changeFn;
-
-    }
-
-    /**
-     * 2. rotation.y for simple physics objects
-     */
-    buildSimplePhysicsRotationControls(object, changeFn) {
-
-        if (!object.isTofu && !object.isWeapon && !object.isSceneModel &&
-            !object.father.isFloor && !object.father.isCeiling &&
-            !object.father.isArea &&
-            !object.father.isWater &&
-            GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE
-        ) {
-
-            const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
-            const min = - GUI_MEASURES.MAX_ANGLE;
-            const max = GUI_MEASURES.MAX_ANGLE;
-            const { $scene } = this.domain;
-
-            $scene.picker.rotationXEnabled = false;
-            $scene.picker.rotationYEnabled = true;
-            $scene.picker.rotationZEnabled = false;
-            $scene.picker.rotationEEnabled = false;
-
-            this.folder.add(object.father, 'rotationYDegree', min, max, steps)
-                .name('rotation.y')
-                .listen()
-                .changeFn = changeFn;
-
-        }
 
     }
 
@@ -402,83 +365,6 @@ export default class ObjectsPanel extends Panel {
 
                     $scene.picker.dummy.scale.y = event.value / $scene.picker.originScale.y;
                 };
-
-        }
-
-    }
-
-    /**
-     * 7. rotation controls for floor and ceiling in simple physics
-     */
-    buildFloorCeilingRotationControls(object) {
-
-        if (GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE) {
-
-            const target = object.father;
-            const min = - GUI_MEASURES.MAX_ANGLE;
-            const max = GUI_MEASURES.MAX_ANGLE;
-            const steps = GUI_MEASURES.PICKED_ANGLE_STEPS;
-            const { $scene } = this.domain;
-            const fn = () => {
-
-                target.updateOBB();
-                this.updatePickerFn();
-
-            }
-
-            if (target.isFloor) {
-
-                $scene.picker.rotationXEnabled = false;
-                $scene.picker.rotationYEnabled = true;
-                $scene.picker.rotationZEnabled = false;
-                $scene.picker.rotationEEnabled = false;
-
-                this.folder.add(target, 'rotationZDegree', min, max, steps)
-                    .name('rotation.z')
-                    .listen()
-                    .changeFn = fn;
-
-            }
-
-             if (target.isCeiling) {
-
-                if (target.isOBB) {
-
-                    $scene.picker.rotationXEnabled = false;
-                    $scene.picker.rotationYEnabled = true;
-                    $scene.picker.rotationZEnabled = false;
-                    $scene.picker.rotationEEnabled = false;
-
-                    this.folder.add(target, 'rotationZDegree', min, max, steps)
-                        .name('rotation.z')
-                        .listen()
-                        .changeFn = fn;
-
-                } else {
-
-                    $scene.picker.rotationXEnabled = true;
-                    $scene.picker.rotationYEnabled = true;
-                    $scene.picker.rotationZEnabled = true;
-                    $scene.picker.rotationEEnabled = true;
-
-                    this.folder.add(target, 'rotationXDegree', min, max, steps)
-                        .name('rotation.x')
-                        .listen()
-                        .changeFn = this.updatePickerFn;
-
-                    this.folder.add(target, 'rotationYDegree', min, max, steps)
-                        .name('rotation.y')
-                        .listen()
-                        .changeFn = this.updatePickerFn;
-
-                    this.folder.add(target, 'rotationZDegree', min, max, steps)
-                        .name('rotation.x')
-                        .listen()
-                        .changeFn = this.updatePickerFn;
-
-                }
-
-             }
 
         }
 

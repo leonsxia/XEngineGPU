@@ -3,8 +3,7 @@ import { setupShadowLight, updateSingleLightCamera } from "../../components/shad
 import {
     DIRECTIONAL_LIGHT, AMBIENT_LIGHT, HEMISPHERE_LIGHT, POINT_LIGHT, SPOT_LIGHT, RECT_AREA_LIGHT,
     AXES, GRID, 
-    ROOM, INSPECTOR_ROOM, SCENE,
-    PHYSICS_TYPES
+    ROOM, INSPECTOR_ROOM, SCENE
 } from '../../components/utils/constants.js';
 import { colorStr, colorArr } from "../../components/basic/colorBase.js";
 import { moveableObjectFilter, objectFilter, objectFilter2, objectFilter3, objectFilter4, objectFilter5 } from "../../components/utils/objectHelper.js";
@@ -1135,16 +1134,8 @@ class SceneBuilder {
 
                 if (updateSetupOnly) {
 
-                    if (GLOBALS.CURRENT_PHYSICS === PHYSICS_TYPES.SIMPLE) {
-
-                        _origin.rotationY = find.father.rotationY;
-
-                    } else {
-
-                        _origin.rotation = this.rotationArr(find.father.rotation);
-                        _origin.rotationY = find.father.rotation.y;
-
-                    }
+                    _origin.rotation = this.rotationArr(find.father.rotation);
+                    _origin.rotationY = find.father.rotation.y;
 
                 } else {
 
