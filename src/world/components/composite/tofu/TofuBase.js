@@ -1119,6 +1119,9 @@ class TofuBase extends Moveable2D {
 
     destroy() {
 
+        this.trigger('disposed');
+        this.off('disposed');
+        this.off('deactivated');
         this.dispose();
         this.isActive = false;
         this.disposed = true;

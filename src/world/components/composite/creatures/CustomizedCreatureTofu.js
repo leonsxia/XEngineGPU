@@ -10,8 +10,6 @@ class CustomizedCreatureTofu extends Tofu {
 
     boundingBoxes = new Map();
 
-    onDisposed = [];
-
     constructor(specs) {
 
         super(specs);
@@ -157,17 +155,6 @@ class CustomizedCreatureTofu extends Tofu {
 
     }
 
-    doDisposedEvents() {
-
-        for (let i = 0, il = this.onDisposed.length; i < il; i++) {
-
-            const event = this.onDisposed[i];
-            event(this);
-
-        }
-
-    }
-
     switchHelperComponents() {
 
         const action = this.currentAction;
@@ -179,14 +166,6 @@ class CustomizedCreatureTofu extends Tofu {
         // must ensure the current boundingBoxMesh obb is up to date
         // otherwise it will have misplaced height when on obstacle tops and change state
         this.updateAccessories();
-
-    }
-
-    destroy() {
-
-        this.doDisposedEvents();
-        this.onDisposed.length = 0;
-        super.destroy();
 
     }
 
