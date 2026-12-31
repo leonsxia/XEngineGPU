@@ -180,7 +180,7 @@ class ModelBuilder {
     createSoldierFemale(specs) {
 
         let object;
-        const { position = [0, 0, 0], rotation = [0, 0, 0] } = specs;
+        const { position = [0, 0, 0], rotation = [0, 0, 0], currentHP } = specs;
         const { src } = specs;
 
         this.setupObjectGLTF({ src }, specs);
@@ -191,6 +191,9 @@ class ModelBuilder {
             .updateOBB()
             .updateRay();
 
+        if (currentHP === undefined)
+            specs.currentHP = object.currentHP;
+
         return object;
 
     }
@@ -198,7 +201,7 @@ class ModelBuilder {
     createZombieMale(specs) {
 
         let object;
-        const { position = [0, 0, 0], rotation = [0, 0, 0], } = specs;
+        const { position = [0, 0, 0], rotation = [0, 0, 0], currentHP } = specs;
         const { src } = specs;
 
         this.setupObjectGLTF({ src }, specs);
@@ -209,6 +212,9 @@ class ModelBuilder {
             .updateOBB()
             .updateRay();
 
+        if (currentHP === undefined)
+            specs.currentHP = object.currentHP;
+
         return object;
 
     }
@@ -216,7 +222,7 @@ class ModelBuilder {
     createBlackWidow(specs) {
 
         let object;
-        const { position = [0, 0, 0], rotation = [0, 0, 0], } = specs;
+        const { position = [0, 0, 0], rotation = [0, 0, 0], currentHP } = specs;
         const { src } = specs;
 
         this.setupObjectGLTF({ src }, specs);
@@ -226,6 +232,9 @@ class ModelBuilder {
             .setRotation(rotation)
             .updateOBB()
             .updateRay();
+
+        if (currentHP === undefined)
+            specs.currentHP = object.currentHP;
 
         return object;
 

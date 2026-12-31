@@ -535,10 +535,11 @@ class SceneBuilder {
         if (updateSetupOnly) {
 
             _setup.settings.currentRoomSequence = this.worldScene.currentRoom.sequence;
+            _setup.settings.currentPlayer = this.worldScene.player.name;
 
         } else {
 
-            const { settings: { currentRoomSequence = 0 } } = _targetSetup;
+            const { settings: { currentRoomSequence = 0, defaultPlayer, currentPlayer = defaultPlayer } } = _targetSetup;
             if (this.worldScene.currentRoom.sequence !== currentRoomSequence) {
 
                 this.worldScene.changeRoom(currentRoomSequence);
@@ -546,6 +547,12 @@ class SceneBuilder {
             }
 
             this.worldScene.changeCamera(currentRoomSequence);
+
+            if (this.worldScene.player.name !== currentPlayer) {
+
+                this.worldScene.changeCharacter(currentPlayer, false);
+
+            }
 
         }
 
@@ -753,7 +760,8 @@ class SceneBuilder {
 
         } else {
 
-            const { position, rotation = this.rotationArr(findPlayer.rotation), currentHP } = _target;
+            const { position, rotation = [0, 0, 0] } = _target;
+            const currentHP = _target.currentHP ?? _origin.currentHP;
 
             findPlayer.setPosition(position)
                 .setRotation(rotation)
@@ -762,6 +770,8 @@ class SceneBuilder {
                 .syncRapierWorld?.(true);
 
             findPlayer.currentHP = currentHP ?? findPlayer.health.max;
+            if (this.worldScene.player.name !== findPlayer.name)
+                findPlayer.isActive = false;
 
         }
 
@@ -782,7 +792,8 @@ class SceneBuilder {
 
         } else {
 
-            const { position, rotation = this.rotationArr(findEnemy.rotation), currentHP } = _target;
+            const { position, rotation = [0, 0, 0] } = _target;
+            const currentHP = _target.currentHP ?? _origin.currentHP;
 
             findEnemy.setPosition(position)
                 .setRotation(rotation)
