@@ -660,6 +660,7 @@ export default class MenuPanel extends Panel {
                     .add({ BBHelper: GUI_OPTIONS.SHOW_HIDE[1] }, 'BBHelper')
                     .options(GUI_OPTIONS.SHOW_HIDE)
                     .name('Bounding-box Helper')
+                    .listen()
                     .onChange(value => {
 
                         $scene.showPlayerBBHelper.call($scene, value);
@@ -670,6 +671,7 @@ export default class MenuPanel extends Panel {
                     .add({ BB: GUI_OPTIONS.SHOW_HIDE[1] }, 'BB')
                     .options(GUI_OPTIONS.SHOW_HIDE)
                     .name('Bounding-box')
+                    .listen()
                     .onChange(value => {
 
                         $scene.showPlayerBB.call($scene, value);
@@ -680,6 +682,7 @@ export default class MenuPanel extends Panel {
                     .add({ BBW: GUI_OPTIONS.SHOW_HIDE[1] }, 'BBW')
                     .options(GUI_OPTIONS.SHOW_HIDE)
                     .name('Bounding-box Wire')
+                    .listen()
                     .onChange(value => {
 
                         $scene.showPlayerBBW.call($scene, value);
@@ -690,6 +693,7 @@ export default class MenuPanel extends Panel {
                     .add({ PushingBox: GUI_OPTIONS.SHOW_HIDE[1] }, 'PushingBox')
                     .options(GUI_OPTIONS.SHOW_HIDE)
                     .name('Pushing-box')
+                    .listen()
                     .onChange(value => {
 
                         $scene.showPlayerPushingBox.call($scene, value);
@@ -700,6 +704,7 @@ export default class MenuPanel extends Panel {
                     .add({ Arrows: GUI_OPTIONS.SHOW_HIDE[1] }, 'Arrows')
                     .options(GUI_OPTIONS.SHOW_HIDE)
                     .name('Raycaster Arrows')
+                    .listen()
                     .onChange(value => {
 
                         $scene.showPlayerArrows.call($scene, value);
@@ -711,6 +716,7 @@ export default class MenuPanel extends Panel {
                 .add({ NavigationArrow: GUI_OPTIONS.SHOW_HIDE[1] }, 'NavigationArrow')
                 .options(GUI_OPTIONS.SHOW_HIDE)
                 .name('Navigation Arrow')
+                .listen()
                 .onChange(value => {
 
                     $scene.showPlayerNavigationArrow.call($scene, value);
@@ -721,6 +727,7 @@ export default class MenuPanel extends Panel {
                 .add({ Skeleton: GUI_OPTIONS.SHOW_HIDE[1] }, 'Skeleton')
                 .options(GUI_OPTIONS.SHOW_HIDE)
                 .name('Skeleton')
+                .listen()
                 .onChange(value => {
 
                     $scene.showPlayerSkeleton.call($scene, value);

@@ -1137,12 +1137,11 @@ class WorldScene {
             this.switchPlayerEvents(true);
 
             // update gui display
-            const ctl = this.editor?.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_selectRole_role;
-            if (ctl) {
-
-                ctl.object['Role'] = this.player.name;
-
-            }
+            this.editor?.guiMaker.updateControlDisplay(
+                this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_selectRole_role,
+                'Role',
+                this.player.name
+            );
 
         }
 
@@ -1354,6 +1353,13 @@ class WorldScene {
 
         }
 
+        // update gui display
+        this.editor?.guiMaker.updateControlDisplay(
+            this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_player_bbhelper,
+            'BBHelper',
+            show
+        );
+
         return this;
 
     }
@@ -1365,6 +1371,13 @@ class WorldScene {
         const s = show === GUI_STRINGS.show;
 
         this.player.showBB(s);
+        
+        // update gui display
+        this.editor?.guiMaker.updateControlDisplay(
+            this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_player_bb,
+            'BB',
+            show
+        );
 
         return this;
 
@@ -1378,6 +1391,13 @@ class WorldScene {
 
         this.player.showBBW(s);
 
+        // update gui display
+        this.editor?.guiMaker.updateControlDisplay(
+            this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_player_bbw,
+            'BBW',
+            show
+        );
+
         return this;
 
     }
@@ -1389,6 +1409,13 @@ class WorldScene {
         const s = show === GUI_STRINGS.show;
 
         this.player.showPushingBox(s);
+
+        // update gui display
+        this.editor?.guiMaker.updateControlDisplay(
+            this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_player_pushing_box,
+            'PushingBox',
+            show
+        );
 
         return this;
 
@@ -1412,6 +1439,13 @@ class WorldScene {
 
         }
 
+        // update gui display
+        this.editor?.guiMaker.updateControlDisplay(
+            this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_player_raycaster_arrows,
+            'Arrows',
+            show
+        );
+
         return this;
 
     }
@@ -1431,6 +1465,13 @@ class WorldScene {
             this.scene.remove(this.player.navigationArrow);
 
         }
+
+        // update gui display
+        this.editor?.guiMaker.updateControlDisplay(
+            this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_player_navigation_arrow,
+            'NavigationArrow',
+            show
+        );
 
         return this;
 
@@ -1453,6 +1494,13 @@ class WorldScene {
         }
 
         this.player.showSkeleton(s);
+
+        // update gui display
+        this.editor?.guiMaker.updateControlDisplay(
+            this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_player_skeleton,
+            'Skeleton',
+            show
+        );
 
         return this;
 
