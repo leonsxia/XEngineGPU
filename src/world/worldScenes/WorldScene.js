@@ -43,7 +43,6 @@ class WorldScene {
         actions: [
             'start',
             'stop',
-            'resetCamera',
             'focusNext',
             'resetPlayer',
             'resetScene',
@@ -455,35 +454,6 @@ class WorldScene {
         // Gui setup
         if (enableGui) {
 
-            const leftActions = { actions: {} };
-            const { actions } = this.setup;
-
-            actions.forEach(act => {
-
-                if (act === 'resetPlayer') {
-
-                    leftActions.actions[act] = this.resetCurrentPlayer.bind(this);
-
-                } else if (act === 'resetCamera') {
-
-                    leftActions.actions[act] = this.resetCamera.bind(this, false);
-
-                } else if (act === 'focusNext') {
-
-                    leftActions.actions[act] = this.focusNext.bind(this, false);
-
-                } else if (act === 'moveCamera') {
-
-                    leftActions.actions[act] = this.moveCamera.bind(this, false);
-
-                } else {
-
-                    leftActions.actions[act] = this[act].bind(this);
-
-                }
-
-            });
-
             // setup editor
             this.editor = new Editor(this).suspend();
             this.controls.initPanels(this.editor.guiMaker);
@@ -606,7 +576,6 @@ class WorldScene {
 
         this.disablePlayerPda();
         this.staticRendering = false;
-        this.controls.initPreCoordinates();
         this.controls.setDamping(true, 0.1); // default damping factor 0.05
         this.loop.start(this.editor.guiMaker.stats);
         this.#paused = false;
@@ -698,32 +667,6 @@ class WorldScene {
         
     }
 
-    moveCamera(forceStaticRender = true) {
-
-        const moveDist = 5;
-
-        if (this.staticRendering) {
-
-            if (!forceStaticRender) this.forceStaticRender = false;
-            this.controls.moveCameraStatic(moveDist);
-            if (!forceStaticRender) this.forceStaticRender = true;
-
-        } else if (this.loop.updatables.find(f => f === this.controls.defControl)) {
-
-            this.controls.moveCamera(moveDist);
-
-        }
-
-    }
-
-    resetCamera(forceStaticRender = true) {
-
-        if (!forceStaticRender) this.forceStaticRender = false;
-        this.controls.resetCamera();
-        if (!forceStaticRender) this.forceStaticRender = true;
-
-    }
-
     // deprecated
     reset() {
 
@@ -732,9 +675,6 @@ class WorldScene {
         this.stop();
 
         this.renderer.shadowMap.enabled = false;
-
-        // no need to render at this time.
-        this.resetCamera(false);
 
         this.loadSequence = -1;
 
