@@ -11,10 +11,6 @@ import { aimDirection } from '../../utils/enums';
 
 const ENLARGE = 2.5;
 const ENABLE_QUICK_TURN = true;
-const ENABLE_CLIMBING = true;
-const SLOWDOWN_COEFFICIENT = .78;
-const SLOPE_COEFFICIENT = .75;
-const DETECT_SCOPE_MIN = 1;
 
 const HEAD_LENGTH = .5;
 const HEAD_WIDTH = .1;
@@ -48,7 +44,7 @@ class TofuBase extends Moveable2D {
     meshes;
     boundingObjects;
 
-    // bounding box & faces
+    // bounding box & sphere
     bodyMesh;
     slotMeshes = [];
     boundingBoxMesh;
@@ -59,7 +55,7 @@ class TofuBase extends Moveable2D {
     boundingBox;
     boundingBoxHelper;
 
-    // rays
+    // rays & arrows
     centerRay;
     aimRay;
     focusRay;
@@ -72,15 +68,14 @@ class TofuBase extends Moveable2D {
 
     _needAimRay;
     _needFocusRay;
-
-    intersectSlope;
     
     _size;
+
+    // helpers
     _showBBHelper = false;
     _showBB = false;
     _showBBW = false;
     _showPushingBox = false;
-    _showCBoxArrows = false;
 
     _target = null;
     _focusTarget = null;
@@ -99,14 +94,9 @@ class TofuBase extends Moveable2D {
     #aimTime;
     #velEnlarge = 2.5;
     #rotateREnlarge = 2.5;
-    #recoverCoefficient = .01;
-    #quickRecoverCoefficient = .03;
-    #climbingVel = 1.34;
-    #slopeCoefficient = 1;
     #slowDownCoefficient = 1;
     #backwardSlowdownCoefficient = .7;
     #backwardRotatingRadiusCoefficient = .7;
-    #isPushing = false;
 
     // actions
     #damageRange = 0;
@@ -140,7 +130,6 @@ class TofuBase extends Moveable2D {
     constructor(specs) {
 
         super();
-        this._fastRotVel = 2;
 
         specs.size = specs.size || {};
         const { name, size: {
@@ -148,8 +137,8 @@ class TofuBase extends Moveable2D {
             sovRadius: sovRadius = Math.max(width, depth, height)
         }} = specs;
         const { 
-            rotateR = .9, vel = 1.34, stoodTurningVel = 1.5, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5, climbingVel = 1.34,
-            recoverCt = .01, quickRecoverCt = .03, slopeCt = 1, slowdownCt = 1, backwardSlowdownCt = .7, backwardRotatingRCt = .7,
+            rotateR = .9, vel = 1.34, stoodTurningVel = 1.5, turnbackVel = 2.5 * Math.PI, velEnlarge = 2.5, rotateREnlarge = 2.5,
+            slowdownCt = 1, backwardSlowdownCt = .7, backwardRotatingRCt = .7,
             aimVel = 3 * Math.PI, aimTime = .05
         } = specs;
         const { createDefaultBoundingObjects = true } = specs;
@@ -167,10 +156,6 @@ class TofuBase extends Moveable2D {
         this.#velEnlarge = velEnlarge;
         this.#rotateREnlarge = rotateREnlarge;
         this.#turnBackVel = turnbackVel;
-        this.#climbingVel = climbingVel;
-        this.#recoverCoefficient = recoverCt;
-        this.#quickRecoverCoefficient = quickRecoverCt;
-        this.#slopeCoefficient = slopeCt;
         this.#slowDownCoefficient = slowdownCt;
         this.#backwardSlowdownCoefficient = backwardSlowdownCt;
         this.#backwardRotatingRadiusCoefficient = backwardRotatingRCt;
@@ -360,9 +345,9 @@ class TofuBase extends Moveable2D {
 
     get velocity() {
 
-        return this.isAccelerating && this.isForward && !this.#isPushing ? 
-            this.#vel * this.#velEnlarge * this.#slopeCoefficient * this.#slowDownCoefficient : 
-            (this.isBackward ? this.#vel * this.#backwardSlowdownCoefficient : this.#vel * this.#slopeCoefficient);
+        return this.isAccelerating && this.isForward ? 
+            this.#vel * this.#velEnlarge * this.#slowDownCoefficient : 
+            (this.isBackward ? this.#vel * this.#backwardSlowdownCoefficient : this.#vel);
 
     }
 
@@ -384,57 +369,9 @@ class TofuBase extends Moveable2D {
 
     }
 
-    get climbingVel() {
-
-        return this.#climbingVel;
-
-    }
-
-    get recoverCoefficient() {
-
-        return this.#recoverCoefficient;
-
-    }
-
-    get quickRecoverCoefficient() {
-
-        return this.#quickRecoverCoefficient;
-
-    }
-    
-    get backwardCoefficient() {
-
-        return this.#recoverCoefficient + 0.001;
-
-    }
-
     get enableQuickTurn() {
 
         return ENABLE_QUICK_TURN;
-
-    }
-
-    get enableClimbing() {
-
-        return ENABLE_CLIMBING;
-
-    }
-
-    get slopeCoefficient() {
-
-        return this.#slopeCoefficient;
-
-    }
-
-    set slopeCoefficient(val) {
-
-        this.#slopeCoefficient = val;
-
-    }
-
-    get detectScopeMin() {
-
-        return DETECT_SCOPE_MIN;
 
     }
 
@@ -863,7 +800,6 @@ class TofuBase extends Moveable2D {
         if (resetState) {
 
             this.updateAccessories();
-            this.setSlopeIntersection();
             this.resetFallingState();
             this.syncRapierWorld(true);
 
@@ -898,46 +834,6 @@ class TofuBase extends Moveable2D {
 
         this.rapierContainer.scale = this.group.scale;
         this.updateRayLength();
-
-    }
-
-    setSlopeCoefficient(slope) {
-
-        if (!slope) {
-
-            this.slopeCoefficient = 1;
-
-        }
-
-        else {
-
-            const { slopeRatio, depth, height } = slope;
-            const cosTheta = slopeRatio ?? depth / Math.sqrt(depth * depth + height * height);
-
-            this.slopeCoefficient = cosTheta * SLOPE_COEFFICIENT;
-
-        }
-
-        return this;
-
-    }
-
-    setSlopeIntersection(s) {
-
-        this.setSlopeCoefficient(s);
-        this.intersectSlope = s;
-
-    }
-
-    startPushing() {
-
-        this.#isPushing = true;
-
-    }
-
-    stopPushing() {
-
-        this.#isPushing = false;
 
     }
 
@@ -1003,36 +899,12 @@ class TofuBase extends Moveable2D {
 
     }
 
-    tick(delta) {
-
-        const params = this.setTickParams(delta);
-        this.#slowDownCoefficient = 1;
-
-        this.tankmoveTick(params);
-        this.updateAccessories();
-
-    }
-
     tickRaw(delta) {
 
         const params = this.setTickParams(delta);
         const moveVector = this.tankmoveTickRaw(params);
 
         return moveVector;
-
-    }
-
-    tickClimb(delta, wall) {
-
-        this.climbWallTick({ delta, wall, $self: this });
-        this.updateAccessories();
-
-    }
-
-    tickFall(delta) {
-
-        this.fallingTick({ delta, $self: this });
-        this.updateAccessories();
 
     }
 
@@ -1044,36 +916,6 @@ class TofuBase extends Moveable2D {
 
     }
 
-    onGround(floor) {
-
-        this.onGroundTick({ floor, $self: this });
-        this.updateAccessories();
-
-    }
-
-    tickOnHittingBottom(bottomWall) {
-
-        this.onHittingBottomTick({ bottomWall, $self: this });
-        this.updateAccessories();
-        
-    }
-
-    tickOnSlope(slopes, type = 'normal') {
-
-        let result = this.onSlopeTick({ slopes, type, $self: this });
-        this.updateAccessories();
-
-        return result;
-
-    }
-
-    tickOnLandPointsAdjust(points) {
-
-        this.setOnLandPoint({ points, $self: this });
-        this.updateAccessories();
-
-    }
-
     tickOnLandPointsAdjustRaw(points) {
 
         const moveVector = this.setOnLandPointRaw({ points, $self: this });
@@ -1082,32 +924,10 @@ class TofuBase extends Moveable2D {
 
     }
 
-    tickWithWall(delta, wall) {
-
-        const params = this.setTickParams(delta);
-        params.wall = wall;
-
-        this.#slowDownCoefficient = SLOWDOWN_COEFFICIENT;
-        this.tankmoveTickWithWall(params);
-        this.updateAccessories();
-
-    }
-
-    applyPositionAdjustment() {
-
-        this.applyWorldDeltaV3({ group: this.group });
-        this.updateAccessories();
-
-    }
-
     trackResources() {
 
         this.track(this.group);
 
-        this.track(this.leftArrow);
-        this.track(this.rightArrow);
-        this.track(this.backLeftArrow);
-        this.track(this.backRightArrow);
         this.track(this.centerArrow);
         this.track(this.navigationArrow)
         this.track(this.aimArrow);

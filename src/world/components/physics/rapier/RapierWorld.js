@@ -701,39 +701,6 @@ class RapierWorld {
             // for avatar falling down check
             let isLanded = false;
 
-            // collect on land points and return the highest one
-            // const onLandPoints = [];
-
-            if (!avatar.isClimbingUp) {
-
-                // terrain check
-                // if (this.terrains.length > 0) {
-
-                //     avatar.updateRayLength('terrain');
-
-                // }
-                
-                // // check on land
-                // const maxToi = avatar.height * DOWN_RAY_LENGTH;
-                // _v1.set(position.x, position.y, position.z);    // origin
-                // // take terrain into account, `undefined` will not see as `false` in rapier!!!
-                // const { hit, ray } = this.engine.checkRayHitCollider(_v1, _down, maxToi, collider, (collider) => collider.isTerrain || false);
-
-                // if (hit && (
-                //     !controller.computedGrounded() || 
-                //     hit.timeOfImpact < avatar.height * .5   // avoid falling into ground
-                // )) {
-
-                //     // The hit point is obtained from the ray's origin and direction: `origin + dir * timeOfImpact`.
-                //     onLandPoints.push(ray.pointAt(hit.timeOfImpact)); // Same as: `ray.origin + ray.dir * toi`
-                //     moveVector.add(avatar.tickOnLandPointsAdjustRaw(onLandPoints));
-                //     isLanded = true;
-                //     this.#logger.log(`charater: ${avatar.name}, is landed by castRay`);
-
-                // }
-                
-            }
-
             avatar.isInAir = !isLanded;
 
             if (avatar.isInAir) {

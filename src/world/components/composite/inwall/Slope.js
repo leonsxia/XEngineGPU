@@ -86,20 +86,6 @@ class Slope extends InWallObjectBase {
 
     }
 
-    // for calculating slopeCoefficient in Tofu !!!
-    get depth() {
-
-        return this._depth * this.scale[2];
-
-    }
-
-    // for calculating slopeCoefficient in Tofu !!!
-    get height() {
-
-        return this._height * this.scale[1];
-
-    }
-
     update() {
 
         const width = this._width * this.scale[0];

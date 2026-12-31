@@ -1446,7 +1446,6 @@ class CombatPlayerBase extends CustomizedCombatTofu {
         }
 
         this.stopQuickTurning();
-        this.resetClimbingState();
         this.switchHelperComponents();
 
         if (this.dead) {
@@ -1766,7 +1765,6 @@ class CombatPlayerBase extends CustomizedCombatTofu {
         this.stopAllMotionStates();
         this.switchHelperComponents();
         this.stopQuickTurning();
-        this.resetClimbingState();
         this.resetWeaponState();
         this.AWS.resetAllActions();
         this.AWS.setActionEffectiveWeight(this.currentActionType.idle.nick, 1);
