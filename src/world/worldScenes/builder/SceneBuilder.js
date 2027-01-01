@@ -1413,6 +1413,7 @@ class SceneBuilder {
 
                         const { scale = [1, 1, 1], rotationT = undefined, repeatU = undefined, repeatV = undefined } = _target;
 
+                        // setScaleFullUpdate wiil do the OBB update if object is OBBPlane
                         find.father.setConfig({ rotationT, repeatU, repeatV })
                             .setScaleFullUpdate(scale);
 

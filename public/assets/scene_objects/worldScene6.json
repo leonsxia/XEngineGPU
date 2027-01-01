@@ -341,7 +341,7 @@
             ],
             "floors": [
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 30,
                     "height": 30,
                     "map": "STONE_165",

@@ -1,4 +1,4 @@
-import { Object3D, Group } from 'three';
+import { Group } from 'three';
 import { createCollisionPlaneFree } from '../../physics/collisionHelper';
 import { REPEAT_WRAPPING, CAMERA_RAY_LAYER, PLAYER_CAMERA_RAY_LAYER, TOFU_AIM_LAYER, TOFU_FOCUS_LAYER, TOFU_RAY_LAYER, PHYSICS_TYPES } from '../../utils/constants';
 import { Logger } from '../../../systems/Logger';
@@ -21,16 +21,9 @@ class Room {
     walls = [];
     floors = [];
     ceilings = [];
-    tops = [];
-    bottoms = [];
     obstacles = [];
     insideWalls = [];
     insideGroups = [];
-    slopes = [];
-    slopeFaces = [];
-    stairsSides = [];
-    stairsStepFronts = [];
-    stairsStepTops = [];
     terrains = [];
 
     _visibleWalls = [];
@@ -41,8 +34,6 @@ class Room {
     zone;
 
     lights = [];
-    directionalLightTarget = new Object3D();
-    spotLightTarget = new Object3D();
 
     sequence = 0;
 
@@ -359,37 +350,7 @@ class Room {
 
             this.insideGroups.push(g);
 
-            if (g.walls) {
-                
-                for (let j = 0, jl = g.walls.length; j < jl; j++) {
-
-                    const w = g.walls[j];
-                    this.insideWalls.push(w);
-                    
-                }
-            
-            }
-
-            if (g.tops) this.tops.push(...g.tops);
-
-            if (g.bottoms) this.bottoms.push(...g.bottoms);
-
             if (g.isObstacle) this.obstacles.push(g);
-
-            if (g.isSlope) {
-                
-                this.slopes.push(g);
-                this.slopeFaces.push(g.slope);
-            
-            };
-
-            if (g.isStairs) {
-
-                this.stairsSides = this.stairsSides.concat(g.stepSides);
-                this.stairsStepFronts.push(g.stepFront);
-                this.stairsStepTops.push(g.stepTop);
-
-            }
 
             if (this.physics === PHYSICS_TYPES.RAPIER && isRapierObject(g)) {
 
@@ -557,26 +518,32 @@ class Room {
         // this will update all children mesh matrixWorld.
         this.group.updateMatrixWorld();
 
+        const allWalls = this.walls.concat(...this.insideWalls);
+
+        for (let i = 0, il = allWalls.length; i < il; i++) {
+
+            const wall = allWalls[i];
+            wall.updateOBB?.(false);
+
+        }
+
         for (let i = 0, il = this.floors.length; i < il; i++) {
 
-            const f = this.floors[i];
-
-            f.updateOBB(false);
+            const floor = this.floors[i];
+            floor.updateOBB?.(false);
 
         }
 
         for (let i = 0, il = this.ceilings.length; i < il; i++) {
 
-            const c = this.ceilings[i];
-
-            c.updateOBB?.(false);
+            const ceil = this.ceilings[i];
+            ceil.updateOBB?.(false);
 
         }
 
         for (let i = 0, il = this.obstacles.length; i < il; i++) {
 
             const obs = this.obstacles[i];
-
             obs.updateOBBs?.();
 
         }

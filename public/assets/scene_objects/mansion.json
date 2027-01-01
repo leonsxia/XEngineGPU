@@ -1813,7 +1813,7 @@
             ],
             "floors": [ 
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 23,
                     "height": 23,
                     "map": "WOOD_227",
@@ -1830,7 +1830,7 @@
                     "physics": { "friction": 1 }
                 },
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 7.3,
                     "height": 23,
                     "map": "WOOD_227",
@@ -1848,7 +1848,7 @@
                     "physics": { "friction": 1 }
                 },
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 6.9,
                     "height": 1.92,
                     "map": "FABRIC_190",
@@ -1866,7 +1866,7 @@
                     "physics": { "friction": 1 }
                 },
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 15.7,
                     "height": 3.84,
                     "map": "FABRIC_190",
@@ -1884,7 +1884,7 @@
                     "physics": { "friction": 1 }
                 },
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 15.7,
                     "height": 3.84,
                     "map": "FABRIC_190",
@@ -1902,7 +1902,7 @@
                     "physics": { "friction": 1 }
                 },
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 15.32,
                     "height": 3.84,
                     "map": "FABRIC_190",
@@ -1960,7 +1960,7 @@
             ],
             "walls": [
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 23,
                     "height": 7,
                     "map": "METAL_168",
@@ -1995,7 +1995,7 @@
                     "rotation": [0, 3.1416, 0]
                 },
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 23,
                     "height": 7,
                     "map": "METAL_168",

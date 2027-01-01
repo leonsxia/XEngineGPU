@@ -634,7 +634,7 @@
             ],
             "floors": [
                 {
-                    "type": "OBBPlane",
+                    "type": "Plane",
                     "width": 1.5,
                     "height": 1.5,
                     "baseSize": 6.3,
