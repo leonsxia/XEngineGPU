@@ -32,12 +32,6 @@ class LightingObjectBase extends ObstacleBase {
 
     constructor(specs) {
 
-        const { isObstacle = false, movable = false, climbable = false } = specs;
-
-        specs.isObstacle = isObstacle;
-        specs.movable = movable;
-        specs.climbable = climbable;
-
         super(specs);
 
     }
@@ -359,16 +353,6 @@ class LightingObjectBase extends ObstacleBase {
 
         this.updateLightObjects();
 
-    }
-
-    onGround() {
-
-        this.onGroundTick({ floor: this.hittingGround, obstacle: this });
-        
-        this.updateOBBs();
-
-        this.updateLightObjects();
-        
     }
 
     onRapierUpdated() {

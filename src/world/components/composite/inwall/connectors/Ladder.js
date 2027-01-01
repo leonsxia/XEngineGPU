@@ -5,6 +5,8 @@ import { LadderItem } from './LadderItem';
 
 class Ladder extends InWallObjectBase {
 
+    isLadder = true;
+
     _width;
     _height;
     _depth;

@@ -296,8 +296,7 @@
                         -1.5,
                         0
                     ],
-                    "rotationY": 0,
-                    "transparent": false
+                    "rotationY": 0
                 },
                 {
                     "type": "SquarePillar",
@@ -322,7 +321,6 @@
                     "mapRatio": 1.5,
                     "name": "room1_square_pillar1",
                     "isObstacle": true,
-                    "climbable": true,
                     "position": [
                         -8,
                         -1.5,
@@ -374,8 +372,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": false,
                     "position": [
                         -8,
                         0.7047,
@@ -397,8 +393,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         -3,
                         -1.2987,
@@ -420,8 +414,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         0,
                         -1.2987,
@@ -440,8 +432,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         3,
                         -1.2953,
@@ -460,8 +450,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         6,
                         -1.2987,
@@ -480,8 +468,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         9,
                         -1.2987,
@@ -500,8 +486,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         12,
                         -1.2987,
@@ -520,8 +504,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         -3,
                         -1.36815,
@@ -540,8 +522,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         0,
                         -1.36815,
@@ -560,8 +540,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         3,
                         -1.2987,
@@ -580,8 +558,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         6,
                         -1.351,
@@ -600,8 +576,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         9,
                         -1.351,
@@ -620,8 +594,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         -3,
                         -1.351,
@@ -640,8 +612,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         0,
                         -1.351,
@@ -660,8 +630,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         3,
                         -1.351,
@@ -680,8 +648,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         6,
                         -1.351,
@@ -700,8 +666,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         9,
                         -1.351,
@@ -720,8 +684,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         12,
                         -1.351,
@@ -740,8 +702,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         -3,
                         -1.2953,
@@ -760,8 +720,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         0,
                         -1.02745,

@@ -342,7 +342,6 @@ class Picker extends EventEmitter {
             selectedObject.isPicked = true;
             const father = selectedObject.father;
             father?.resetFallingState?.();
-            father?.resetInwaterAnimeState?.();
 
             if (this.pickedObject !== selectedObject) {
 

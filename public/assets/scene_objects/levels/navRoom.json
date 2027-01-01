@@ -315,7 +315,6 @@
                     "ammo": {
                         "count": 30
                     },
-                    "transparent": false,
                     "physics": {
                         "mass": 0
                     }
@@ -353,8 +352,7 @@
                         0,
                         0
                     ],
-                    "rotationY": 0,
-                    "transparent": false
+                    "rotationY": 0
                 }
             ],
             "floors": [],

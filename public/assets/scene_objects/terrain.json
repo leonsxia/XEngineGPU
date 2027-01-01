@@ -312,9 +312,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
-                    "pushable": true,
                     "name": "room1_CubeBox1",
                     "position": [-2.7, 1, 1.2],
                     "rotationY": 0,
@@ -345,9 +342,6 @@
                     "freeTexture": true,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
-                    "pushable": true,
                     "name": "room1_CubeBox2",
                     "position": [-1.5, 1, 0],
                     "rotationY": 0,
@@ -371,7 +365,6 @@
                     "roughness": 0.57,
                     "name": "room2_cylinder_pillar1",
                     "isObstacle": true,
-                    "climbable": false,
                     "position": [-2, -2, 8]
                 },
                 {
@@ -406,7 +399,6 @@
                     "roughness": 0.57,
                     "name": "room1_LWall1",
                     "isObstacle": true,
-                    "climbable": false,
                     "position": [5, -1.2, 8],
                     "rotationY": 0
                 },
@@ -442,8 +434,7 @@
                         -1.14,
                         0.83
                     ],
-                    "rotationY": 1.5708,
-                    "transparent": false
+                    "rotationY": 1.5708
                 },
                 {
                     "type": "Ladder",
@@ -474,7 +465,6 @@
                         3.141592653589793,
                         0
                     ],
-                    "transparent": false,
                     "ignoreAimTest": true,
                     "ignoreFocusTest": true,
                     "canBeIgnored": true,
@@ -509,7 +499,6 @@
                         0,
                         0
                     ],
-                    "transparent": false,
                     "ignoreAimTest": true,
                     "ignoreFocusTest": true,
                     "canBeIgnored": true,
@@ -544,7 +533,6 @@
                         -0.4014257279586958,
                         -1.5707963267948966
                     ],
-                    "transparent": false,
                     "ignoreAimTest": true,
                     "ignoreFocusTest": true,
                     "canBeIgnored": true,
@@ -567,7 +555,6 @@
                         0,
                         0
                     ],
-                    "transparent": false,
                     "physics": { "mass": 100, "friction": 1 }
                 },
                 {
@@ -587,7 +574,6 @@
                         0,
                         0
                     ],
-                    "transparent": false,
                     "physics": { "mass": 100, "friction": 1 }
                 }
             ],

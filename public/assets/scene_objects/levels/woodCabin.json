@@ -507,7 +507,6 @@
                     "ammo": {
                         "count": 35
                     },
-                    "transparent": false,
                     "physics": {
                         "mass": 0
                     }
@@ -535,7 +534,6 @@
                     "ammo": {
                         "count": 30
                     },
-                    "transparent": false,
                     "physics": {
                         "mass": 0
                     }
@@ -561,8 +559,7 @@
                     "isPicked": false,
                     "ammo": {
                         "count": 10
-                    },
-                    "transparent": false
+                    }
                 },
                 {
                     "type": "SMGAmmoBox",
@@ -585,8 +582,7 @@
                     "isPicked": false,
                     "ammo": {
                         "count": 90
-                    },
-                    "transparent": false
+                    }
                 },
                 {
                     "type": "FirstAidKit",
@@ -609,8 +605,7 @@
                     ],
                     "rotationY": 0,
                     "currentRoom": "room1",
-                    "isPicked": false,
-                    "transparent": false
+                    "isPicked": false
                 },
                 {
                     "type": "FirstAidKit",
@@ -633,8 +628,7 @@
                     ],
                     "rotationY": 0,
                     "currentRoom": "room1",
-                    "isPicked": false,
-                    "transparent": false
+                    "isPicked": false
                 },
                 {
                     "type": "FirstAidKit",
@@ -657,8 +651,7 @@
                     ],
                     "rotationY": 0,
                     "currentRoom": "room1",
-                    "isPicked": false,
-                    "transparent": false
+                    "isPicked": false
                 }
             ]
         },
@@ -748,8 +741,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
                     "name": "room1_CubeBox1",
                     "position": [
                         2,
@@ -757,7 +748,6 @@
                         0
                     ],
                     "rotation": [0, 0, 0],
-                    "transparent": false,
                     "canBeIgnored": true,
                     "physics": { "mass": 200, "friction": 1 }
                 },
@@ -777,8 +767,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
                     "name": "room1_CubeBox2",
                     "position": [
                         2,
@@ -786,7 +774,6 @@
                         0
                     ],
                     "rotation": [0, 0, 0],
-                    "transparent": false,
                     "canBeIgnored": true,
                     "physics": { "mass": 100 }
                 },
@@ -806,8 +793,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
                     "name": "room1_CubeBox3",
                     "position": [
                         2,
@@ -815,7 +800,6 @@
                         0
                     ],
                     "rotation": [0, 0, 0],
-                    "transparent": false,
                     "canBeIgnored": true,
                     "physics": { "mass": 100 }
                 },
@@ -835,8 +819,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
                     "name": "room1_CubeBox4",
                     "position": [
                         3.5,
@@ -844,7 +826,6 @@
                         0
                     ],
                     "rotation": [0, 0, 0],
-                    "transparent": false,
                     "canBeIgnored": true,
                     "physics": { "mass": 200, "friction": 1 }
                 },
@@ -864,8 +845,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
                     "name": "room1_CubeBox5",
                     "position": [
                         3.5,
@@ -873,7 +852,6 @@
                         0
                     ],
                     "rotation": [0, 0, 0],
-                    "transparent": false,
                     "canBeIgnored": true,
                     "physics": { "mass": 100 }
                 },
@@ -893,8 +871,6 @@
                     "freeTexture": false,
                     "noRepeat": true,
                     "isObstacle": true,
-                    "movable": true,
-                    "climbable": true,
                     "name": "room1_CubeBox6",
                     "position": [
                         3.5,
@@ -902,7 +878,6 @@
                         0
                     ],
                     "rotation": [0, 0, 0],
-                    "transparent": false,
                     "canBeIgnored": true,
                     "physics": { "mass": 100 }
                 },
@@ -936,14 +911,12 @@
                     "roughness": 0.68,
                     "name": "room1_square_pillar1",
                     "isObstacle": true,
-                    "climbable": false,
                     "position": [
                         -1.8,
                         -2.22,
                         -5
                     ],
                     "rotation": [0, 2.618, 0],
-                    "transparent": false,
                     "canBeIgnored": true,
                     "physics": { "mass": 0, "friction": 1 }
                 },
@@ -968,7 +941,6 @@
                         0.2964635819270349,
                         3.0438919628962537
                     ],
-                    "transparent": false,
                     "physics": { "mass": 0, "friction": 1 }
                 },
                 {
@@ -992,7 +964,6 @@
                         0.6492227625018507,
                         0.11746356615411489
                     ],
-                    "transparent": false,
                     "physics": { "mass": 100, "friction": 1 }
                 },
                 {
@@ -1012,7 +983,6 @@
                         0.041066023932113525,
                         0.17991442069334482
                     ],
-                    "transparent": false,
                     "physics": { "mass": 100, "friction": 1 }
                 },
                 {
@@ -1032,7 +1002,6 @@
                         -0.013068219269329105,
                         0.042704269158959
                     ],
-                    "transparent": false,
                     "physics": { "mass": 100, "friction": 1 }
                 },
                 {
@@ -1071,14 +1040,12 @@
                     "roughness": 0.71,
                     "name": "room1_saferoom_LWall1",
                     "isObstacle": true,
-                    "climbable": false,
                     "position": [
                         5.47,
                         -0.710000000000001,
                         8
                     ],
-                    "rotationY": 0,
-                    "transparent": false
+                    "rotationY": 0
                 },
                 {
                     "type": "LWall",
@@ -1116,14 +1083,12 @@
                     "roughness": 0.71,
                     "name": "room1_saferoom_LWall2",
                     "isObstacle": true,
-                    "climbable": false,
                     "position": [
                         5.47,
                         -0.710000000000001,
                         8
                     ],
-                    "rotationY": 3.1416,
-                    "transparent": false
+                    "rotationY": 3.1416
                 },
                 {
                     "type": "SquarePillar",
@@ -1155,14 +1120,12 @@
                     "roughness": 0.71,
                     "name": "room1_square_pillar_safe_room_roof",
                     "isObstacle": true,
-                    "climbable": false,
                     "position": [
                         5.47,
                         1.23,
                         8
                     ],
-                    "rotationY": 0,
-                    "transparent": false
+                    "rotationY": 0
                 }
             ],
             "floors": [],
@@ -1181,8 +1144,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         5.47,
                         -1.2987,
@@ -1190,7 +1151,6 @@
                     ],
                     "rotationY": 0,
                     "ignoreTPC": true,
-                    "transparent": false,
                     "roomSequence": 0,
                     "transportType": 1,
                     "linkTo": "safe_room_1_wooden_glass_door_1",
@@ -1255,8 +1215,7 @@
                         0,
                         0
                     ],
-                    "rotationY": 3.1416,
-                    "transparent": false
+                    "rotationY": 3.1416
                 },
                 {
                     "type": "PaintedWoodenBlueChair",
@@ -1284,7 +1243,6 @@
                     "rotationY": 0,
                     "castShadow": false,
                     "receiveShadow": false,
-                    "transparent": false,
                     "bloomTransparency": 0.5,
                     "bloomIntensity": 2
                 }
@@ -1304,8 +1262,6 @@
                         1
                     ],
                     "isObstacle": true,
-                    "movable": false,
-                    "climbable": false,
                     "position": [
                         0,
                         1.19,
@@ -1313,7 +1269,6 @@
                     ],
                     "rotationY": 0,
                     "ignoreTPC": true,
-                    "transparent": false,
                     "roomSequence": 1,
                     "transportType": 1,
                     "linkTo": "room1_wooden_glass_door_1",

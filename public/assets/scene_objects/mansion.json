@@ -517,8 +517,7 @@
                     "isPicked": false,
                     "ammo": {
                         "count": 15
-                    },
-                    "transparent": false
+                    }
                 },
                 {
                     "type": "PistolAmmoBox",
@@ -542,8 +541,7 @@
                     "belongTo": "jill",
                     "ammo": {
                         "count": 10
-                    },
-                    "transparent": false
+                    }
                 },
                 {
                     "type": "MagnumAmmoBox",
@@ -566,8 +564,7 @@
                     "isPicked": false,
                     "ammo": {
                         "count": 3
-                    },
-                    "transparent": false
+                    }
                 },
                 {
                     "type": "SMGAmmoBox",
@@ -590,8 +587,7 @@
                     "isPicked": false,
                     "ammo": {
                         "count": 30
-                    },
-                    "transparent": false
+                    }
                 },
                 {
                     "type": "FirstAidKit",
@@ -614,8 +610,7 @@
                     ],
                     "rotationY": 0,
                     "currentRoom": "room1",
-                    "isPicked": false,
-                    "transparent": false
+                    "isPicked": false
                 },
                 {
                     "type": "FirstAidKit",
@@ -638,8 +633,7 @@
                     ],
                     "rotationY": 0,
                     "currentRoom": "room1",
-                    "isPicked": false,
-                    "transparent": false
+                    "isPicked": false
                 },
                 {
                     "type": "FirstAidKit",
@@ -662,8 +656,7 @@
                     ],
                     "rotationY": 0,
                     "currentRoom": "room1",
-                    "isPicked": false,
-                    "transparent": false
+                    "isPicked": false
                 }
             ]
         },
@@ -1237,8 +1230,7 @@
                     "invisibles": [4],
                     "isObstacle": true,
                     "position": [0, -1.655, -3.05],
-                    "rotationY": 0,
-                    "transparent": false
+                    "rotationY": 0
                 },
                 {
                     "type": "LWall",
@@ -1394,8 +1386,7 @@
                     "mapRatio": 1.5,
                     "roughness": 0.5,
                     "isObstacle": true,
-                    "position": [-9.58, -1.84, 9.58],
-                    "transparent": false
+                    "position": [-9.58, -1.84, 9.58]
                 },
                 {
                     "type": "HexCylinderPillar",
@@ -1408,8 +1399,7 @@
                     "roughness": 0.5,
                     "isObstacle": true,
                     "position": [-9.58, -1.84, -9.58],
-                    "rotationY": 3.1416,
-                    "transparent": false
+                    "rotationY": 3.1416
                 },
                 {
                     "type": "HexCylinderPillar",
@@ -1422,8 +1412,7 @@
                     "roughness": 0.5,
                     "isObstacle": true,
                     "position": [9.58, -1.84, -9.58],
-                    "rotationY": 3.1416,
-                    "transparent": false
+                    "rotationY": 3.1416
                 },
                 {
                     "type": "HexCylinderPillar",
@@ -1436,8 +1425,7 @@
                     "roughness": 0.5,
                     "isObstacle": true,
                     "position": [9.58, -1.84, 9.58],
-                    "rotationY": 0,
-                    "transparent": false
+                    "rotationY": 0
                 },
                 {
                     "type": "ModernCeilingLamp01",

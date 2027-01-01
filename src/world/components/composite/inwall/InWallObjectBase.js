@@ -24,7 +24,6 @@ class InWallObjectBase {
     bottoms = [];
 
     isObstacle = false;
-    climbable = false;
 
     specs;
 
@@ -39,12 +38,11 @@ class InWallObjectBase {
         this.specs = specs;
 
         const { name } = specs;
-        const { isObstacle = false, climbable = false } = specs;
+        const { isObstacle = false } = specs;
         const { canBeIgnored = false } = specs;
 
         this.name = name;
         this.isObstacle = isObstacle;
-        this.climbable = climbable;
         this.group = new Group();
         this.group.name = name;
         this.group.isInwallObject = true;
@@ -445,6 +443,24 @@ class InWallObjectBase {
                 this.onRapierInstanceRemoved(this);
                 this.addRapierInstances();
                 this.onRapierInstanceAdded(this);
+
+            }
+
+        }
+
+    }
+
+    setNextKinematicTransform() {
+
+        if (this.rapierInstances.length > 0) {
+
+            const { body } = this.group.userData.physics;
+            if (body) {
+
+                this.group.updateWorldMatrix(true, false);
+                this.group.matrixWorld.decompose(_v1, _q1, _v2);
+                body.setNextKinematicTranslation(_v1);
+                body.setNextKinematicRotation(_q1);
 
             }
 

@@ -29,21 +29,12 @@ class ObstacleBase extends ObstacleMoveable {
     walls = [];
     tops = [];
     bottoms = [];
-    
-    _frontTrigger;
-    _backTrigger;
-    _leftTrigger;
-    _rightTrigger;
 
     // set to false, will not add to room obstacles, so the physics engine will ignore this object.
     isObstacle = false;
-    // set this obstacle is climable by player
-    climbable = false;
-    // set this obstacle can be pushed by player
-    movable = false;    
 
-    pushable = false;
-    draggable = false;
+    // set this obstacle can move manually and update per frame.
+    movable = false;
 
     specs;
 
@@ -57,22 +48,17 @@ class ObstacleBase extends ObstacleMoveable {
         
         this.specs = specs;
 
-        const { name, density = .5 } = specs;
-        const { isObstacle = false, climbable = false, movable = false, pushable = false, draggable = false } = specs;
+        const { name } = specs;
+        const { isObstacle = false, movable = false } = specs;
         const { canBeIgnored = false } = specs;
 
         this.name = name;
         this.isObstacle = isObstacle;
-        this.climbable = climbable;
         this.movable = movable;
-        this.pushable = pushable;
-        this.draggable = draggable;
         this.group = new Group();
         this.group.name = name;
         this.group.isInwallObject = true;
         this.group.father = this;
-
-        this.density = density;
 
         this.canBeIgnored = canBeIgnored;
 
@@ -105,18 +91,6 @@ class ObstacleBase extends ObstacleMoveable {
     get depth() {
 
         return this.box ? this.box.depth : 0;
-
-    }
-
-    get volume() {
-
-        return this.width * this.height * this.depth;
-
-    }
-
-    get weight() {
-
-        return this.volume * this.density;
 
     }
 
@@ -490,9 +464,7 @@ class ObstacleBase extends ObstacleMoveable {
     setPlaneVisible(show) {
 
         this.walls.forEach(w => w.visible = show);
-
         this.tops.forEach(t => t.visible = show);
-
         this.bottoms.forEach(b => b.visible = show);
 
     }
@@ -560,19 +532,7 @@ class ObstacleBase extends ObstacleMoveable {
 
         this.fallingTick({ delta, obstacle: this });
 
-    }
-
-    onGround() {
-
-        this.onGroundTick({ floor: this.hittingGround, obstacle: this });
-        
-    }
-
-    onSlope(type = 'normal') {
-
-        const result = this.onSlopeTick({ obstacle: this, type });
-
-        return result;
+        this.updateOBBs();
 
     }
 
@@ -580,20 +540,7 @@ class ObstacleBase extends ObstacleMoveable {
 
         this.setOnLandPoint({ points, obstacle: this });
 
-    }
-
-    onWater() {
-
-        this.onWaterWithAnimeTick({ waterCube: this.hittingWater, obstacle: this });
-
-    }
-
-    tickMoving(delta) {
-
-        const velocity = this.frictionCoefficient / this.weight;
-        const dist = velocity * delta;
-
-        this.movingTick({ dist, obstacle: this });
+        this.updateOBBs();
 
     }
 
