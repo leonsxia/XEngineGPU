@@ -7,11 +7,10 @@ class Resizer {
     actualRatio = this.devicePixelRatio * this.ratio;
     size = Resizer.SIZE.WIDE;
 
-    constructor(camera, renderer, postProcessor) {
+    constructor(camera, renderer) {
 
         this.camera = camera;
         this.renderer = renderer;
-        this.postProcessor = postProcessor;
 
         // set initial size on load
         this.setSize();
@@ -75,9 +74,6 @@ class Resizer {
 
         }
 
-        // this.renderer.domElement.style.setProperty('top', top);
-        // this.renderer.domElement.style.setProperty('left', left);
-
         // Set the camera's aspect ratio
         this.camera.aspect = targetSize;
 
@@ -86,19 +82,9 @@ class Resizer {
 
         // Set the pixel ratio (for mobile devices)
         this.renderer.setPixelRatio(this.actualRatio);
-        this.postProcessor?.composer.setPixelRatio(this.actualRatio);
 
         // Update the size of the renderer and the canvas
         this.renderer.setSize(targetWidth, targetHeight);
-        // renderer.domElement.style.width = `${container.clientWidth}px`;
-        // renderer.domElement.style.height = `${container.clientHeight}px`;
-
-        // this.renderer.setScissorTest(true);
-        // this.renderer.setScissor(0, 0, container.clientWidth / 2, container.clientHeight / 2);
-        // this.renderer.setViewport(0, 0, container.clientWidth / 2, container.clientHeight / 2);
-
-        this.postProcessor?.composer.setSize(targetWidth, targetHeight);
-        this.postProcessor?.reset();
 
         if (!needSetCss) return;
         // set css calculated properties

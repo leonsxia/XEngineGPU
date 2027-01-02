@@ -91,7 +91,7 @@ class Television01 extends LightingObjectBase {
         this.bloomObjects = [bloomScreen];
         this.setBloomObjectsFather();
         this.setBloomObjectsLayers();
-        this.setBloomObjectsVisible(false);
+        // this.setBloomObjectsVisible(false);
         this.addBloomObjects();
         this.setLightingMap(bloomType, {
             bloomObject: bloomScreen,

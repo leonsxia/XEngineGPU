@@ -6,8 +6,7 @@ import { createScene } from '../components/scene.js';
 import { WorldControls } from '../systems/Controls.js';
 import { Resizer } from '../systems/Resizer.js';
 import { Loop } from '../systems/Loop.js';
-import { PostProcessor } from '../systems/PostProcessor.js';
-import { FXAA, OUTLINE, SSAA, BLOOM, WEAPONS, CAMERAS, PHYSICS_TYPES, TONE_MAPPING } from '../components/utils/constants.js';
+import { FXAA, SSAA, BLOOM, WEAPONS, CAMERAS, PHYSICS_TYPES, TONE_MAPPING } from '../components/utils/constants.js';
 import { GUI_CONFIG, GUI_STRINGS } from '../systems/editor/editorConfig.js';
 import Editor from '../systems/editor/Editor.js';
 import UpdatableQueue from '../components/updatables/UpdatableQueue.js';
@@ -98,7 +97,6 @@ class WorldScene {
     // updatable modules
     
     postProcessor;
-    triTexture;
     postProcessingEnabled = false;
     postProcessOn = false;
 
@@ -143,7 +141,7 @@ class WorldScene {
         this.camera = this.defaultCamera.camera;
 
         this.scene = createScene(backgroundColor);
-        this.postProcessor = new PostProcessor(this.renderer, this.scene, this.camera);
+        // this.postProcessor = new PostProcessor(this.renderer, this.scene, this.camera);
         this.controlEventDispatcher = this.world.controlEventDispatcher;
         this.picker = this.world.worldPicker;
         this.sceneBuilder = this.world.sceneBuilder;
@@ -158,7 +156,7 @@ class WorldScene {
         this.loop.addUpdatables(this.controls.defControl);
         // this.controls.defControl.listenToKeyEvents(window);
 
-        this.resizer = new Resizer(this.camera, this.renderer, this.postProcessor);
+        this.resizer = new Resizer(this.camera, this.renderer);
         this.resizer.onResize = 
         (needRender = true) => {
 
@@ -192,7 +190,7 @@ class WorldScene {
         // first time loading
         const { src } = this.setup;
 
-        await this.postProcessor.init();
+        // await this.postProcessor.init();
         await this.sceneBuilder.buildScene({ src });
 
         // settings from json file
@@ -203,7 +201,7 @@ class WorldScene {
             physics, currentRoomSequence = 0,
             toneMapping = toneMappingStr(TONE_MAPPING.AgX),
             toneMappingExposure = 1,
-            postProcessing = { enable: false, bloomEnable: false },
+            // postProcessing = { enable: false, bloomEnable: false },
             envHDR, anisotropy = 8
         } = this.setup;
 
@@ -461,9 +459,9 @@ class WorldScene {
         }
 
         // post processor
-        this.enablePostEffect(postProcessing.enable ? GUI_STRINGS.enable : GUI_STRINGS.disable);
+        // this.enablePostEffect(postProcessing.enable ? GUI_STRINGS.enable : GUI_STRINGS.disable);
         // bloom must set after gui setup, bloomStrength and bloomRadius will be initialized in the gui setup
-        this.enableBloom(postProcessing.bloomEnable ? GUI_STRINGS.enable : GUI_STRINGS.disable);
+        // this.enableBloom(postProcessing.bloomEnable ? GUI_STRINGS.enable : GUI_STRINGS.disable);
 
         this.loaded = true;
 
@@ -559,16 +557,17 @@ class WorldScene {
 
     render() {
 
-        // console.log(++renderTimes);
-        if (this.postProcessingEnabled) {
+        // if (this.postProcessingEnabled) {
 
-            this.postProcessor.render();
+        //     this.postProcessor.render();
 
-        } else {
+        // } else {
 
-            this.renderer.render(this.scene, this.camera);
+        //     this.renderer.render(this.scene, this.camera);
         
-        }
+        // }
+
+        this.renderer.render(this.scene, this.camera);
 
     }
 
@@ -661,42 +660,11 @@ class WorldScene {
 
     }
 
-    setEffect(type, specs) {
+    // setEffect(type, specs) {
 
-        this.postProcessor.setEffectPass(type, specs);
+    //     this.postProcessor.setEffectPass(type, specs);
         
-    }
-
-    // deprecated
-    reset() {
-
-        // renderTimes = 0;
-        this.disablePlayerPda();
-        this.stop();
-
-        this.renderer.shadowMap.enabled = false;
-
-        this.loadSequence = -1;
-
-        // no need to render at this time too.
-        this.focusNext(false);
-
-        // clear picker object
-        this.pickedObject = null;
-        this.picker.reset();
-        this.postProcessor.clearOutlineObjects();
-
-        this.editor?.reset();
-
-        this.switchEvents(false);
-
-        // must disable default orbit control after gui reest, 
-        // the gui will disable all cameras which will enable default camera again
-        this.controls.enableDefControl(false);
-
-        if (this.thirdPersonCamera.enabled) this.thirdPersonCamera.disconnect();
-
-    }
+    // }
 
     suspend() {
 
@@ -1782,26 +1750,26 @@ class WorldScene {
         this.enablePick = !this.enablePick;    // for picker click event
         this.objectLocked = false;
 
-        this.setEffect(OUTLINE, { enabled: this.enablePick });
+        // this.setEffect(OUTLINE, { enabled: this.enablePick });
 
-        const triggerPostProcess = (val) => {
+        // const triggerPostProcess = (val) => {
 
-            const postProcState = this.postProcessOn;
+        //     const postProcState = this.postProcessOn;
 
-            // new editor controller
-            this.editor.guiMaker.setControlValue(this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_post_enable, val);
+        //     // new editor controller
+        //     this.editor.guiMaker.setControlValue(this.editor.guiMaker.controllers[GUI_CONFIG.PANEL_TITLES.MENU].ctl_post_enable, val);
 
-            this.postProcessOn = postProcState;
+        //     this.postProcessOn = postProcState;
 
-        }
+        // }
 
         if (this.enablePick) {
 
-            if (!this.postProcessOn) {
+            // if (!this.postProcessOn) {
 
-                triggerPostProcess(GUI_STRINGS.enable);
+            //     triggerPostProcess(GUI_STRINGS.enable);
 
-            }
+            // }
 
             this.picker.addTransformControls();
 
@@ -1810,11 +1778,11 @@ class WorldScene {
             this.clearPickedObject();
             this.picker.removeTransformControls();
 
-            if (!this.postProcessOn) {
+            // if (!this.postProcessOn) {
 
-                triggerPostProcess(GUI_STRINGS.disable);              
+            //     triggerPostProcess(GUI_STRINGS.disable);              
 
-            }
+            // }
 
         }
 
@@ -1822,8 +1790,15 @@ class WorldScene {
 
     clearPickedObject() {
 
+        const selected = this.pickedObject;
+        if (!selected) return;
+
+        selected.father?
+                selected.father.syncRapierWorld?.() : 
+                selected.sceneObject?.syncRapierWorld?.();
+        delete selected.isPicked;
         this.pickedObject = null;
-        this.postProcessor.clearOutlineObjects();
+        // this.postProcessor.clearOutlineObjects();
         // new editor
         this.editor.clearObjectsPanel();
         this.objectLocked = false;

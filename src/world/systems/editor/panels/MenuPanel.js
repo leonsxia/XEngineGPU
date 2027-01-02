@@ -65,7 +65,7 @@ export default class MenuPanel extends Panel {
         this.addPickerControls();
 
         // 12. add post processor controls
-        this.addPostProcessorControls();
+        // this.addPostProcessorControls();
 
         // 13. add cameras control
         this.addCamerasControls();

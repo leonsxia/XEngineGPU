@@ -39,10 +39,14 @@ class Picker extends EventEmitter {
 
     setup(worldScene) {
 
-        const { camera, scene, postProcessor, renderer } = worldScene;
+        const { 
+            camera, scene, 
+            // postProcessor,
+            renderer } = worldScene;
+
         this.camera = camera;
         this.scene = scene;
-        this.postProcessor = postProcessor;
+        // this.postProcessor = postProcessor;
         this.worldScene = worldScene;
 
         this.transformControls = new TransformControls(camera, renderer.domElement);
@@ -56,7 +60,7 @@ class Picker extends EventEmitter {
 
         this.camera = null;
         this.scene = null;
-        this.postProcessor = null;
+        // this.postProcessor = null;
         this.worldScene = null;
         this.disconnect();
 
@@ -276,7 +280,7 @@ class Picker extends EventEmitter {
 
         if (!this.clickEnabled ||
             !this.scene ||
-            !this.worldScene.postProcessingEnabled ||
+            // !this.worldScene.postProcessingEnabled ||
             !this.worldScene.enablePick ||
             this.worldScene.objectLocked
         )
@@ -346,7 +350,7 @@ class Picker extends EventEmitter {
             if (this.pickedObject !== selectedObject) {
 
                 this.worldScene.clearPickedObject();
-                this.postProcessor.addOutlineObjects([selectedObject]);
+                // this.postProcessor.addOutlineObjects([selectedObject]);
                 this.pickedObject = selectedObject;
 
                 // attach object to transform controls
