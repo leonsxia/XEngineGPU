@@ -3,7 +3,7 @@ import MenuPanel from './panels/MenuPanel.js';
 import LightsPanel from './panels/LightsPanel.js';
 import ObjectsPanel from './panels/ObjectsPanel.js';
 import ScenePanel from './panels/ScenePanel.js';
-import { DEFAULT_BLOOM } from '../PostProcessor.js';
+// import { DEFAULT_BLOOM } from '../PostProcessor.js';
 import { GUI_CONFIG } from './editorConfig.js';
 
 export default class Editor {
@@ -11,8 +11,8 @@ export default class Editor {
     sceneChanged = false;
 
     bloomSetting = {
-        BloomStrength : DEFAULT_BLOOM.strength,
-        BloomRadius: DEFAULT_BLOOM.radius
+        BloomStrength : 1,
+        BloomRadius: 0.5
     };
 
     lockWeapons = true;
