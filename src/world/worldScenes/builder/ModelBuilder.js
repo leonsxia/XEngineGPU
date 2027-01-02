@@ -1,6 +1,6 @@
 import {
     Tofu, SoldierFemale, CreatureBase, ZombieMale, BlackWidow,
-    Plane, WaterPlane, OBBPlane, CollisionPlane, Terrain,
+    Plane, OBBPlane, CollisionPlane, Terrain, // WaterPlane
     Room, InspectorRoom, 
     SquarePillar, LWall, CylinderPillar, HexCylinderPillar, BoxCube, Slope, Stairs,
     WoodenPicnicTable, WoodenSmallTable, RoundWoodenTable, PaintedWoodenTable, PaintedWoodenNightstand,
@@ -22,7 +22,7 @@ import {
 } from '../../components/Models.js';
 import {
     AXES, GRID, TOFU, SOLDIER_FEMALE, CREATURE_BASE, ZOMBIE_MALE, BLACK_WIDOW,
-    PLANE, WATER_PLANE, OBBPLANE, COLLISIONPLANE, TERRAIN,
+    PLANE, OBBPLANE, COLLISIONPLANE, TERRAIN, // WATER_PLANE
     ROOM, INSPECTOR_ROOM,
     SQUARE_PILLAR, LWALL, CYLINDER_PILLAR, HEX_CYLINDER_PILLAR, BOX_CUBE, SLOPE, STAIRS,
     WOODEN_PICNIC_TABLE, WOODEN_SMALL_TABLE, ROUND_WOODEN_TABLE, PAINTED_WOODEN_TABLE, PAINTED_WOODEN_NIGHTSTAND,
@@ -86,7 +86,7 @@ class ModelBuilder {
         this.objectCreationMapping[AXES] = this.createAxes;
         this.objectCreationMapping[GRID] = this.createGrid;
         this.objectCreationMapping[PLANE] = this.createPlane;
-        this.objectCreationMapping[WATER_PLANE] = this.createWaterPlane;
+        // this.objectCreationMapping[WATER_PLANE] = this.createWaterPlane;
         this.objectCreationMapping[OBBPLANE] = this.createOBBPlane;
         this.objectCreationMapping[COLLISIONPLANE] = this.createCollisionPlane;
         this.objectCreationMapping[TERRAIN] = this.createTerrain;
@@ -462,23 +462,23 @@ class ModelBuilder {
 
     }
 
-    createWaterPlane(specs) {
+    // createWaterPlane(specs) {
 
-        let object;
-        const { position = [0, 0, 0], rotation = [0, 0, 0], scale = [1, 1, 1] } = specs;
-        const { normalMap0, normalMap1 } = specs;
+    //     let object;
+    //     const { position = [0, 0, 0], rotation = [0, 0, 0], scale = [1, 1, 1] } = specs;
+    //     const { normalMap0, normalMap1 } = specs;
 
-        const maps = [{ normalMap0 }, { normalMap1 }];
-        this.setupObjectTextures(maps, specs);
+    //     const maps = [{ normalMap0 }, { normalMap1 }];
+    //     this.setupObjectTextures(maps, specs);
 
-        object = new WaterPlane(specs);
-        object.setScaleWithTexUpdate(scale)
-            .setRotation(rotation)
-            .setPosition(position);
+    //     object = new WaterPlane(specs);
+    //     object.setScaleWithTexUpdate(scale)
+    //         .setRotation(rotation)
+    //         .setPosition(position);
 
-        return object;
+    //     return object;
 
-    }
+    // }
 
     createOBBPlane(specs) {
 

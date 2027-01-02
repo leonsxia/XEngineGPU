@@ -99,7 +99,7 @@ export default class ObjectsPanel extends Panel {
             this.buildAreaWaterRotationControls(object);
 
             // 9. water and water cube controls
-            this.buildWaterControls(object);
+            // this.buildWaterControls(object);
 
             // 10. area contorls
             this.buildAreaControls(object);
@@ -385,7 +385,6 @@ export default class ObjectsPanel extends Panel {
             const changeFn = () => {
 
                 target.updateOBB?.();
-                target.updateOBBs?.();
                 this.updatePickerFn();
 
             };

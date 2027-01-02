@@ -128,13 +128,6 @@ const TEXTURE_NAMES = {
     ROCKY_TERRAIN_03_NORMAL: 'ROCKY_TERRAIN_03_NORMAL',
     ROCKY_TERRAIN_03_ARM: 'ROCKY_TERRAIN_03_ARM',
     ROCKY_TERRAIN_03_DISP: 'ROCKY_TERRAIN_03_DISP',
-    // water
-    WATER_1_M: 'WATER_1_M',
-    WATER_1_M_NORMAL: 'WATER_1_M_NORMAL',
-    WATER_2_M: 'WATER_2_M',
-    WATER_2_M_NORMAL: 'WATER_2_M_NORMAL',
-    // post-processor
-    TRI_PATTERN: 'TRI_PATTERN',
     // hdr
     DIKHOLOLO_NIGHT: 'DIKHOLOLO_NIGHT'
 };
@@ -311,12 +304,6 @@ const TEXTURES = [{
     normalMap: `${TEXTURE_NORMALS_ROOT}${TEXTURE_TERRAIN_SUB}/rocky_terrain_03_nor_gl_2k.jpg`,
     armMap: `${TEXTURE_ARM_ROOT}${TEXTURE_TERRAIN_SUB}/rocky_terrain_03_arm_2k.jpg`,
     dispMap: `${TEXTURE_DISP_ROOT}${TEXTURE_TERRAIN_SUB}/rocky_terrain_03_disp_2k.png`
-}, {
-    name: TEXTURE_NAMES.WATER_1_M, normalMap: `${TEXTURE_ROOT}/water/Water_1_M_Normal.jpg`
-}, {
-    name: TEXTURE_NAMES.WATER_2_M, normalMap: `${TEXTURE_ROOT}/water/Water_2_M_Normal.jpg`
-}, {
-    name: TEXTURE_NAMES.TRI_PATTERN, map: `${TEXTURE_ROOT}/tri_pattern.jpg`, enableAnisotropy: false
 }];
 
 const HDR_TEXTURES = [{

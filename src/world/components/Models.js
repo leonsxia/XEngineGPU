@@ -2,7 +2,7 @@ export { Box } from './basic/Box.js';
 export { RoundedBox } from './basic/RoundedBox.js';
 export { Sphere } from './basic/Sphere.js';
 export { Plane } from './basic/Plane.js';
-export { WaterPlane } from './basic/WaterPlane.js';
+// export { WaterPlane } from './basic/WaterPlane.js';
 export { Circle } from './basic/Circle.js';
 export { Cylinder } from './basic/Cylinder.js';
 export { TrianglePlane } from './basic/TrianglePlane.js';

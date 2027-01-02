@@ -1478,35 +1478,7 @@
             "ceilings": [],
             "walls": [],
             "insideWalls": [],
-            "waters": [
-                {
-                    "type": "WaterPlane",
-                    "name": "drowning_pool",
-                    "width": 1,
-                    "height": 1,
-                    "scale": [
-                        3.4,
-                        2.7,
-                        1
-                    ],
-                    "color": [
-                        219,
-                        255,
-                        249
-                    ],
-                    "position": [
-                        0,
-                        -1.78,
-                        5.15
-                    ],
-                    "rotation": [
-                        -1.5708,
-                        0,
-                        0
-                    ],
-                    "flowSpeed": 0.01
-                }
-            ],
+            "waters": [],
             "entries": [
                 {
                     "type": "WoodenDoor1",
